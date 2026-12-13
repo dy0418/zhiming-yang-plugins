@@ -11,15 +11,43 @@
 
 ## 在 Cursor 里导入
 
-### 方式一：Git 仓库 URL（推荐）
+### 重要：Gitee URL 无法被 Cursor 识别
 
-1. 在本目录初始化 Git 并推到 GitHub / GitLab 等可访问的远端。
-2. Cursor：**Customize → Plugins → Import marketplace**，粘贴仓库 URL。
-3. 团队分发：Dashboard → **Settings → Plugins → Team Marketplaces → Import Marketplace**。
+已核对：本仓库清单与 30 个插件的 `.cursor-plugin/plugin.json` 均有效（Gitee 上可正常 `git clone`）。
 
-### 方式二：仅本地试用单个插件
+但 [Cursor 官方文档](https://cursor.com/docs/plugins) 写明，**从仓库 URL 导入团队/个人市场**仅支持：
 
-将某个插件文件夹复制到 Cursor 本地插件目录后重载（以官方文档为准），或在该仓库中只安装其中一个子目录对应的包。
+- **GitHub**
+- **GitLab**
+- **Bitbucket**
+- **Azure DevOps**
+
+**不支持 Gitee**。把 `https://gitee.com/dy0418/zhiming.yang-plugins-marketplace.git` 填进「Import from GitHub / 从仓库导入」通常会失败或列表为空，这不是仓库格式问题，而是平台限制。
+
+### 方式一：从磁盘导入（本机已有克隆时推荐）
+
+1. 克隆或保持本仓库在本地，例如：  
+   `C:\Users\Jimmy\.cursor\zhiming.yang-plugins-marketplace`
+2. Cursor：**Customize → Plugins → Browse Marketplace → Add Marketplace → Import from Disk**
+3. 选择上述目录的**根目录**（内含 `.cursor-plugin/marketplace.json` 的那一层）
+4. 在 Personal 分段里应能看到 **zhiming.yang-plugins** 及子插件，按需安装  
+5. 更新：在该目录 `git pull` 后，在 Cursor 里移除市场再 Import from Disk，或按 Cursor 当前版本说明刷新
+
+企业版若「从磁盘导入」不可用，需在 Dashboard → **允许导入本地插件** 中打开。
+
+### 方式二：镜像到 GitHub（需要 URL 导入、团队市场时）
+
+1. 在 GitHub 新建空仓库，把本仓库 `git push` 上去（`git remote add github …`）
+2. Dashboard → **Plugins & MCPs → New marketplace → Import from a repository**，粘贴 **GitHub** URL  
+   或 Customize 里用支持的 Git 托管 URL（不要用 Gitee）
+
+### 方式三：扩展「Team Plugins」
+
+安装 [cursor-team-plugins](https://github.com/mathieugun/cursor-team-plugins) 后，可在扩展里添加 **任意 Git URL**（含 Gitee），与 Cursor 内置市场并行使用。
+
+### 方式四：只试某一个插件
+
+将单个插件目录（含 `.cursor-plugin/plugin.json`）复制到 `~/.cursor/plugins/local/<插件名>/`，执行 **Developer: Reload Window**，在 Customize 中查看。
 
 ## 迁移说明（与 ZCode 的差异）
 

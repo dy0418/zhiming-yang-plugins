@@ -2,10 +2,6 @@
   "name": "wechat-article-studio",
   "version": "0.1.0",
   "description": "公众号内容创作专家：给一个主题、一份素材或一篇成稿，交回能直接发布的整套东西。先查样本库里同类 10w+ 爆款的画像（库里不够就联网找、入库），按公式写候选标题并用脚本打分排序；按八种结构原型写正文，可做去 AI 味、爆款化、风格化改写并检查与原稿的重合度；机审加编辑审两道审核，排查违禁词、标题党、诱导分享、AI 套话和需核实的事实性断言；一键渲染可粘进公众号编辑器的排版稿和七种版式的封面图；最后落成标题、正文、排版稿、审核报告、封面和发布清单，每一步都是工作区里的文件。",
-  "description_i18n": {
-    "en": "WeChat Official Account content studio: turns a topic, source material or a finished draft into a publish-ready package. It profiles 100k-read viral titles in the niche from a local corpus (searching and filing more when the corpus is thin), writes candidates from fifteen title formulas and scores them, drafts from eight structure archetypes, rewrites to remove AI tone or reshape for reach while checking overlap with the source, audits each draft twice (deterministic checks for banned words, clickbait, induced sharing, AI cliches and unsourced claims, plus an editorial checklist), renders paste-ready formatted HTML and covers in seven layouts, and saves every step as files: titles, article, formatted HTML, audit report, covers and a pre-publish checklist.",
-    "zh-CN": "公众号内容创作专家：给一个主题、一份素材或一篇成稿，交回能直接发布的整套东西。先查样本库里同类 10w+ 爆款的画像（库里不够就联网找、入库），按公式写候选标题并用脚本打分排序；按八种结构原型写正文，可做去 AI 味、爆款化、风格化改写并检查与原稿的重合度；机审加编辑审两道审核，排查违禁词、标题党、诱导分享、AI 套话和需核实的事实性断言；一键渲染可粘进公众号编辑器的排版稿和七种版式的封面图；最后落成标题、正文、排版稿、审核报告、封面和发布清单，每一步都是工作区里的文件。"
-  },
   "author": {
     "name": "Jimmy"
   },
@@ -23,5 +19,6 @@
     "audit",
     "cover"
   ],
-  "skills": "./skills"
+  "skills": "./skills",
+  "displayName": "公众号内容创作专家"
 }

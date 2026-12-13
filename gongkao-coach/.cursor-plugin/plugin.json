@@ -2,10 +2,6 @@
   "name": "gongkao-coach",
   "version": "0.1.0",
   "description": "公考上岸专家：面向国考、省考、事业单位与选调生考试的全程备考辅导。行测按政治理论、常识判断、言语理解、数量关系、判断推理、资料分析六个模块做诊断、估分、配速与速解训练；申论按题型和卷别批改，测量字数、要点命中与格式并给出示范作答；面试按结构化、无领导小组讨论等形式模拟，按九项测评要素评分并记录走势；再按考试日期倒排阶段、分配课时、统计错题本，报告落成 Markdown 与 Word 文件。",
-  "description_i18n": {
-    "en": "Civil-service exam coach for China's national, provincial, public-institution and selected-graduate exams. Diagnoses the aptitude test module by module (political theory, general knowledge, verbal reasoning, quantitative relations, judgment and data analysis) with score estimates, pacing tables and shortcut drills; grades essays by question type and paper tier, measuring length, key-point coverage and format, with model answers; runs mock interviews (structured and leaderless group discussion), scores them on the nine official competencies and tracks progress; then builds countdown study plans with weekly hour allocation and an error-log analysis, delivered as Markdown and Word files.",
-    "zh-CN": "公考上岸专家：面向国考、省考、事业单位与选调生考试的全程备考辅导。行测按政治理论、常识判断、言语理解、数量关系、判断推理、资料分析六个模块做诊断、估分、配速与速解训练；申论按题型和卷别批改，测量字数、要点命中与格式并给出示范作答；面试按结构化、无领导小组讨论等形式模拟，按九项测评要素评分并记录走势；再按考试日期倒排阶段、分配课时、统计错题本，报告落成 Markdown 与 Word 文件。"
-  },
   "author": {
     "name": "Jimmy"
   },
@@ -21,5 +17,6 @@
     "gongkao",
     "civil-service-exam"
   ],
-  "skills": "./skills"
+  "skills": "./skills",
+  "displayName": "公考上岸专家"
 }

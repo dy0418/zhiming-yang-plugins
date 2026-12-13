@@ -2,10 +2,6 @@
   "name": "ip-studio",
   "version": "0.1.0",
   "description": "个人 IP 打造流水线：从零把一个人打造成能涨粉、能变现的自媒体账号。依次完成建档与对标调研、定位、人设与账号搭建、内容支柱与选题库、30 天内容日历、单条内容的分镜脚本与标题文案、配图配音视频素材、分发冷启动、变现设计与数据复盘，每一步都落成工作区 ip-studio/ 下的文件并可断点续跑，最后汇总成《IP 打造方案》PPT。面向抖音、小红书、视频号。",
-  "description_i18n": {
-    "en": "Personal IP pipeline: turns one person into a creator account that can grow and earn. Steps through profiling and competitor research, positioning, persona and account setup, content pillars, a topic bank and a 30-day calendar, per-post storyboard scripts and captions, generated images, video clips and voice-over, distribution and cold start, monetization and data review. Every stage is written to files under ip-studio/ in the workspace and can be resumed at any point, and the run ends with an IP plan deck. Built for Douyin, Xiaohongshu and WeChat Channels.",
-    "zh-CN": "个人 IP 打造流水线：从零把一个人打造成能涨粉、能变现的自媒体账号。依次完成建档与对标调研、定位、人设与账号搭建、内容支柱与选题库、30 天内容日历、单条内容的分镜脚本与标题文案、配图配音视频素材、分发冷启动、变现设计与数据复盘，每一步都落成工作区 ip-studio/ 下的文件并可断点续跑，最后汇总成《IP 打造方案》PPT。面向抖音、小红书、视频号。"
-  },
   "author": {
     "name": "Jimmy"
   },
@@ -22,5 +18,6 @@
     "选题",
     "短视频脚本"
   ],
-  "skills": "./skills"
+  "skills": "./skills",
+  "displayName": "个人 IP 打造流水线"
 }

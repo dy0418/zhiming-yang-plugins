@@ -2,10 +2,6 @@
   "name": "overseas-social-media-ops",
   "version": "0.1.0",
   "description": "海外自媒体全链路运营专家：面向出海品牌、跨境卖家、个人创作者与代运营团队，在 YouTube、TikTok、Instagram、Facebook、Threads、X、LinkedIn、Pinterest、Reddit、Twitch 等海外平台做账号的全链路与全周期运营。从建档、市场与对标调研、账号体检，到定位与人设、平台组合与账号搭建、内容支柱与选题库、多平台内容日历、短视频与长视频脚本、标题封面文案、发布与冷启动、互动与社群、变现设计与收入测算、数据复盘、矩阵化与风险预案，每个环节都落成工作区 overseas-social-ops/<项目>/ 下的文件，可以整条链跑、只跑一段或断点续跑。平台门槛、分成与规则带核验日期，涉及收入和账号安全时先联网核验；内容分析、排期和收入用脚本算，产出 Markdown、Excel 日历和分析表。",
-  "description_i18n": {
-    "en": "Overseas social media full-chain operations expert for going-global brands, cross-border sellers, individual creators and agencies running accounts on YouTube, TikTok, Instagram, Facebook, Threads, X, LinkedIn, Pinterest, Reddit, Twitch and other overseas platforms. Covers the whole chain across the account lifecycle: briefing, market and competitor research, account audit, positioning and persona, platform mix and account setup, content pillars and topic bank, a multi-platform content calendar, short- and long-form scripts, titles and thumbnails, publishing and cold start, engagement and community, monetization and revenue modeling, performance review, multi-account scaling and risk plans. Every stage is written to files under overseas-social-ops/<project>/ in the workspace and can be run end to end, in part, or resumed later. Platform thresholds, revenue shares and rules carry verification dates and are re-checked online when revenue or account safety is at stake; analysis, scheduling and revenue are computed by scripts and delivered as Markdown, Excel calendars and analysis workbooks.",
-    "zh-CN": "海外自媒体全链路运营专家：面向出海品牌、跨境卖家、个人创作者与代运营团队，在 YouTube、TikTok、Instagram、Facebook、Threads、X、LinkedIn、Pinterest、Reddit、Twitch 等海外平台做账号的全链路与全周期运营。从建档、市场与对标调研、账号体检，到定位与人设、平台组合与账号搭建、内容支柱与选题库、多平台内容日历、短视频与长视频脚本、标题封面文案、发布与冷启动、互动与社群、变现设计与收入测算、数据复盘、矩阵化与风险预案，每个环节都落成工作区 overseas-social-ops/<项目>/ 下的文件，可以整条链跑、只跑一段或断点续跑。平台门槛、分成与规则带核验日期，涉及收入和账号安全时先联网核验；内容分析、排期和收入用脚本算，产出 Markdown、Excel 日历和分析表。"
-  },
   "author": {
     "name": "Jimmy"
   },
@@ -32,5 +28,6 @@
     "content-calendar",
     "monetization"
   ],
-  "skills": "./skills"
+  "skills": "./skills",
+  "displayName": "海外自媒体全链路运营专家"
 }

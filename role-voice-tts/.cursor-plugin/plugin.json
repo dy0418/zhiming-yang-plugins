@@ -2,10 +2,6 @@
   "name": "role-voice-tts",
   "version": "0.1.0",
   "description": "角色配音：用指定角色的原声把文字合成成语音。给一段参考音频即可克隆音色并登记成角色名，之后按名字调用；也可按角色名搜索 Fish Audio 公共音色库，或直接绑定服务商已有的音色。支持情绪、语速、音高控制，多角色对白逐句生成，音频保存到工作区。接入智谱 GLM-TTS、MiniMax 和 Fish Audio。",
-  "description_i18n": {
-    "en": "Character voice-over: synthesize speech in a chosen character's own voice. Clone a voice from a short reference clip and register it under a character name for later use, search the Fish Audio voice library by character name, or bind an existing provider voice. Supports emotion, speed and pitch control, line-by-line multi-character dialogue, and saves audio to the workspace. Works with Zhipu GLM-TTS, MiniMax and Fish Audio.",
-    "zh-CN": "角色配音：用指定角色的原声把文字合成成语音。给一段参考音频即可克隆音色并登记成角色名，之后按名字调用；也可按角色名搜索 Fish Audio 公共音色库，或直接绑定服务商已有的音色。支持情绪、语速、音高控制，多角色对白逐句生成，音频保存到工作区。接入智谱 GLM-TTS、MiniMax 和 Fish Audio。"
-  },
   "author": {
     "name": "Jimmy"
   },
@@ -26,9 +22,9 @@
     "properties": {
       "DEFAULT_PROVIDER": {
         "type": "string",
+        "default": "auto",
         "title": "默认服务商",
-        "description": "填 auto、zhipu、minimax 或 fishaudio。auto 表示按「智谱 → MiniMax → Fish Audio」取第一个已填写密钥的。",
-        "default": "auto"
+        "description": "填 auto、zhipu、minimax 或 fishaudio。auto 表示按「智谱 → MiniMax → Fish Audio」取第一个已填写密钥的。"
       },
       "ZHIPU_API_KEY": {
         "type": "string",
@@ -42,9 +38,9 @@
       },
       "MINIMAX_MODEL": {
         "type": "string",
+        "default": "speech-2.8-hd",
         "title": "MiniMax 合成模型",
-        "description": "默认 speech-2.8-hd。",
-        "default": "speech-2.8-hd"
+        "description": "默认 speech-2.8-hd。"
       },
       "FISH_AUDIO_API_KEY": {
         "type": "string",
@@ -53,10 +49,11 @@
       },
       "FISH_AUDIO_MODEL": {
         "type": "string",
+        "default": "s3-pro",
         "title": "Fish Audio 合成模型",
-        "description": "默认 s3-pro；s3-pro-free 免费但有用量限制。",
-        "default": "s3-pro"
+        "description": "默认 s3-pro；s3-pro-free 免费但有用量限制。"
       }
     }
-  }
+  },
+  "displayName": "角色配音"
 }

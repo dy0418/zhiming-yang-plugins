@@ -2,10 +2,6 @@
   "name": "sanbao-career-lifecycle",
   "version": "0.1.0",
   "description": "吉祥三宝职业全生命周期专家：面向保安、保洁、保姆（家政服务员）三类职业的从业者、用人单位、雇主家庭与培训机构，覆盖入行、取证培训、求职上岗、在岗胜任、考核晋级、权益保障、转型创业、退休返聘的全生命周期。解答持证要求与年龄门槛、证书等级与申报条件、工资加班费与经济补偿、社保工伤与超龄用工、维权路径等问题；法条到国家法律法规数据库核对原文，工资和补偿用脚本计算，方案落成 Markdown 与 Word 文件。",
-  "description_i18n": {
-    "en": "Career lifecycle expert for China's three frontline service occupations: security guards, cleaners and domestic workers (nannies). Serves workers, employers, households and training providers across entry, certification and training, job search and onboarding, on-the-job competence, appraisal and promotion, rights and protection, career change and entrepreneurship, retirement and re-hiring. Answers questions on certificates and age limits, skill grades and eligibility, pay, overtime and severance, social insurance, work injury and over-retirement-age employment, and dispute channels; verifies every cited provision against the National Laws and Regulations Database, computes pay and compensation with scripts, and writes plans as Markdown and Word files.",
-    "zh-CN": "吉祥三宝职业全生命周期专家：面向保安、保洁、保姆（家政服务员）三类职业的从业者、用人单位、雇主家庭与培训机构，覆盖入行、取证培训、求职上岗、在岗胜任、考核晋级、权益保障、转型创业、退休返聘的全生命周期。解答持证要求与年龄门槛、证书等级与申报条件、工资加班费与经济补偿、社保工伤与超龄用工、维权路径等问题；法条到国家法律法规数据库核对原文，工资和补偿用脚本计算，方案落成 Markdown 与 Word 文件。"
-  },
   "author": {
     "name": "Jimmy"
   },
@@ -26,5 +22,6 @@
     "cleaner",
     "security-guard"
   ],
-  "skills": "./skills"
+  "skills": "./skills",
+  "displayName": "吉祥三宝职业全生命周期专家"
 }

@@ -2,10 +2,6 @@
   "name": "ai-music-hit-pipeline",
   "version": "0.1.0",
   "description": "AI 音乐爆款全链路：从一个想法到一首能发的歌。依次完成立项选题、歌词创作与体检（结构、钩子、韵脚、可唱性、时长估算）、风格提示词、调用 Mureka、Google Lyria 3.5 或 ElevenLabs 生成歌曲并保存到工作区、审听评分卡、短视频切片与歌词字幕、发布包（标题、文案、话题、AI 声明）和数据复盘。每个阶段都落成工作区 ai-music/ 下的文件，可以一次跑完整条链，也可以只做其中一段或断点续跑。不做去水印，发布时按平台要求声明 AI 生成。",
-  "description_i18n": {
-    "en": "AI music hit pipeline: from an idea to a song ready to publish. Steps through topic selection, lyric writing and checks (structure, hook, rhyme, singability, duration estimate), style prompts, song generation through Mureka, Google Lyria 3.5 or ElevenLabs saved to the workspace, a listening scorecard, short-video clips with lyric subtitles, a release kit (titles, captions, hashtags, AI disclosure) and performance review. Every stage is written to files under ai-music/ in the workspace; run the whole chain or any segment, and resume after an interruption. Never removes watermarks; AI-generated content is declared as each platform requires.",
-    "zh-CN": "AI 音乐爆款全链路：从一个想法到一首能发的歌。依次完成立项选题、歌词创作与体检（结构、钩子、韵脚、可唱性、时长估算）、风格提示词、调用 Mureka、Google Lyria 3.5 或 ElevenLabs 生成歌曲并保存到工作区、审听评分卡、短视频切片与歌词字幕、发布包（标题、文案、话题、AI 声明）和数据复盘。每个阶段都落成工作区 ai-music/ 下的文件，可以一次跑完整条链，也可以只做其中一段或断点续跑。不做去水印，发布时按平台要求声明 AI 生成。"
-  },
   "author": {
     "name": "Jimmy"
   },
@@ -29,9 +25,9 @@
     "properties": {
       "DEFAULT_PROVIDER": {
         "type": "string",
+        "default": "auto",
         "title": "默认服务商",
-        "description": "填 auto、mureka、google 或 elevenlabs。auto 表示按「Mureka → Google Lyria → ElevenLabs」取第一个已填写密钥的。",
-        "default": "auto"
+        "description": "填 auto、mureka、google 或 elevenlabs。auto 表示按「Mureka → Google Lyria → ElevenLabs」取第一个已填写密钥的。"
       },
       "MUREKA_API_KEY": {
         "type": "string",
@@ -40,15 +36,15 @@
       },
       "MUREKA_REGION": {
         "type": "string",
+        "default": "cn",
         "title": "Mureka 接入区域",
-        "description": "cn 走 api.mureka.cn（国内直连），global 走 api.mureka.ai。两边的账号和密钥不通用。",
-        "default": "cn"
+        "description": "cn 走 api.mureka.cn（国内直连），global 走 api.mureka.ai。两边的账号和密钥不通用。"
       },
       "MUREKA_MODEL": {
         "type": "string",
+        "default": "auto",
         "title": "Mureka 模型",
-        "description": "默认 auto（官方常规模型最新版）。可选 mureka-9.5、mureka-9、mureka-8、mureka-7.6、mureka-o2。只有 mureka-9.5 支持指定时长。",
-        "default": "auto"
+        "description": "默认 auto（官方常规模型最新版）。可选 mureka-9.5、mureka-9、mureka-8、mureka-7.6、mureka-o2。只有 mureka-9.5 支持指定时长。"
       },
       "GOOGLE_API_KEY": {
         "type": "string",
@@ -57,9 +53,9 @@
       },
       "GOOGLE_MODEL": {
         "type": "string",
+        "default": "lyria-3.5",
         "title": "Google 音乐模型",
-        "description": "默认 lyria-3.5（整首歌）。lyria-3-clip-preview 固定 30 秒。",
-        "default": "lyria-3.5"
+        "description": "默认 lyria-3.5（整首歌）。lyria-3-clip-preview 固定 30 秒。"
       },
       "ELEVENLABS_API_KEY": {
         "type": "string",
@@ -68,9 +64,9 @@
       },
       "ELEVENLABS_MODEL": {
         "type": "string",
+        "default": "music_v1",
         "title": "ElevenLabs 音乐模型",
-        "description": "默认 music_v1（接口默认值）。可选 music_v2、music_v2_5。",
-        "default": "music_v1"
+        "description": "默认 music_v1（接口默认值）。可选 music_v2、music_v2_5。"
       }
     }
   }

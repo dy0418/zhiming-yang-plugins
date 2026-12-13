@@ -2,10 +2,6 @@
   "name": "thinker-os",
   "version": "0.1.0",
   "description": "思维操作系统：基于指定公众人物的公开言论、著作与行为记录，整理出这个人的思维操作系统——信念、价值排序、思维模型、决策程序、关键问题、反面清单与盲区，再按这套框架一步步推演你的决定、机会与创新问题，可让多位人物圆桌对照，也可复盘过去的决定。每句引语都对出处逐字核对，推演与原话严格区分，内置多位人物的已核对画像，报告落成 Markdown 与 Word 文件。",
-  "description_i18n": {
-    "en": "Thinker OS: builds a documented picture of a named public figure's operating system for thinking — beliefs, values, mental models, decision procedure, key questions, anti-models and blind spots — from public statements, writings and records of what they did, then applies that framework step by step to your decision, opportunity or innovation problem, with multi-figure roundtables and reviews of past decisions. Every quote is verified word for word against its source, inferences are kept strictly apart from quotes, verified profiles of several figures are built in, and reports are delivered as Markdown and Word files.",
-    "zh-CN": "思维操作系统：基于指定公众人物的公开言论、著作与行为记录，整理出这个人的思维操作系统——信念、价值排序、思维模型、决策程序、关键问题、反面清单与盲区，再按这套框架一步步推演你的决定、机会与创新问题，可让多位人物圆桌对照，也可复盘过去的决定。每句引语都对出处逐字核对，推演与原话严格区分，内置多位人物的已核对画像，报告落成 Markdown 与 Word 文件。"
-  },
   "author": {
     "name": "Jimmy"
   },
@@ -22,5 +18,6 @@
     "first principles",
     "thinker"
   ],
-  "skills": "./skills"
+  "skills": "./skills",
+  "displayName": "Thinker OS"
 }

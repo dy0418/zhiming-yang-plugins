@@ -2,10 +2,6 @@
   "name": "industry-briefing",
   "version": "0.1.0",
   "description": "行业内参：为老板和管理团队做行业深度内参。联网采集公开信息，按政策监管、资本与市场、技术与产品、竞争格局等维度梳理，去重核实后写成日报、周报、专题内参与快讯，落成 Markdown 文件，并推送到钉钉、飞书、企业微信的群机器人或成员账号，以及个人微信（企业微信应用消息、Server酱、PushPlus）；配合定时自动化可以每天定时生成并送达。",
-  "description_i18n": {
-    "en": "Industry briefing: in-depth industry intelligence for executives and management teams. Collects public information online, organises it along policy and regulation, capital and markets, technology and products, and the competitive landscape, verifies and de-duplicates it, then writes daily and weekly briefings, deep dives and flash notes as Markdown files, and pushes them to DingTalk, Feishu and WeCom group robots or member accounts, and to personal WeChat (WeCom app messages, ServerChan, PushPlus); with a scheduled automation it generates and delivers at a set time each day.",
-    "zh-CN": "行业内参：为老板和管理团队做行业深度内参。联网采集公开信息，按政策监管、资本与市场、技术与产品、竞争格局等维度梳理，去重核实后写成日报、周报、专题内参与快讯，落成 Markdown 文件，并推送到钉钉、飞书、企业微信的群机器人或成员账号，以及个人微信（企业微信应用消息、Server酱、PushPlus）；配合定时自动化可以每天定时生成并送达。"
-  },
   "author": {
     "name": "Jimmy"
   },
@@ -93,9 +89,9 @@
       },
       "FEISHU_RECEIVE_ID_TYPE": {
         "type": "string",
+        "default": "open_id",
         "title": "飞书接收人 ID 类型",
-        "description": "open_id（默认）、user_id、union_id 或 email，要和上一项填的 ID 是同一种。",
-        "default": "open_id"
+        "description": "open_id（默认）、user_id、union_id 或 email，要和上一项填的 ID 是同一种。"
       },
       "WECOM_WEBHOOK": {
         "type": "string",
@@ -138,5 +134,6 @@
         "description": "进阶：再加第二个群或另一位收件人。填一个 JSON 数组，每项形如 [{\"id\":\"boss-group\",\"type\":\"dingtalk_group\",\"webhook\":\"https://…\"}]，type 只能是内置通道名，配置项名与上面各项的英文变量名一致（见 README）。"
       }
     }
-  }
+  },
+  "displayName": "行业内参"
 }

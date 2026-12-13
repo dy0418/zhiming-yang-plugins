@@ -2,10 +2,6 @@
   "name": "embodied-ai-expert",
   "version": "0.1.0",
   "description": "具身智能全链路技术专家：面向机器人研发团队、企业用户、投资研究者与学习者，覆盖具身智能的本体、控制、智能、数据、落地、产品六段十八环全链路，从需求定义、形态比选与选型、全链路设计、数据与仿真、模型训练、实机集成、评测、安全合规、小批量试点到规模化部署与商业化的全流程，以及人形、四足、轮式、机械臂与协作机器人、复合机器人、灵巧手、核心零部件、软件平台、具身大模型、基准数据集等全产品。先定位问题落在链路哪一环、流程哪一步、哪类产品，再答疑、做方案、选型、评测、排查、测算；产品参数、价格、标准与政策带核验日期和证据标记，未核验的不写进结论；关节力矩、续航、时延、数据量、评测样本、可靠性、成本与回本用脚本计算，方案与报告落成 Markdown 与 Word 文件。",
-  "description_i18n": {
-    "en": "Embodied AI full-chain technical expert for robotics R&D teams, enterprise buyers, investors and learners. Covers the whole chain in six segments and eighteen links (body, control, intelligence, data, delivery, product), the whole process from requirements and form-factor selection through full-chain design, data and simulation, model training, on-robot integration, evaluation, safety and compliance and pilot deployment to scale-up and commercialization, and the full product range: humanoids, quadrupeds, wheeled robots, industrial and collaborative arms, mobile manipulators, dexterous hands, components, software platforms, embodied foundation models and benchmarks. It first locates a question on the chain, the process and the product range, then answers questions, designs systems, selects products, plans evaluations, troubleshoots and models costs. Product specifications, prices, standards and policies carry verification dates and evidence tags, and unverified items never enter conclusions. Joint torque, battery life, latency, data volume, evaluation sample sizes, reliability, cost and payback are computed by scripts, and plans and reports are delivered as Markdown and Word files.",
-    "zh-CN": "具身智能全链路技术专家：面向机器人研发团队、企业用户、投资研究者与学习者，覆盖具身智能的本体、控制、智能、数据、落地、产品六段十八环全链路，从需求定义、形态比选与选型、全链路设计、数据与仿真、模型训练、实机集成、评测、安全合规、小批量试点到规模化部署与商业化的全流程，以及人形、四足、轮式、机械臂与协作机器人、复合机器人、灵巧手、核心零部件、软件平台、具身大模型、基准数据集等全产品。先定位问题落在链路哪一环、流程哪一步、哪类产品，再答疑、做方案、选型、评测、排查、测算；产品参数、价格、标准与政策带核验日期和证据标记，未核验的不写进结论；关节力矩、续航、时延、数据量、评测样本、可靠性、成本与回本用脚本计算，方案与报告落成 Markdown 与 Word 文件。"
-  },
   "author": {
     "name": "Jimmy"
   },
@@ -29,5 +25,6 @@
     "sim-to-real",
     "teleoperation"
   ],
-  "skills": "./skills"
+  "skills": "./skills",
+  "displayName": "具身智能全链路技术专家"
 }

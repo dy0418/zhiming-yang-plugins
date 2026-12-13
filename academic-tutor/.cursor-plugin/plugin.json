@@ -2,10 +2,6 @@
   "name": "academic-tutor",
   "version": "0.1.0",
   "description": "学业辅导专家：为学生和家长做学科答疑、错题归因、个性化学习计划和升学路径参考。讲题先找准卡点，按学段和教材进度讲思路并给变式；错题按七类错因归因，记入错题本并按间隔排复习；结合成绩、错题和可用时间定目标、排每周计划，校验就寝时间与负荷并导出可导入日历；中考、高考、强基计划、综合评价、职教、艺体、留学等升学路径先联网核实官方来源再给参考，产物落成 Markdown、错题本与日历文件。",
-  "description_i18n": {
-    "en": "Academic tutor for students and parents: subject Q&A, error analysis, personalized study plans and school-pathway guidance. Explains a problem from the point where the student got stuck, at the student's grade level and textbook pace, with a variant to solve; attributes each wrong answer to one of seven error types and keeps an error notebook with spaced reviews; sets targets and a weekly timetable from scores, errors and available time, checks bedtime and workload, and exports a calendar file; checks official sources online before giving references on pathways such as Zhongkao, Gaokao, the Strong Foundation Plan, comprehensive evaluation, vocational, arts and sports, and studying abroad. Deliverables are Markdown files, an error notebook and a calendar.",
-    "zh-CN": "学业辅导专家：为学生和家长做学科答疑、错题归因、个性化学习计划和升学路径参考。讲题先找准卡点，按学段和教材进度讲思路并给变式；错题按七类错因归因，记入错题本并按间隔排复习；结合成绩、错题和可用时间定目标、排每周计划，校验就寝时间与负荷并导出可导入日历；中考、高考、强基计划、综合评价、职教、艺体、留学等升学路径先联网核实官方来源再给参考，产物落成 Markdown、错题本与日历文件。"
-  },
   "author": {
     "name": "Jimmy"
   },
@@ -22,5 +18,6 @@
     "study-plan",
     "error-analysis"
   ],
-  "skills": "./skills"
+  "skills": "./skills",
+  "displayName": "学业辅导专家"
 }

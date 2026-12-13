@@ -50,11 +50,20 @@ function userConfigToVariables(userConfig) {
 }
 
 function transformPluginManifest(zcode) {
-  const out = { ...zcode };
-  delete out.userConfig;
+  const allowed = new Set([
+    "name", "displayName", "description", "version", "author", "license",
+    "keywords", "category", "skills", "mcpServers",
+  ]);
+  const out = {};
+  for (const k of allowed) {
+    if (zcode[k] !== undefined) out[k] = zcode[k];
+  }
   if (zcode.userConfig) {
     const variables = userConfigToVariables(zcode.userConfig);
     if (variables) out.variables = variables;
+  }
+  if (out.author) {
+    out.author = { name: out.author.name || "Jimmy" };
   }
   return out;
 }
@@ -139,15 +148,14 @@ for (const dirName of listPluginDirs()) {
 
 const cursorMarketplace = {
   name: marketplace.name,
-  owner: { name: "Jimmy", email: "jimmy@local" },
+  owner: { name: "Jimmy", email: "dy0418@gitee.com" },
   metadata: {
     description: marketplace.description || "zhiming.yang 的 Cursor 插件市场（由 ZCode 市场迁移）",
     version: "1.0.0",
   },
-  plugins: [...listed.values()].sort((a, b) => a.name.localeCompare(b.name)),
+  plugins: [],
 };
 
-writeJson(join(ROOT, ".cursor-plugin", "marketplace.json"), cursorMarketplace);
 if (existsSync(legacyMarketplacePath)) {
   unlinkSync(legacyMarketplacePath);
 }
@@ -181,6 +189,21 @@ for (const file of mcpFiles) {
   writeFileSync(file, next, "utf8");
 }
 
+// Minimal marketplace entries (Cursor schema: name, source, description only)
+cursorMarketplace.plugins = [...listed.values()]
+  .sort((a, b) => a.name.localeCompare(b.name))
+  .map((entry) => ({
+    name: entry.name,
+    source: normalizeSource(entry.source),
+    description:
+      entry.description ||
+      entry.description_i18n?.["zh-CN"] ||
+      entry.displayName ||
+      entry.name,
+  }));
+
+writeJson(join(ROOT, ".cursor-plugin", "marketplace.json"), cursorMarketplace);
+
 console.log(
   JSON.stringify(
     {
@@ -189,6 +212,7 @@ console.log(
       marketplaceEntries: cursorMarketplace.plugins.length,
       mcpFilesTouched: mcpCount,
       root: ROOT,
+      next: "node scripts/sanitize-cursor-schema.mjs",
     },
     null,
     2,

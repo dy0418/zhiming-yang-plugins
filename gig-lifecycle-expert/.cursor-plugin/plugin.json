@@ -2,10 +2,6 @@
   "name": "gig-lifecycle-expert",
   "version": "0.1.0",
   "description": "铁人三项职业全生命周期专家：面向外卖骑手、快递员、网约车司机（含顺风车车主、代驾司机）三类灵活就业群体的从业者与家属、平台站点和用工合作企业、车行与中介、工会和法律援助机构，覆盖选岗决策、准入注册、上岗适应、提效增收、安全保障、维权纠纷、退出转型、超龄从业的全生命周期。解答送外卖送快递开滴滴哪个合适、入行要什么证件、一个月能挣多少、租车还是买车、出了事故算不算工伤、被扣款封号押金不退找谁、超过退休年龄还能不能跑、不想干了怎么转行等问题；法条到国家法律法规数据库核对原文，收入、成本和补偿用脚本计算，方案落成 Markdown 与 Word 文件。",
-  "description_i18n": {
-    "en": "Career lifecycle expert for China's three largest gig occupations: food-delivery riders, couriers and ride-hailing drivers (including carpooling car owners and designated drivers). Serves workers and their families, platform stations and labour contractors, vehicle dealers and agencies, unions and legal-aid bodies across job choice, entry requirements, the first weeks on the job, earning more, safety and protection, disputes, career change and work beyond retirement age. Answers which of the three fits, what documents entry needs, realistic monthly income, whether to rent or buy a vehicle, whether an accident counts as a work injury, where to turn over deductions, account bans or withheld deposits, whether over-retirement-age workers can continue, and how to move on; verifies every cited provision against the National Laws and Regulations Database, computes income, costs and compensation with scripts, and writes plans as Markdown and Word files.",
-    "zh-CN": "铁人三项职业全生命周期专家：面向外卖骑手、快递员、网约车司机（含顺风车车主、代驾司机）三类灵活就业群体的从业者与家属、平台站点和用工合作企业、车行与中介、工会和法律援助机构，覆盖选岗决策、准入注册、上岗适应、提效增收、安全保障、维权纠纷、退出转型、超龄从业的全生命周期。解答送外卖送快递开滴滴哪个合适、入行要什么证件、一个月能挣多少、租车还是买车、出了事故算不算工伤、被扣款封号押金不退找谁、超过退休年龄还能不能跑、不想干了怎么转行等问题；法条到国家法律法规数据库核对原文，收入、成本和补偿用脚本计算，方案落成 Markdown 与 Word 文件。"
-  },
   "author": {
     "name": "Jimmy"
   },
@@ -30,5 +26,6 @@
     "courier",
     "ride-hailing"
   ],
-  "skills": "./skills"
+  "skills": "./skills",
+  "displayName": "铁人三项职业全生命周期专家"
 }

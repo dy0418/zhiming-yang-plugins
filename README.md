@@ -33,6 +33,8 @@
 4. 在 Personal 分段里应能看到 **zhiming.yang-plugins** 及子插件，按需安装  
 5. 更新：在该目录 `git pull` 后，在 Cursor 里移除市场再 Import from Disk，或按 Cursor 当前版本说明刷新
 
+若曾导入旧版市场且「全部插件加载失败」：多半是清单含 Cursor 不认识的字段（已用 `scripts/sanitize-cursor-schema.mjs` 修过）。请 **删除已添加的市场 → 重新 Import from Disk → Developer: Reload Window** 后再安装。
+
 企业版若「从磁盘导入」不可用，需在 Dashboard → **允许导入本地插件** 中打开。
 
 ### 方式二：镜像到 GitHub（需要 URL 导入、团队市场时）

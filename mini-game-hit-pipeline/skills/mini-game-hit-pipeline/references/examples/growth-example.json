@@ -1,0 +1,31 @@
+{
+  "_comment": "示例数据，不是行业基准：所有数字都是为了让脚本跑起来而编的，用的时候换成自己后台的真实数据。留存和 ARPDAU 应当和同一项目的 econ.json 保持一致；ARPDAU 取 econ.md 里「之后每天」的合计。",
+  "currency": "¥",
+  "target_dau": 10000000,
+  "horizon_days": 365,
+  "start_dau": 0,
+  "retention": { "d1": 0.40, "d3": 0.22, "d7": 0.14, "d30": 0.06 },
+  "cpi": 0.8,
+  "cpi_weekly_drift": 0.02,
+  "cpi_max": 1.2,
+  "budget": [
+    { "from_day": 1, "daily": 40000 },
+    { "from_day": 8, "daily": 60000 },
+    { "from_day": 15, "daily": 90000 },
+    { "from_day": 22, "daily": 135000 },
+    { "from_day": 29, "daily": 200000 },
+    { "from_day": 36, "daily": 300000 },
+    { "from_day": 43, "daily": 450000 },
+    { "from_day": 50, "daily": 650000 },
+    { "from_day": 57, "daily": 900000 },
+    { "from_day": 64, "daily": 1100000 }
+  ],
+  "organic_daily": 3000,
+  "organic_weekly_growth": 0.02,
+  "viral_coef": 0.05,
+  "arpdau_ads": 0.2286,
+  "arpdau_ads_day0": 0.153,
+  "arpdau_iap": 0,
+  "ad_credit": { "rate": 0.4, "days": 30 },
+  "capacity": { "peak_concurrency_ratio": 0.1, "requests_per_session": 30, "session_minutes": 5, "sessions_per_day": 1.5 }
+}

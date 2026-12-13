@@ -1,0 +1,17 @@
+{
+  "cameras": [
+    { "name": "头部相机", "width": 1920, "height": 1080, "fps": 30, "bpp": 0.1 },
+    { "name": "左腕相机", "width": 1280, "height": 720, "fps": 30, "bpp": 0.1 },
+    { "name": "右腕相机", "width": 1280, "height": 720, "fps": 30, "bpp": 0.1 }
+  ],
+  "stateHz": 30,
+  "stateDims": 40,
+  "stateBytes": 4,
+  "hoursTarget": 2000,
+  "hoursPerDay": 4,
+  "yield": 70,
+  "daysPerWeek": 6,
+  "weeks": 12,
+  "operatorsPerStation": 1,
+  "costPerHour": 150
+}

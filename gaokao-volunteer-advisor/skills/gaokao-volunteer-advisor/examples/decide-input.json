@@ -1,0 +1,10 @@
+{
+  "_说明": "虚构示例：三个候选方向按八个默认维度打分（1 到 5 分）。把 _说明 删掉即可作为模板。",
+  "title": "三个候选方向的比选（虚构示例）",
+  "seed": 2026,
+  "alternatives": [
+    { "id": "A", "name": "锦江大学 01 组 · 计算机", "scores": { "platform": 4, "discipline": 4, "program": 5, "career": 5, "further": 4, "location": 4, "cost": 4, "fit": 3 } },
+    { "id": "B", "name": "青城大学 02 组 · 电子信息", "scores": { "platform": 4, "discipline": 4, "program": 4, "career": 4, "further": 4, "location": 5, "cost": 4, "fit": 5 } },
+    { "id": "C", "name": "嘉州医学院 01 组 · 护理", "scores": { "platform": 3, "discipline": 3, "program": 3, "career": 4, "further": 2, "location": 3, "cost": 4, "fit": 2 }, "veto": ["示例：体检受限，不可填报"] }
+  ]
+}

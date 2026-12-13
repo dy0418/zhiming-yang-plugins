@@ -1,0 +1,27 @@
+{
+  "name": "china-legal-opinion",
+  "version": "0.1.0",
+  "description": "中国法律全领域意见：解答合同、公司与破产、劳动与工伤、婚姻家事继承、侵权、知识产权、竞争、数据合规、税务、金融、行政处罚与复议诉讼、刑事、诉讼与仲裁等领域的法律问题，出具法律分析意见、合同审查意见、合规风险清单并起草函件；条文一律对国家法律法规数据库核验原文，自动提示新旧法与修改决定，计算诉讼时效、上诉期、复议期等法定期限，意见落成 Markdown 与 Word 文件。",
+  "description_i18n": {
+    "en": "China legal opinions across all practice areas: contract, company and bankruptcy, labor and work injury, family and succession, tort, intellectual property, competition, data compliance, tax, finance, administrative penalty, review and litigation, criminal, civil procedure and arbitration. Delivers legal analysis, contract review, compliance risk checklists and letters; verifies every cited provision against the National Laws and Regulations Database, flags new versions and amendments, computes statutory deadlines, and writes Markdown and Word files.",
+    "zh-CN": "中国法律全领域意见：解答合同、公司与破产、劳动与工伤、婚姻家事继承、侵权、知识产权、竞争、数据合规、税务、金融、行政处罚与复议诉讼、刑事、诉讼与仲裁等领域的法律问题，出具法律分析意见、合同审查意见、合规风险清单并起草函件；条文一律对国家法律法规数据库核验原文，自动提示新旧法与修改决定，计算诉讼时效、上诉期、复议期等法定期限，意见落成 Markdown 与 Word 文件。"
+  },
+  "author": {
+    "name": "Jimmy"
+  },
+  "license": "MIT",
+  "keywords": [
+    "法律意见",
+    "法律咨询",
+    "合同审查",
+    "合规",
+    "法条核验",
+    "诉讼时效",
+    "legal-opinion",
+    "contract-review",
+    "compliance",
+    "statute",
+    "prc-law"
+  ],
+  "skills": "./skills"
+}

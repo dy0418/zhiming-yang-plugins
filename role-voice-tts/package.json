@@ -1,0 +1,13 @@
+{
+  "name": "role-voice-tts-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Character voice TTS MCP server for ZCode: voice cloning, character voice library, multi-provider speech synthesis.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}

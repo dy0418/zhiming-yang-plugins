@@ -1,0 +1,28 @@
+{
+  "name": "k12-courseware-studio",
+  "version": "0.1.0",
+  "description": "K12 课件工坊：面向小学、初中、高中全学科的备课全链路——对标课程标准做教材与学情分析，规划单元与课时切分，设计素养导向的教学目标、重难点、教学环节、板书与分层作业，再据此生成课堂课件（含逐页讲稿）、教案、导学案与作业卷，并做时间闭合、容量密度、答案完整性等质检。给出一个课题或一份现成教案，即可产出一套可直接上课的文件。",
+  "description_i18n": {
+    "en": "K12 Courseware Studio: the full lesson-preparation chain for every primary, junior-high and senior-high subject. It aligns with the curriculum standards to analyze the textbook and the students, plans the unit and its lesson split, designs competency-based objectives, key and difficult points, teaching phases, blackboard layout and tiered homework, then generates the classroom slides with per-slide speaker notes, the lesson plan, the guided learning sheet and the homework sheet, and checks time closure, text density and answer completeness. Give it a topic or an existing lesson plan and it delivers a ready-to-teach set of files.",
+    "zh-CN": "K12 课件工坊：面向小学、初中、高中全学科的备课全链路——对标课程标准做教材与学情分析，规划单元与课时切分，设计素养导向的教学目标、重难点、教学环节、板书与分层作业，再据此生成课堂课件（含逐页讲稿）、教案、导学案与作业卷，并做时间闭合、容量密度、答案完整性等质检。给出一个课题或一份现成教案，即可产出一套可直接上课的文件。"
+  },
+  "author": {
+    "name": "Jimmy"
+  },
+  "license": "MIT",
+  "keywords": [
+    "courseware",
+    "lesson-plan",
+    "teaching-design",
+    "worksheet",
+    "k12",
+    "课件",
+    "教案",
+    "备课",
+    "导学案",
+    "学习任务单",
+    "作业设计",
+    "单元规划"
+  ],
+  "skills": "./skills"
+}

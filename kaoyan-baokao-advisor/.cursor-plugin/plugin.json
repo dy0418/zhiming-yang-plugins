@@ -1,0 +1,26 @@
+{
+  "name": "kaoyan-baokao-advisor",
+  "version": "0.1.0",
+  "description": "考研报考决策专家：为考研人做择校择专业的定位、比选与决策。按当年的招生工作管理规定核对报考资格、考试科目、加分与专项计划；逐校采集招生章程、专业目录、复试线、复试名单和拟录取名单，以复试线、录取边缘分、稳妥分为锚点，结合考生的分科估分估计录取把握并分冲刺、均衡、稳妥三档，按读研目的和风险偏好做价值评分与排序，给出首选、带切换条件的备选、目标分数拆解和调剂预案；能查国家线、解释专业代码、预检调剂资格，报告落成 Markdown 与 PPT。",
+  "description_i18n": {
+    "en": "Postgraduate entrance exam application advisor for China: positioning, comparison and decision support for choosing a school and major. Checks eligibility, exam subjects, bonus points and special programmes against the current annual admissions regulation; collects each school's admission charter, subject catalogue, retest score lines, retest lists and admitted lists; estimates the chance of admission from three anchors (retest line, admission margin, safe score) and the applicant's subject-level score estimates, graded as reach, balanced or safe; scores and ranks candidates by study goal and risk appetite; delivers a first choice with a conditional backup, subject score targets and a transfer plan. Ships the 2024 to 2026 national score lines and the 2022 discipline catalogue for line lookups, major-code lookup and transfer-eligibility pre-checks, and writes reports as Markdown and PPT.",
+    "zh-CN": "考研报考决策专家：为考研人做择校择专业的定位、比选与决策。按当年的招生工作管理规定核对报考资格、考试科目、加分与专项计划；逐校采集招生章程、专业目录、复试线、复试名单和拟录取名单，以复试线、录取边缘分、稳妥分为锚点，结合考生的分科估分估计录取把握并分冲刺、均衡、稳妥三档，按读研目的和风险偏好做价值评分与排序，给出首选、带切换条件的备选、目标分数拆解和调剂预案；能查国家线、解释专业代码、预检调剂资格，报告落成 Markdown 与 PPT。"
+  },
+  "author": {
+    "name": "Jimmy"
+  },
+  "license": "MIT",
+  "keywords": [
+    "考研",
+    "报考",
+    "择校",
+    "选专业",
+    "调剂",
+    "国家线",
+    "复试线",
+    "kaoyan",
+    "postgraduate-admissions",
+    "graduate-school-choice"
+  ],
+  "skills": "./skills"
+}

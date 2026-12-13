@@ -1,0 +1,36 @@
+{
+  "about": "公众号正文排版主题。所有样式都是行内样式，粘贴进公众号编辑器后才会保留。",
+  "defaults": {
+    "size": 16,
+    "lineHeight": 1.75,
+    "align": "justify",
+    "letterSpacing": 0.5,
+    "paraSpacing": 1.5,
+    "radius": 4,
+    "fontKey": "sans"
+  },
+  "fonts": {
+    "sans": "-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif",
+    "serif": "'Songti SC','STSong','SimSun','Noto Serif CJK SC',serif"
+  },
+  "headingStyles": {
+    "left-bar": "标题左侧一条强调色竖线",
+    "underline": "标题下面一小段强调色横线",
+    "bg": "浅色色块底",
+    "plain": "只加粗",
+    "center": "居中加粗，上下留白"
+  },
+  "themes": [
+    { "id": "clean", "name": "简洁白", "color": "#333333", "accent": "#07C160", "muted": "#888888", "strong": "#07C160", "heading": { "size": 19, "color": "#1A1A1A", "style": "left-bar" }, "quote": { "bg": "#F7F7F7", "border": "#DDDDDD", "color": "#666666" }, "note": "百搭，适合大多数账号" },
+    { "id": "warm", "name": "暖橙", "color": "#3A322C", "accent": "#E8552A", "muted": "#9A8F86", "strong": "#E8552A", "heading": { "size": 19, "color": "#2B2622", "style": "underline" }, "quote": { "bg": "#FDF3EC", "border": "#E8552A", "color": "#7A6A60" }, "note": "情感、生活方式、亲子" },
+    { "id": "ink", "name": "墨绿", "color": "#2F3A36", "accent": "#1F6F5B", "muted": "#8A9994", "strong": "#1F6F5B", "heading": { "size": 19, "color": "#143D32", "style": "bg", "bg": "#EAF4EF" }, "quote": { "bg": "#F1F7F4", "border": "#1F6F5B", "color": "#4F625B" }, "note": "读书、成长、方法论" },
+    { "id": "blue", "name": "商务蓝", "color": "#2B2F36", "accent": "#1F5FBF", "muted": "#8A9099", "strong": "#1F5FBF", "heading": { "size": 19, "color": "#111827", "style": "left-bar" }, "quote": { "bg": "#F2F6FC", "border": "#1F5FBF", "color": "#55606E" }, "note": "行业分析、职场、财经" },
+    { "id": "bold", "name": "黑白强调", "color": "#222222", "accent": "#111111", "muted": "#888888", "strong": "#111111", "heading": { "size": 20, "color": "#000000", "style": "plain" }, "quote": { "bg": "#FFFFFF", "border": "#111111", "color": "#555555" }, "note": "观点、评论，不设浅色底，深色模式最稳" },
+    { "id": "serif", "name": "文艺宋体", "fontKey": "serif", "size": 16, "lineHeight": 2, "align": "left", "letterSpacing": 1, "color": "#3B3226", "accent": "#8A6A3B", "muted": "#9C8F80", "strong": "#8A6A3B", "heading": { "size": 19, "color": "#3B3226", "style": "center" }, "quote": { "bg": "#FAF6EF", "border": "#C9B79A", "color": "#6E6052" }, "note": "随笔、人物、文化" }
+  ],
+  "linkModes": {
+    "plain": "只留链接文字，丢掉地址（默认：多数账号的正文外链不可点击）",
+    "show": "链接文字后面用括号写出网址，方便读者复制",
+    "keep": "保留可点击的链接，只适合已开通外链权限的账号"
+  }
+}

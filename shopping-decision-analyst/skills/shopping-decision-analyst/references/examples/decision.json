@@ -1,0 +1,162 @@
+{
+  "title": "示例：5000 元档手机怎么选",
+  "subtitle": "甲机、乙机、丙机、丁机四款对比。型号和价格都是虚构的，只用来说明卡片长什么样。",
+  "date": "2026-12-13",
+  "asOf": "2026-12-13 21:00",
+  "budget": 5200,
+  "currency": "元",
+  "scaleMax": 10,
+  "verdict": {
+    "pick": "甲机",
+    "amount": 4599,
+    "channel": "京东自营，叠平台券和购新补贴",
+    "when": "现在就买",
+    "confidence": "中",
+    "oneLine": "满足全部硬约束的候选里，甲机综合得分最高，净支出 4,599 元也是全场最低；乙机只是影像更强，要多花 449 元。",
+    "why": [
+      "到手价 4,599 元：页面价 5,499 元，平台券减 400 元，购新补贴减 500 元",
+      "需求契合 8.5 分：主摄、电池、重量三项核心场景都满足",
+      "渠道是平台自营，退换和保修规则清楚",
+      "结论稳健：权重和评分扰动后，甲机在 85% 的模拟里排第一"
+    ],
+    "switchIf": [
+      "乙机到手价降到 4,249 元以下（比现在再低 799 元）时，改选乙机",
+      "如果你把需求契合的权重放到 64% 以上，乙机更合适",
+      "丁机的系统更新年限查实不少于 4 年、而你不在意拍照，可以省 300 元"
+    ],
+    "runnerUp": "乙机：影像最强、质感更好，但贵 449 元，换新补贴也拿不到。"
+  },
+  "weights": { "fit": 35, "cost": 30, "channel": 15, "risk": 20 },
+  "names": { "fit": "需求契合", "cost": "价格", "channel": "渠道与售后", "risk": "风险" },
+  "candidates": [
+    {
+      "id": "a",
+      "name": "甲机",
+      "status": "推荐",
+      "price": 4599,
+      "listPrice": 5999,
+      "total": 8.13,
+      "winRate": 0.852,
+      "scores": { "fit": 8.5, "cost": 7.3, "channel": 9, "risk": 8 },
+      "pros": ["到手价最低档位里拍照最强", "12 期分期，可按 0.6% 每期手续费算", "自营渠道，退换规则清楚"],
+      "cons": ["没有无线充电", "系统更新年限没有查到官方承诺"],
+      "constraints": [
+        { "name": "内存 12GB 及以上", "status": "pass" },
+        { "name": "重量 200g 以内", "status": "pass", "note": "官方标称 187g" }
+      ]
+    },
+    {
+      "id": "b",
+      "name": "乙机",
+      "status": "备选",
+      "price": 5048,
+      "listPrice": 6299,
+      "total": 7.73,
+      "winRate": 0.142,
+      "scores": { "fit": 9, "cost": 6.6, "channel": 8, "risk": 7 },
+      "pros": ["影像最强", "质感好"],
+      "cons": ["贵 449 元", "售价超过 6000 元，购新补贴拿不到", "旧机自己卖比换新多 150 元"],
+      "constraints": [{ "name": "内存 12GB 及以上", "status": "pass" }]
+    },
+    {
+      "id": "d",
+      "name": "丁机",
+      "status": "待确认",
+      "price": 4299,
+      "total": 7.25,
+      "winRate": 0.006,
+      "scores": { "fit": 7, "cost": 7.8, "channel": 7, "risk": 7 },
+      "pros": ["比甲机便宜 300 元", "按三年折算每年 1,200 元，是三台里最低的"],
+      "cons": ["系统更新年限没查到"],
+      "constraints": [{ "name": "系统更新不少于 4 年", "status": "unknown", "note": "没查到官方承诺" }]
+    },
+    {
+      "id": "c",
+      "name": "丙机",
+      "status": "否决",
+      "price": 3999,
+      "total": 6.7,
+      "scores": { "fit": 6, "cost": 8.3, "channel": 6, "risk": 6 },
+      "pros": ["便宜"],
+      "cons": ["内存不够"],
+      "constraints": [{ "name": "内存 12GB 及以上", "status": "fail", "note": "这个价位只有 8GB 版本" }]
+    }
+  ],
+  "priceTable": [
+    {
+      "candidate": "甲机",
+      "channel": "京东自营",
+      "price": 5499,
+      "discounts": "平台券 -400",
+      "subsidy": "购新补贴 -500",
+      "tradeIn": "",
+      "fees": "",
+      "paid": 4599,
+      "net": 4599,
+      "installment": "12 期 × 410.84",
+      "source": "https://example.com/item/001",
+      "checkedAt": "2026-12-13",
+      "grade": "B"
+    },
+    {
+      "candidate": "甲机",
+      "channel": "拼多多百亿补贴",
+      "price": 4799,
+      "discounts": "",
+      "subsidy": "",
+      "tradeIn": "",
+      "fees": "",
+      "paid": 4799,
+      "net": 4679,
+      "installment": "不分期",
+      "source": "用户提供的商品页截图",
+      "checkedAt": "2026-12-13",
+      "grade": "A"
+    },
+    {
+      "candidate": "乙机",
+      "channel": "天猫旗舰店",
+      "price": 6199,
+      "discounts": "",
+      "subsidy": "拿不到（售价超过 6000 元）",
+      "tradeIn": "旧机抵扣 -900，换新补贴 -300",
+      "fees": "碎保 +199",
+      "paid": 5198,
+      "net": 5048,
+      "installment": "不分期",
+      "source": "旗舰店商品页",
+      "checkedAt": "2026-12-13",
+      "grade": "B"
+    }
+  ],
+  "ownCost": {
+    "years": 3,
+    "rows": [
+      { "name": "甲机", "purchase": 4599, "energyTotal": 0, "recurringTotal": 300, "residualValue": 1200, "total": 3699, "annualized": 1233 },
+      { "name": "乙机", "purchase": 5048, "energyTotal": 0, "recurringTotal": 300, "residualValue": 1500, "total": 3848, "annualized": 1282.67 },
+      { "name": "丁机", "purchase": 4299, "energyTotal": 0, "recurringTotal": 200, "residualValue": 900, "total": 3599, "annualized": 1199.67 }
+    ]
+  },
+  "timing": [
+    "数码产品的购新补贴，2026 年的政策有效到 12 月 31 日；2027 年的政策还没公布",
+    "双12 刚过，下一个大促通常在 1 月的年货节，历史降幅一般小于双11",
+    "没有查到这款的历史价格记录，判不了现在是高位还是低位"
+  ],
+  "risks": [
+    "百亿补贴渠道便宜 80 元，但店铺是第三方，保修和退换规则要逐项确认",
+    "补贴单要求申领人、付款人、收货人是同一个人，发票抬头要对应",
+    "页面上的分期是每期 0.6% 手续费，真实年化约 13%，不是 7.2%"
+  ],
+  "checklist": [
+    "核对型号：12GB + 256GB，国行全新，不是官翻或后封",
+    "确认购新补贴资格还没用过，收货地址在支持范围内",
+    "下单页逐项核对：初始价、优惠让利、补贴金额、最终价",
+    "确认店铺类型和保修政策，截图保存商品页和订单页",
+    "分期的话，算清真实年化再决定"
+  ],
+  "sources": [
+    { "label": "甲机京东自营商品页", "url": "https://example.com/item/001", "at": "2026-12-13", "grade": "B" },
+    { "label": "用户提供的百亿补贴商品页截图", "at": "2026-12-13", "grade": "A" },
+    { "label": "《关于做好2026年家电以旧换新、数码和智能产品购新补贴工作的通知》（商办流通函2025年第469号）", "url": "https://www.gov.cn/zhengce/zhengceku/202512/content_7053369.htm", "at": "2026-12-13", "grade": "A" }
+  ]
+}

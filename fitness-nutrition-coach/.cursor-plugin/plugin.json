@@ -1,0 +1,35 @@
+{
+  "name": "fitness-nutrition-coach",
+  "version": "0.1.0",
+  "description": "私教与饮食专家顾问：私教和饮食专家合在一起，按减脂、增肌、练力量、维持的目标定制训练计划与饮食计划，居家、健身房、出差三种场景都能排课配餐。先建档评估身体与目标，按国家卫健委和中国营养学会的口径算出热量、蛋白质等营养目标并换算成食物交换份，排出一周课表和有氧安排并核对每个肌群的周训练量；再每天记体重、饮食、睡眠、步数和每次训练的重量次数，每周汇总体重走势、饮食与训练执行率、动作进步，按决策树给出下周怎么调。评估、训练计划、饮食计划、周复盘落成 Markdown 与 Word 文件。",
+  "description_i18n": {
+    "en": "Personal trainer and nutrition coach in one: custom training and meal plans for fat loss, muscle gain, strength or maintenance, for home, gym and business travel. Starts with a body and goal assessment, sets calorie and macro targets from China's national health commission and nutrition society references, converts them into food exchange portions, builds a weekly program with aerobic work and a per-muscle volume check, then tracks daily weight, food, sleep, steps and each workout, and reviews every week with trend, adherence and strength progress to decide the next adjustment. Assessments, training plans, meal plans and weekly reviews are delivered as Markdown and Word files.",
+    "zh-CN": "私教与饮食专家顾问：私教和饮食专家合在一起，按减脂、增肌、练力量、维持的目标定制训练计划与饮食计划，居家、健身房、出差三种场景都能排课配餐。先建档评估身体与目标，按国家卫健委和中国营养学会的口径算出热量、蛋白质等营养目标并换算成食物交换份，排出一周课表和有氧安排并核对每个肌群的周训练量；再每天记体重、饮食、睡眠、步数和每次训练的重量次数，每周汇总体重走势、饮食与训练执行率、动作进步，按决策树给出下周怎么调。评估、训练计划、饮食计划、周复盘落成 Markdown 与 Word 文件。"
+  },
+  "author": {
+    "name": "Jimmy"
+  },
+  "license": "MIT",
+  "keywords": [
+    "私教",
+    "健身教练",
+    "减脂",
+    "减肥",
+    "增肌",
+    "训练计划",
+    "饮食计划",
+    "餐单",
+    "营养",
+    "打卡",
+    "周复盘",
+    "居家健身",
+    "出差健身",
+    "fitness-coach",
+    "nutrition",
+    "meal-plan",
+    "workout-plan",
+    "fat-loss",
+    "muscle-gain"
+  ],
+  "skills": "./skills"
+}

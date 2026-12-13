@@ -1,0 +1,14 @@
+{
+  "name": "vision-studio-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Vision Studio MCP server for ZCode: object detection, OCR, face recognition, custom detector training and edge deployment.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node test/summary.mjs",
+    "test:mutation": "node test/mutation.mjs"
+  }
+}

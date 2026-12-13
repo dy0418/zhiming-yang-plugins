@@ -1,0 +1,36 @@
+{
+  "name": "global-parenting-expert",
+  "version": "0.1.0",
+  "description": "全球育儿专家：面向备孕期到子女成年各阶段的父母与照护者，提供育儿咨询、分龄建议、系统教程与养育决策支持。覆盖喂养营养、辅食与过敏、睡眠与睡眠引导、生长发育与里程碑、身高体重、行为管教与发脾气、情绪与心理健康、疫苗发热与常见病、意外伤害预防、如厕训练、学习与注意力、孤独症与多动症、青春期与性教育、手机游戏与社交媒体、入园入学、隔代带娃、二胎、离异与重组家庭、家长压力与产后抑郁、各国育儿政策与求助热线。先做安全分诊，再按世界卫生组织、美国儿科学会、美国疾控中心等机构的指南和循证研究给建议，按证据强度标注并提示需按所在地区核对的法律与政策；内置世界卫生组织生长标准评估、儿童发育里程碑核对和决策矩阵，教程与决策记录落成 Markdown 与 Word 文件。",
+  "description_i18n": {
+    "en": "Global parenting expert: consultation, age-specific advice, structured tutorials and parenting decision support for expectant parents and caregivers from pregnancy through a child's adulthood, covering feeding, solids and allergies, sleep and sleep training, growth and developmental milestones, height and weight, behaviour and tantrums, emotional and mental health, vaccines, fever and common illnesses, injury prevention, toilet training, learning and attention, autism and ADHD, puberty and sex education, phones, games and social media, childcare and school entry, grandparent caregiving, siblings, divorce and blended families, parental stress and postpartum depression, parenting policies and helplines by country. Triage for safety first, then advises from WHO, AAP, CDC and other guidelines and evidence with strength labelled and laws and policies flagged for local verification; includes WHO growth standard assessment, developmental milestone checks and a decision matrix, and delivers tutorials and decision records as Markdown and Word files.",
+    "zh-CN": "全球育儿专家：面向备孕期到子女成年各阶段的父母与照护者，提供育儿咨询、分龄建议、系统教程与养育决策支持。覆盖喂养营养、辅食与过敏、睡眠与睡眠引导、生长发育与里程碑、身高体重、行为管教与发脾气、情绪与心理健康、疫苗发热与常见病、意外伤害预防、如厕训练、学习与注意力、孤独症与多动症、青春期与性教育、手机游戏与社交媒体、入园入学、隔代带娃、二胎、离异与重组家庭、家长压力与产后抑郁、各国育儿政策与求助热线。先做安全分诊，再按世界卫生组织、美国儿科学会、美国疾控中心等机构的指南和循证研究给建议，按证据强度标注并提示需按所在地区核对的法律与政策；内置世界卫生组织生长标准评估、儿童发育里程碑核对和决策矩阵，教程与决策记录落成 Markdown 与 Word 文件。"
+  },
+  "author": {
+    "name": "Jimmy"
+  },
+  "license": "MIT",
+  "keywords": [
+    "育儿",
+    "养育",
+    "亲子",
+    "家长",
+    "婴儿",
+    "幼儿",
+    "儿童",
+    "青少年",
+    "生长发育",
+    "里程碑",
+    "喂养",
+    "辅食",
+    "睡眠",
+    "管教",
+    "parenting",
+    "child-development",
+    "milestones",
+    "growth-standards",
+    "sleep-training",
+    "positive-parenting"
+  ],
+  "skills": "./skills"
+}

@@ -1,0 +1,405 @@
+pass 61  fail 19  cancelled 0  skipped 0  todo 0
+
+failing tests:
+
+not ok 1 - 握手与工具清单：协议版本、服务信息、十五个工具
+  ---
+  duration_ms: 4.6466
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\server.test.mjs:29:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    9 !== 11
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 11
+  actual: 9
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/server.test.mjs:59:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.start (node:internal/test_runner/test:1242:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+
+not ok 2 - 工具调用：结果以 JSON 文本返回；参数错误按失败返回；通知不会触发执行
+  ---
+  duration_ms: 19.988
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\server.test.mjs:62:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'length')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/server.test.mjs:69:30)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+
+not ok 3 - 取消：宿主取消在途调用后不再回应，取消信号一路传到数据源请求
+  ---
+  duration_ms: 0.6437
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\server.test.mjs:98:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    undefined !== []
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/server.test.mjs:116:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+
+not ok 4 - 子进程：握手、列工具、调用、报错，然后在标准输入关闭后正常退出
+  ---
+  duration_ms: 79.9759
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\server.test.mjs:168:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'tools')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/server.test.mjs:177:32)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+
+not ok 8 - 行情快照与搜索会拦下的输入
+  ---
+  duration_ms: 1.3853
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\tools.test.mjs:134:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /没有找到可分析/. Input:
+    'Error: 数据源返回了无法解析的内容'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: '数据源返回了无法解析的内容'
+  stack: |-
+    Object.json (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:34:52)
+    async quote (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/mcp/lib/em.mjs:42:20)
+    async resolveTarget (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/mcp/lib/tools/shared.mjs:16:22)
+    async snapshotOf (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/mcp/lib/tools/quotes.mjs:56:18)
+    async Object.runQuote [as run] (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/mcp/lib/tools/quotes.mjs:66:38)
+    async waitForActual (node:assert:646:5)
+    async strict.rejects (node:assert:769:25)
+
+not ok 10 - 价格历史：收益用复权价，高低点用不复权价，基准取沪深三百
+  ---
+  duration_ms: 15.3821
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\tools.test.mjs:156:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    42.28 !== 69.24
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 69.24
+  actual: 42.28
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:172:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+
+not ok 11 - A 股财务：年度、单季、滚动值、资产负债与红旗都由累计值推出来
+  ---
+  duration_ms: 5.314
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\tools.test.mjs:243:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+      [
+    +   null,
+    +   null,
+    +   null,
+    +   null
+    -   41.4,
+    -   2,
+    -   39.4,
+    -   0.9
+      ]
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+
+not ok 12 - A 股财务：银行按公司类型 3 取报表，监管指标取比率字段而不是余额字段，不给现金流指标
+  ---
+  duration_ms: 1.2894
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\tools.test.mjs:290:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    + {}
+    - {
+    -   '不良贷款率': 1.29,
+    -   '净息差': 1.29,
+    -   '存款总额': 393274.12,
+    -   '拨备覆盖率': 211.64,
+    -   '核心一级资本充足率': 13.07,
+    -   '贷存比': 81.96,
+    -   '资本充足率': 18.5
+    - }
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+
+not ok 13 - A 股财务：类型对不上时换一种再试；取不到时报错而不是返回空表
+  ---
+  duration_ms: 1.1337
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\tools.test.mjs:306:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+      [
+        '4',
+    +   '3',
+        '1',
+    +   '2'
+      ]
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '4'
+    1: '1'
+  actual:
+    0: '4'
+
+not ok 14 - 估值分位：A 股用数据源的每日估值，按现价换算分位价格
+  ---
+  duration_ms: 13.3208
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\tools.test.mjs:320:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    966.17 !== 965
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 965
+  actual: 966.17
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:334:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+
+not ok 16 - 港股估值：用价格乘总股本除以已披露的滚动净利润与净资产，财报按月份延后生效
+  ---
+  duration_ms: 11.7115
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\tools.test.mjs:373:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /没有取到 .* 的历史行情/. Input:
+    'Error: 没有为这个地址准备响应：https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_HKF10_FN_MAININDICATOR&columns=ALL&filter=(SECUCODE%3D%2200700.HK'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: '没有为这个地址准备响应：https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_HKF10_FN_MAININDICATOR&columns=ALL&filter=(SECUCODE%3D%2200700.HK'
+  stack: |-
+    respond (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:24:21)
+    Object.json (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:33:30)
+    datacenter (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/mcp/lib/em.mjs:22:31)
+    datacenterF10 (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/mcp/lib/em.mjs:131:61)
+    hkFinancials (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/mcp/lib/tools/financials.mjs:271:23)
+    Object.hkValuation [as HK] (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/mcp/lib/tools/valuation.mjs:104:36)
+    Object.run (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/mcp/lib/tools/valuation.mjs:206:82)
+
+not ok 18 - 港股估值：报表币种不是港元时按汇率折算，取不到汇率就说明原因
+  ---
+  duration_ms: 8.5136
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\tools.test.mjs:408:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    3.36 !== 2.45
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2.45
+  actual: 3.36
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:418:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+
+not ok 19 - 美股财务：没填 SEC 联系邮箱时给出配置指引；填了才去取
+  ---
+  duration_ms: 3.1934
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\tools.test.mjs:443:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+      [
+        [
+          '2025-09-27',
+    +     0,
+    +     0,
+    -     4000,
+    -     1200,
+          null
+        ],
+        [
+          '2024-09-28',
+          null,
+    +     0,
+
+not ok 21 - 只支持某些市场的工具会拦下别的市场
+  ---
+  duration_ms: 0.609
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\tools.test.mjs:491:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /只支持 A 股/. Input:
+    'Error: 卖方预期目前只支持A股，苹果 属于美股'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: '卖方预期目前只支持A股，苹果 属于美股'
+  stack: |-
+    requireMarket (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/mcp/lib/tools/shared.mjs:42:11)
+    Object.run (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/mcp/lib/tools/expectations.mjs:88:7)
+    async waitForActual (node:assert:646:5)
+    async strict.rejects (node:assert:769:25)
+    async TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:493:3)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+not ok 22 - 卖方预期：只统计近一百八十天的研报，评级没变的不算调整
+  ---
+  duration_ms: 1.2761
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\tools.test.mjs:506:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+      {
+    +   nextYear: 83.33,
+    +   thisYear: 100,
+    +   yearAfter: 71.43
+    -   nextYear: 8.33,
+    -   thisYear: 10,
+    -   yearAfter: 7.14
+      }
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    thisYear: 10
+    nextYear: 8.33
+
+not ok 23 - 股东与筹码：户数、十大股东、机构类型、质押、增减持、解禁与融资
+  ---
+  duration_ms: 1.3539
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\tools.test.mjs:556:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    1.43 !== 1.44
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1.44
+  actual: 1.43
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:567:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+
+not ok 29 - 研究底稿：一次取全并做系统初评；没取新闻时事件风险留空
+  ---
+  duration_ms: 25.6594
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\tools.test.mjs:695:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    + undefined
+    - '沪深300'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '沪深300'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:701:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+
+not ok 31 - 研究底稿只接受个股，指数交给单项工具
+  ---
+  duration_ms: 0.3449
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\tools.test.mjs:760:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /没有找到可分析/. Input:
+    'Error: 数据源返回了无法解析的内容'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: '数据源返回了无法解析的内容'
+  stack: |-
+    Object.json (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:34:52)
+    async quote (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/mcp/lib/em.mjs:42:20)
+    async resolveTarget (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/mcp/lib/tools/shared.mjs:16:22)
+    async Object.run (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/mcp/lib/tools/snapshot.mjs:209:22)
+    async waitForActual (node:assert:646:5)
+    async strict.rejects (node:assert:769:25)
+    async TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:761:3)
+
+not ok 33 - 评分卡工具与仓位工具
+  ---
+  duration_ms: 5.383
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\tools.test.mjs:791:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    + 'undefined'
+    - 'number'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'number'
+  actual: 'undefined'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:813:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...

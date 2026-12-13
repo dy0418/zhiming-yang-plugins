@@ -1,0 +1,21 @@
+{
+  "_comment": "vehicle 子命令的示例。数字是编出来演示格式的，不是真实行情。rent=租车，own=自有，hire=以租代购。",
+  "months": [6, 12, 24, 36],
+  "options": [
+    { "name": "租车", "type": "rent", "monthly": 4500, "deposit": 5000, "maintenance": 200 },
+    { "name": "自有车", "type": "own", "price": 120000, "residualRate": 0.35, "lifeMonths": 96, "maintenance": 200 },
+    {
+      "name": "以租代购",
+      "type": "hire",
+      "price": 120000,
+      "residualRate": 0.35,
+      "lifeMonths": 96,
+      "down": 20000,
+      "monthly": 3800,
+      "term": 36,
+      "transferFee": 5000,
+      "penaltyRate": 0.1,
+      "maintenance": 200
+    }
+  ]
+}

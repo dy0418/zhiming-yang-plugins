@@ -1,0 +1,170 @@
+{
+  "snapshotDate": "2026-12-13",
+  "source": "国家标准全文公开系统 openstd.samr.gov.cn（按标准号或名称关键字检索，取 2026-12-13 的检索结果）",
+  "note": "verify.mjs 按每组的 keyword 重新检索并和 expect 比对：期望的标准查不到、状态变了（例如「即将实施」变成「现行」或「废止」）、出现了新标准，都会报出来。kind 取值：强标（强制性国家标准）、推标（推荐性国家标准）、指导（指导性技术文件）。采标表示该标准采用了国际标准，但不代表与对应国际标准的对应关系已核对。",
+  "groups": [
+    {
+      "id": "industrial-robot-safety",
+      "title": "工业机器人安全",
+      "keyword": "11291",
+      "expect": [
+        { "no": "GB 11291.1-2011", "name": "工业环境用机器人 安全要求 第1部分：机器人", "kind": "强标", "status": "现行", "published": "2011-05-12", "effective": "2011-10-01" },
+        { "no": "GB 11291.2-2013", "name": "机器人与机器人装备 工业机器人的安全要求 第2部分：机器人系统与集成", "kind": "强标", "status": "现行", "published": "2013-12-17", "effective": "2014-11-01" }
+      ]
+    },
+    {
+      "id": "humanoid-tech-requirements",
+      "title": "人形机器人技术要求",
+      "keyword": "48317",
+      "expect": [
+        { "no": "GB/T 48317.1-2026", "name": "人形机器人技术要求 第1部分：总则", "kind": "推标", "status": "即将实施", "published": "2026-09-28", "effective": "2027-04-01" },
+        { "no": "GB/T 48317.2-2026", "name": "人形机器人技术要求 第2部分：环境感知", "kind": "推标", "status": "即将实施", "published": "2026-09-28", "effective": "2027-04-01" },
+        { "no": "GB/T 48317.3-2026", "name": "人形机器人技术要求 第3部分：决策规划", "kind": "推标", "status": "即将实施", "published": "2026-09-28", "effective": "2027-04-01" },
+        { "no": "GB/T 48317.4-2026", "name": "人形机器人技术要求 第4部分：运动控制", "kind": "推标", "status": "即将实施", "published": "2026-09-28", "effective": "2027-04-01" },
+        { "no": "GB/T 48317.5-2026", "name": "人形机器人技术要求 第5部分：作业操作", "kind": "推标", "status": "即将实施", "published": "2026-09-28", "effective": "2027-04-01" }
+      ]
+    },
+    {
+      "id": "humanoid-sim-platform",
+      "title": "人形机器人仿真测试平台",
+      "keyword": "48316",
+      "expect": [
+        { "no": "GB/T 48316-2026", "name": "人形机器人 仿真测试平台技术规范", "kind": "推标", "status": "即将实施", "published": "2026-09-28", "effective": "2027-04-01" }
+      ]
+    },
+    {
+      "id": "embodied-data",
+      "title": "具身智能数据",
+      "keyword": "具身智能数据",
+      "expect": [
+        { "no": "GB/Z 218.1-2026", "name": "人工智能 具身智能数据质量规范 第1部分：真实数据", "kind": "指导", "status": "现行", "published": "2026-08-27", "effective": "" },
+        { "no": "GB/Z 220-2026", "name": "人工智能 具身智能数据生成平台技术要求", "kind": "指导", "status": "现行", "published": "2026-08-27", "effective": "" }
+      ]
+    },
+    {
+      "id": "collaborative-robot",
+      "title": "协作机器人",
+      "keyword": "36008",
+      "expect": [
+        { "no": "GB/T 36008-2018", "name": "机器人与机器人装备 协作机器人", "kind": "推标", "status": "现行", "published": "2018-03-15", "effective": "2018-10-01" }
+      ]
+    },
+    {
+      "id": "robot-safety-general",
+      "title": "机器人安全总则",
+      "keyword": "38244",
+      "expect": [
+        { "no": "GB/T 38244-2019", "name": "机器人安全总则", "kind": "推标", "status": "现行", "published": "2019-10-18", "effective": "2020-05-01" }
+      ]
+    },
+    {
+      "id": "industrial-robot-safety-application",
+      "title": "工业机器人安全要求应用规范",
+      "keyword": "20867",
+      "expect": [
+        { "no": "GB/T 20867.1-2024", "name": "机器人 安全要求应用规范 第1部分：工业机器人", "kind": "推标", "status": "现行", "published": "2024-08-23", "effective": "2025-03-01" }
+      ]
+    },
+    {
+      "id": "inspection-robot-safety",
+      "title": "巡检机器人安全",
+      "keyword": "44253",
+      "expect": [
+        { "no": "GB/T 44253-2024", "name": "巡检机器人安全要求", "kind": "推标", "status": "现行", "published": "2024-07-24", "effective": "2025-02-01" }
+      ]
+    },
+    {
+      "id": "household-service-robot-safety",
+      "title": "家用服务机器人安全",
+      "keyword": "41527",
+      "expect": [
+        { "no": "GB/T 41527-2022", "name": "家用和类似用途服务机器人安全通用要求", "kind": "推标", "status": "现行", "published": "2022-07-11", "effective": "2022-07-11" }
+      ]
+    },
+    {
+      "id": "education-robot-safety",
+      "title": "教育机器人安全",
+      "keyword": "33265",
+      "expect": [
+        { "no": "GB/T 33265-2025", "name": "教育机器人 安全要求及测试方法", "kind": "推标", "status": "现行", "published": "2025-10-05", "effective": "2026-05-01" }
+      ]
+    },
+    {
+      "id": "driverless-industrial-vehicles",
+      "title": "无人驾驶工业车辆",
+      "keyword": "10827",
+      "expect": [
+        { "no": "GB/T 10827.4-2023", "name": "工业车辆 安全要求和验证 第4部分：无人驾驶工业车辆及其系统", "kind": "推标", "status": "现行", "published": "2023-05-23", "effective": "2023-12-01" },
+        { "no": "GB/T 10827.4-2026", "name": "工业车辆 安全要求和验证 第4部分：无人驾驶工业车辆及其系统", "kind": "推标", "status": "即将实施", "published": "2026-09-28", "effective": "2027-04-01" }
+      ]
+    },
+    {
+      "id": "service-robot-performance",
+      "title": "服务机器人性能规范",
+      "keyword": "38834",
+      "expect": [
+        { "no": "GB/T 38834.1-2020", "name": "机器人 服务机器人性能规范及其试验方法 第1部分：轮式机器人运动", "kind": "推标", "status": "现行", "published": "2020-06-02", "effective": "2021-01-01" },
+        { "no": "GB/T 38834.2-2023", "name": "机器人 服务机器人性能规范及其试验方法 第2部分：导航", "kind": "推标", "status": "现行", "published": "2023-08-06", "effective": "2024-03-01" },
+        { "no": "GB/T 38834.3-2023", "name": "机器人 服务机器人性能规范及其试验方法 第3部分：操作", "kind": "推标", "status": "现行", "published": "2023-09-07", "effective": "2024-04-01" }
+      ]
+    },
+    {
+      "id": "service-robot-performance-test",
+      "title": "服务机器人性能测试方法",
+      "keyword": "38124",
+      "expect": [
+        { "no": "GB/T 38124-2019", "name": "服务机器人性能测试方法", "kind": "推标", "status": "现行", "published": "2019-10-18", "effective": "2020-03-01" }
+      ]
+    },
+    {
+      "id": "industrial-robot-performance",
+      "title": "工业机器人性能",
+      "keyword": "12642",
+      "expect": [
+        { "no": "GB/T 12642-2013", "name": "工业机器人 性能规范及其试验方法", "kind": "推标", "status": "现行", "published": "2013-11-12", "effective": "2014-03-15" }
+      ]
+    },
+    {
+      "id": "robot-vocabulary",
+      "title": "机器人词汇",
+      "keyword": "12643",
+      "expect": [
+        { "no": "GB/T 12643-2025", "name": "机器人 词汇", "kind": "推标", "status": "现行", "published": "2025-02-28", "effective": "2025-09-01" }
+      ]
+    },
+    {
+      "id": "simulation-env-interface",
+      "title": "机器人仿真开发环境接口",
+      "keyword": "33267",
+      "expect": [
+        { "no": "GB/T 33267-2016", "name": "机器人仿真开发环境接口", "kind": "推标", "status": "现行", "published": "2016-12-13", "effective": "2017-07-01" }
+      ]
+    },
+    {
+      "id": "service-robot-cybersecurity",
+      "title": "服务机器人信息安全",
+      "keyword": "45502",
+      "expect": [
+        { "no": "GB/T 45502-2025", "name": "服务机器人信息安全通用要求", "kind": "推标", "status": "现行", "published": "2025-03-28", "effective": "2025-10-01" }
+      ]
+    },
+    {
+      "id": "cobot-servo-motor",
+      "title": "协作机器人一体式伺服电动机",
+      "keyword": "39633",
+      "expect": [
+        { "no": "GB/T 39633-2020", "name": "协作机器人用一体式伺服电动机系统通用规范", "kind": "推标", "status": "现行", "published": "2020-12-14", "effective": "2021-07-01" }
+      ]
+    },
+    {
+      "id": "rehab-robot",
+      "title": "康复训练机器人",
+      "keyword": "37704",
+      "expect": [
+        { "no": "GB/T 37704-2019", "name": "运动康复训练机器人通用技术条件", "kind": "推标", "status": "现行", "published": "2019-08-30", "effective": "2020-03-01" }
+      ]
+    }
+  ],
+  "notFoundKeywords": ["灵巧手", "外骨骼", "行星滚柱丝杠", "谐波减速器", "六维力", "移动机器人 导航", "机器人 网络安全", "家政服务机器人"],
+  "notFoundNote": "2026-12-13 以这些关键字在标准号和名称中检索，国家标准全文公开系统返回 0 条。该系统只收录国家标准（GB、GB/T、GB/Z），零部件类标准多在行业标准（JB/T 等）或以别的名称出现；查不到不代表没有，要到全国标准信息公共服务平台按行业标准再查。"
+}

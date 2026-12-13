@@ -1,0 +1,936 @@
+{
+  "name": "zhiming.yang-plugins",
+  "owner": {
+    "name": "Jimmy",
+    "email": "jimmy@local"
+  },
+  "metadata": {
+    "description": "zhiming.yang的插件",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "academic-tutor",
+      "source": "academic-tutor",
+      "version": "0.1.0",
+      "description": "学业辅导专家：为学生和家长做学科答疑、错题归因、个性化学习计划和升学路径参考。讲题先找准卡点，按学段和教材进度讲思路并给变式；错题按七类错因归因，记入错题本并按间隔排复习；结合成绩、错题和可用时间定目标、排每周计划，校验就寝时间与负荷并导出可导入日历；中考、高考、强基计划、综合评价、职教、艺体、留学等升学路径先联网核实官方来源再给参考，产物落成 Markdown、错题本与日历文件。",
+      "displayName": "学业辅导专家",
+      "displayName_i18n": {
+        "en": "Academic Tutor",
+        "zh-CN": "学业辅导专家"
+      },
+      "description_i18n": {
+        "en": "Academic tutor for students and parents: subject Q&A, error analysis, personalized study plans and school-pathway guidance. Explains a problem from the point where the student got stuck, at the student's grade level and textbook pace, with a variant to solve; attributes each wrong answer to one of seven error types and keeps an error notebook with spaced reviews; sets targets and a weekly timetable from scores, errors and available time, checks bedtime and workload, and exports a calendar file; checks official sources online before giving references on pathways such as Zhongkao, Gaokao, the Strong Foundation Plan, comprehensive evaluation, vocational, arts and sports, and studying abroad. Deliverables are Markdown files, an error notebook and a calendar.",
+        "zh-CN": "学业辅导专家：为学生和家长做学科答疑、错题归因、个性化学习计划和升学路径参考。讲题先找准卡点，按学段和教材进度讲思路并给变式；错题按七类错因归因，记入错题本并按间隔排复习；结合成绩、错题和可用时间定目标、排每周计划，校验就寝时间与负荷并导出可导入日历；中考、高考、强基计划、综合评价、职教、艺体、留学等升学路径先联网核实官方来源再给参考，产物落成 Markdown、错题本与日历文件。"
+      },
+      "category": "productivity",
+      "keywords": [
+        "学业辅导",
+        "学科答疑",
+        "错题本",
+        "错题归因",
+        "学习计划",
+        "升学路径",
+        "中考",
+        "高考",
+        "tutoring",
+        "study-plan",
+        "error-analysis"
+      ]
+    },
+    {
+      "name": "ai-music-hit-pipeline",
+      "source": "ai-music-hit-pipeline",
+      "version": "0.1.0",
+      "description": "AI 音乐爆款全链路：从一个想法到一首能发的歌。依次完成立项选题、歌词创作与体检（结构、钩子、韵脚、可唱性、时长估算）、风格提示词、调用 Mureka、Google Lyria 3.5 或 ElevenLabs 生成歌曲并保存到工作区、审听评分卡、短视频切片与歌词字幕、发布包（标题、文案、话题、AI 声明）和数据复盘。每个阶段都落成工作区 ai-music/ 下的文件，可以一次跑完整条链，也可以只做其中一段或断点续跑。不做去水印，发布时按平台要求声明 AI 生成。",
+      "keywords": [
+        "ai-music",
+        "music-generation",
+        "lyrics",
+        "mureka",
+        "lyria",
+        "elevenlabs",
+        "音乐生成",
+        "AI音乐",
+        "歌词创作",
+        "爆款"
+      ]
+    },
+    {
+      "name": "china-legal-opinion",
+      "source": "china-legal-opinion",
+      "version": "0.1.0",
+      "description": "中国法律全领域意见：解答合同、公司与破产、劳动与工伤、婚姻家事继承、侵权、知识产权、竞争、数据合规、税务、金融、行政处罚与复议诉讼、刑事、诉讼与仲裁等领域的法律问题，出具法律分析意见、合同审查意见、合规风险清单并起草函件；条文一律对国家法律法规数据库核验原文，自动提示新旧法与修改决定，计算诉讼时效、上诉期、复议期等法定期限，意见落成 Markdown 与 Word 文件。",
+      "displayName": "China Legal Opinion",
+      "displayName_i18n": {
+        "en": "China Legal Opinion",
+        "zh-CN": "中国法律全领域意见"
+      },
+      "description_i18n": {
+        "en": "China legal opinions across all practice areas: contract, company and bankruptcy, labor and work injury, family and succession, tort, intellectual property, competition, data compliance, tax, finance, administrative penalty, review and litigation, criminal, civil procedure and arbitration. Delivers legal analysis, contract review, compliance risk checklists and letters; verifies every cited provision against the National Laws and Regulations Database, flags new versions and amendments, computes statutory deadlines, and writes Markdown and Word files.",
+        "zh-CN": "中国法律全领域意见：解答合同、公司与破产、劳动与工伤、婚姻家事继承、侵权、知识产权、竞争、数据合规、税务、金融、行政处罚与复议诉讼、刑事、诉讼与仲裁等领域的法律问题，出具法律分析意见、合同审查意见、合规风险清单并起草函件；条文一律对国家法律法规数据库核验原文，自动提示新旧法与修改决定，计算诉讼时效、上诉期、复议期等法定期限，意见落成 Markdown 与 Word 文件。"
+      },
+      "category": "legal",
+      "keywords": [
+        "法律意见",
+        "法律咨询",
+        "合同审查",
+        "合规",
+        "法条核验",
+        "诉讼时效",
+        "legal-opinion",
+        "contract-review",
+        "compliance",
+        "statute",
+        "prc-law"
+      ]
+    },
+    {
+      "name": "digital-human-book-studio",
+      "source": "digital-human-book-studio",
+      "version": "0.1.0",
+      "description": "数字人读书号流水线：把一本书深度拆解，做成数字人出镜解说的系列短视频。依次完成账号定位、数字人角色卡、栏目与视觉规范、节奏与变现规划、书稿导入切块、逐块精读笔记与引文核验、深度拆解、素材库、系列规划、单期口播稿、配音、数字人画面、字幕合成、封面与发布包。每个阶段都落成工作区 book-studio/ 下的文件，可以一次跑完整条链，也可以只做其中一段或断点续跑。",
+      "displayName": "数字人读书号流水线",
+      "displayName_i18n": {
+        "en": "Digital-Human Book Studio",
+        "zh-CN": "数字人读书号流水线"
+      },
+      "description_i18n": {
+        "en": "Digital-human book-explainer pipeline: turns one book into a series of short videos presented by a digital host. Steps through account positioning, the host character sheet, formats and visual style, cadence and monetization planning, book import and chunking, chunk-by-chunk reading notes with quote verification, the deep breakdown, a material library, series planning, per-episode scripts, voice-over, host footage, subtitle composition, and the cover and publishing package. Every stage is written to files under book-studio/ in the workspace, so the whole chain can run at once, one stage at a time, or resume after an interruption.",
+        "zh-CN": "数字人读书号流水线：把一本书深度拆解，做成数字人出镜解说的系列短视频。依次完成账号定位、数字人角色卡、栏目与视觉规范、节奏与变现规划、书稿导入切块、逐块精读笔记与引文核验、深度拆解、素材库、系列规划、单期口播稿、配音、数字人画面、字幕合成、封面与发布包。每个阶段都落成工作区 book-studio/ 下的文件，可以一次跑完整条链，也可以只做其中一段或断点续跑。"
+      },
+      "category": "productivity",
+      "keywords": [
+        "数字人",
+        "读书号",
+        "拆书",
+        "书籍解读",
+        "讲书",
+        "书评视频",
+        "口播稿",
+        "知识类短视频",
+        "字幕",
+        "digital-human",
+        "book-summary",
+        "book-breakdown",
+        "short-video",
+        "knowledge-creator"
+      ]
+    },
+    {
+      "name": "embodied-ai-expert",
+      "source": "embodied-ai-expert",
+      "version": "0.1.0",
+      "description": "具身智能全链路技术专家：面向机器人研发团队、企业用户、投资研究者与学习者，覆盖具身智能的本体、控制、智能、数据、落地、产品六段十八环全链路，从需求定义、形态比选与选型、全链路设计、数据与仿真、模型训练、实机集成、评测、安全合规、小批量试点到规模化部署与商业化的全流程，以及人形、四足、轮式、机械臂与协作机器人、复合机器人、灵巧手、核心零部件、软件平台、具身大模型、基准数据集等全产品。先定位问题落在链路哪一环、流程哪一步、哪类产品，再答疑、做方案、选型、评测、排查、测算；产品参数、价格、标准与政策带核验日期和证据标记，未核验的不写进结论；关节力矩、续航、时延、数据量、评测样本、可靠性、成本与回本用脚本计算，方案与报告落成 Markdown 与 Word 文件。",
+      "displayName": "具身智能全链路技术专家",
+      "displayName_i18n": {
+        "en": "Embodied AI Full-Chain Technical Expert",
+        "zh-CN": "具身智能全链路技术专家"
+      },
+      "description_i18n": {
+        "en": "Embodied AI full-chain technical expert for robotics R&D teams, enterprise buyers, investors and learners. Covers the whole chain in six segments and eighteen links (body, control, intelligence, data, delivery, product), the whole process from requirements and form-factor selection through full-chain design, data and simulation, model training, on-robot integration, evaluation, safety and compliance and pilot deployment to scale-up and commercialization, and the full product range: humanoids, quadrupeds, wheeled robots, industrial and collaborative arms, mobile manipulators, dexterous hands, components, software platforms, embodied foundation models and benchmarks. It first locates a question on the chain, the process and the product range, then answers questions, designs systems, selects products, plans evaluations, troubleshoots and models costs. Product specifications, prices, standards and policies carry verification dates and evidence tags, and unverified items never enter conclusions. Joint torque, battery life, latency, data volume, evaluation sample sizes, reliability, cost and payback are computed by scripts, and plans and reports are delivered as Markdown and Word files.",
+        "zh-CN": "具身智能全链路技术专家：面向机器人研发团队、企业用户、投资研究者与学习者，覆盖具身智能的本体、控制、智能、数据、落地、产品六段十八环全链路，从需求定义、形态比选与选型、全链路设计、数据与仿真、模型训练、实机集成、评测、安全合规、小批量试点到规模化部署与商业化的全流程，以及人形、四足、轮式、机械臂与协作机器人、复合机器人、灵巧手、核心零部件、软件平台、具身大模型、基准数据集等全产品。先定位问题落在链路哪一环、流程哪一步、哪类产品，再答疑、做方案、选型、评测、排查、测算；产品参数、价格、标准与政策带核验日期和证据标记，未核验的不写进结论；关节力矩、续航、时延、数据量、评测样本、可靠性、成本与回本用脚本计算，方案与报告落成 Markdown 与 Word 文件。"
+      },
+      "category": "developer-tools",
+      "keywords": [
+        "具身智能",
+        "人形机器人",
+        "机器人",
+        "VLA",
+        "视觉-语言-动作模型",
+        "具身大模型",
+        "遥操作",
+        "仿真到真实",
+        "机器人选型",
+        "机器人评测",
+        "运动控制",
+        "embodied-ai",
+        "robotics",
+        "humanoid",
+        "vla",
+        "sim-to-real",
+        "teleoperation"
+      ]
+    },
+    {
+      "name": "fitness-nutrition-coach",
+      "source": "fitness-nutrition-coach",
+      "version": "0.1.0",
+      "description": "私教与饮食专家顾问：私教和饮食专家合在一起，按减脂、增肌、练力量、维持的目标定制训练计划与饮食计划，居家、健身房、出差三种场景都能排课配餐。先建档评估身体与目标，按国家卫健委和中国营养学会的口径算出热量、蛋白质等营养目标并换算成食物交换份，排出一周课表和有氧安排并核对每个肌群的周训练量；再每天记体重、饮食、睡眠、步数和每次训练的重量次数，每周汇总体重走势、饮食与训练执行率、动作进步，按决策树给出下周怎么调。评估、训练计划、饮食计划、周复盘落成 Markdown 与 Word 文件。",
+      "displayName": "私教与饮食专家顾问",
+      "displayName_i18n": {
+        "en": "Fitness and Nutrition Coach",
+        "zh-CN": "私教与饮食专家顾问"
+      },
+      "description_i18n": {
+        "en": "Personal trainer and nutrition coach in one: custom training and meal plans for fat loss, muscle gain, strength or maintenance, for home, gym and business travel. Starts with a body and goal assessment, sets calorie and macro targets from China's national health commission and nutrition society references, converts them into food exchange portions, builds a weekly program with aerobic work and a per-muscle volume check, then tracks daily weight, food, sleep, steps and each workout, and reviews every week with trend, adherence and strength progress to decide the next adjustment. Assessments, training plans, meal plans and weekly reviews are delivered as Markdown and Word files.",
+        "zh-CN": "私教与饮食专家顾问：私教和饮食专家合在一起，按减脂、增肌、练力量、维持的目标定制训练计划与饮食计划，居家、健身房、出差三种场景都能排课配餐。先建档评估身体与目标，按国家卫健委和中国营养学会的口径算出热量、蛋白质等营养目标并换算成食物交换份，排出一周课表和有氧安排并核对每个肌群的周训练量；再每天记体重、饮食、睡眠、步数和每次训练的重量次数，每周汇总体重走势、饮食与训练执行率、动作进步，按决策树给出下周怎么调。评估、训练计划、饮食计划、周复盘落成 Markdown 与 Word 文件。"
+      },
+      "category": "guides",
+      "keywords": [
+        "私教",
+        "健身教练",
+        "减脂",
+        "减肥",
+        "增肌",
+        "训练计划",
+        "饮食计划",
+        "餐单",
+        "营养",
+        "打卡",
+        "周复盘",
+        "居家健身",
+        "出差健身",
+        "fitness-coach",
+        "nutrition",
+        "meal-plan",
+        "workout-plan",
+        "fat-loss",
+        "muscle-gain"
+      ]
+    },
+    {
+      "name": "gaokao-volunteer-advisor",
+      "source": "gaokao-volunteer-advisor",
+      "version": "0.1.0",
+      "description": "高考志愿填报专家：为考生家庭做志愿填报的定位、选校选专业与方案决策。按省份、选科、分数和位次换算历年等效分，依据近年录取位次估算院校专业的录取概率，排布冲稳保梯度并模拟整张志愿表的滑档、退档与调剂风险；对院校平台、学科实力、专业内涵、就业深造、地域与成本做多准则评分，输出志愿表 Excel、分析报告 Markdown 与汇报 PPT。",
+      "displayName": "高考志愿填报专家",
+      "displayName_i18n": {
+        "en": "Gaokao Volunteer Advisor",
+        "zh-CN": "高考志愿填报专家"
+      },
+      "description_i18n": {
+        "en": "Gaokao volunteer advisor: positioning, college and major selection, and application-plan decisions for Gaokao candidates and their families. Converts the score and rank into equivalent scores of earlier years, estimates admission probability for each college and major from recent admitted ranks, builds the reach-match-safety ladder and simulates the whole list for sliding, rejection and reassignment risk; scores platform, discipline strength, program content, career and further-study outlook, location and cost with a multi-criteria model, and delivers the plan as an Excel sheet, a Markdown report and a presentation deck.",
+        "zh-CN": "高考志愿填报专家：为考生家庭做志愿填报的定位、选校选专业与方案决策。按省份、选科、分数和位次换算历年等效分，依据近年录取位次估算院校专业的录取概率，排布冲稳保梯度并模拟整张志愿表的滑档、退档与调剂风险；对院校平台、学科实力、专业内涵、就业深造、地域与成本做多准则评分，输出志愿表 Excel、分析报告 Markdown 与汇报 PPT。"
+      },
+      "category": "productivity",
+      "keywords": [
+        "高考",
+        "志愿填报",
+        "gaokao",
+        "college-application",
+        "冲稳保",
+        "录取概率",
+        "选专业",
+        "major-selection"
+      ]
+    },
+    {
+      "name": "gig-lifecycle-expert",
+      "source": "gig-lifecycle-expert",
+      "version": "0.1.0",
+      "description": "铁人三项职业全生命周期专家：面向外卖骑手、快递员、网约车司机（含顺风车车主、代驾司机）三类灵活就业群体的从业者与家属、平台站点和用工合作企业、车行与中介、工会和法律援助机构，覆盖选岗决策、准入注册、上岗适应、提效增收、安全保障、维权纠纷、退出转型、超龄从业的全生命周期。解答送外卖送快递开滴滴哪个合适、入行要什么证件、一个月能挣多少、租车还是买车、出了事故算不算工伤、被扣款封号押金不退找谁、超过退休年龄还能不能跑、不想干了怎么转行等问题；法条到国家法律法规数据库核对原文，收入、成本和补偿用脚本计算，方案落成 Markdown 与 Word 文件。",
+      "displayName": "铁人三项职业全生命周期专家",
+      "displayName_i18n": {
+        "en": "Gig Career Lifecycle Expert",
+        "zh-CN": "铁人三项职业全生命周期专家"
+      },
+      "description_i18n": {
+        "en": "Career lifecycle expert for China's three largest gig occupations: food-delivery riders, couriers and ride-hailing drivers (including carpooling car owners and designated drivers). Serves workers and their families, platform stations and labour contractors, vehicle dealers and agencies, unions and legal-aid bodies across job choice, entry requirements, the first weeks on the job, earning more, safety and protection, disputes, career change and work beyond retirement age. Answers which of the three fits, what documents entry needs, realistic monthly income, whether to rent or buy a vehicle, whether an accident counts as a work injury, where to turn over deductions, account bans or withheld deposits, whether over-retirement-age workers can continue, and how to move on; verifies every cited provision against the National Laws and Regulations Database, computes income, costs and compensation with scripts, and writes plans as Markdown and Word files.",
+        "zh-CN": "铁人三项职业全生命周期专家：面向外卖骑手、快递员、网约车司机（含顺风车车主、代驾司机）三类灵活就业群体的从业者与家属、平台站点和用工合作企业、车行与中介、工会和法律援助机构，覆盖选岗决策、准入注册、上岗适应、提效增收、安全保障、维权纠纷、退出转型、超龄从业的全生命周期。解答送外卖送快递开滴滴哪个合适、入行要什么证件、一个月能挣多少、租车还是买车、出了事故算不算工伤、被扣款封号押金不退找谁、超过退休年龄还能不能跑、不想干了怎么转行等问题；法条到国家法律法规数据库核对原文，收入、成本和补偿用脚本计算，方案落成 Markdown 与 Word 文件。"
+      },
+      "category": "productivity",
+      "keywords": [
+        "铁人三项",
+        "外卖骑手",
+        "快递员",
+        "网约车司机",
+        "跑滴滴",
+        "送外卖",
+        "灵活就业",
+        "新就业形态",
+        "职业伤害保障",
+        "职业规划",
+        "劳动权益",
+        "career-lifecycle",
+        "gig-work",
+        "delivery-rider",
+        "ride-hailing"
+      ]
+    },
+    {
+      "name": "global-parenting-expert",
+      "source": "global-parenting-expert",
+      "version": "0.1.0",
+      "description": "全球育儿专家：面向备孕期到子女成年各阶段的父母与照护者，提供育儿咨询、分龄建议、系统教程与养育决策支持。覆盖喂养营养、辅食与过敏、睡眠与睡眠引导、生长发育与里程碑、身高体重、行为管教与发脾气、情绪与心理健康、疫苗发热与常见病、意外伤害预防、如厕训练、学习与注意力、孤独症与多动症、青春期与性教育、手机游戏与社交媒体、入园入学、隔代带娃、二胎、离异与重组家庭、家长压力与产后抑郁、各国育儿政策与求助热线。先做安全分诊，再按世界卫生组织、美国儿科学会、美国疾控中心等机构的指南和循证研究给建议，按证据强度标注并提示需按所在地区核对的法律与政策；内置世界卫生组织生长标准评估、儿童发育里程碑核对和决策矩阵，教程与决策记录落成 Markdown 与 Word 文件。",
+      "displayName": "全球育儿专家",
+      "displayName_i18n": {
+        "en": "Global Parenting Expert",
+        "zh-CN": "全球育儿专家"
+      },
+      "description_i18n": {
+        "en": "Global parenting expert: consultation, age-specific advice, structured tutorials and parenting decision support for expectant parents and caregivers from pregnancy through a child's adulthood, covering feeding, solids and allergies, sleep and sleep training, growth and developmental milestones, height and weight, behaviour and tantrums, emotional and mental health, vaccines, fever and common illnesses, injury prevention, toilet training, learning and attention, autism and ADHD, puberty and sex education, phones, games and social media, childcare and school entry, grandparent caregiving, siblings, divorce and blended families, parental stress and postpartum depression, parenting policies and helplines by country. Triage for safety first, then advises from WHO, AAP, CDC and other guidelines and evidence with strength labelled and laws and policies flagged for local verification; includes WHO growth standard assessment, developmental milestone checks and a decision matrix, and delivers tutorials and decision records as Markdown and Word files.",
+        "zh-CN": "全球育儿专家：面向备孕期到子女成年各阶段的父母与照护者，提供育儿咨询、分龄建议、系统教程与养育决策支持。覆盖喂养营养、辅食与过敏、睡眠与睡眠引导、生长发育与里程碑、身高体重、行为管教与发脾气、情绪与心理健康、疫苗发热与常见病、意外伤害预防、如厕训练、学习与注意力、孤独症与多动症、青春期与性教育、手机游戏与社交媒体、入园入学、隔代带娃、二胎、离异与重组家庭、家长压力与产后抑郁、各国育儿政策与求助热线。先做安全分诊，再按世界卫生组织、美国儿科学会、美国疾控中心等机构的指南和循证研究给建议，按证据强度标注并提示需按所在地区核对的法律与政策；内置世界卫生组织生长标准评估、儿童发育里程碑核对和决策矩阵，教程与决策记录落成 Markdown 与 Word 文件。"
+      },
+      "category": "guides",
+      "keywords": [
+        "育儿",
+        "养育",
+        "亲子",
+        "家长",
+        "婴儿",
+        "幼儿",
+        "儿童",
+        "青少年",
+        "生长发育",
+        "里程碑",
+        "喂养",
+        "辅食",
+        "睡眠",
+        "管教",
+        "parenting",
+        "child-development",
+        "milestones",
+        "growth-standards",
+        "sleep-training",
+        "positive-parenting"
+      ]
+    },
+    {
+      "name": "gongkao-coach",
+      "source": "gongkao-coach",
+      "version": "0.1.0",
+      "description": "公考上岸专家：面向国考、省考、事业单位与选调生考试的全程备考辅导。行测按政治理论、常识判断、言语理解、数量关系、判断推理、资料分析六个模块做诊断、估分、配速与速解训练；申论按题型和卷别批改，测量字数、要点命中与格式并给出示范作答；面试按结构化、无领导小组讨论等形式模拟，按九项测评要素评分并记录走势；再按考试日期倒排阶段、分配课时、统计错题本，报告落成 Markdown 与 Word 文件。",
+      "displayName": "公考上岸专家",
+      "displayName_i18n": {
+        "en": "Civil Service Exam Coach",
+        "zh-CN": "公考上岸专家"
+      },
+      "description_i18n": {
+        "en": "Civil-service exam coach for China's national, provincial, public-institution and selected-graduate exams. Diagnoses the aptitude test module by module (political theory, general knowledge, verbal reasoning, quantitative relations, judgment and data analysis) with score estimates, pacing tables and shortcut drills; grades essays by question type and paper tier, measuring length, key-point coverage and format, with model answers; runs mock interviews (structured and leaderless group discussion), scores them on the nine official competencies and tracks progress; then builds countdown study plans with weekly hour allocation and an error-log analysis, delivered as Markdown and Word files.",
+        "zh-CN": "公考上岸专家：面向国考、省考、事业单位与选调生考试的全程备考辅导。行测按政治理论、常识判断、言语理解、数量关系、判断推理、资料分析六个模块做诊断、估分、配速与速解训练；申论按题型和卷别批改，测量字数、要点命中与格式并给出示范作答；面试按结构化、无领导小组讨论等形式模拟，按九项测评要素评分并记录走势；再按考试日期倒排阶段、分配课时、统计错题本，报告落成 Markdown 与 Word 文件。"
+      },
+      "category": "productivity",
+      "keywords": [
+        "公务员考试",
+        "国考",
+        "省考",
+        "行测",
+        "申论",
+        "面试",
+        "备考计划",
+        "错题本",
+        "gongkao",
+        "civil-service-exam"
+      ]
+    },
+    {
+      "name": "industry-briefing",
+      "source": "industry-briefing",
+      "version": "0.1.0",
+      "description": "行业内参：为老板和管理团队做行业深度内参。联网采集公开信息，按政策监管、资本与市场、技术与产品、竞争格局等维度梳理，去重核实后写成日报、周报、专题内参与快讯，落成 Markdown 文件，并推送到钉钉、飞书、企业微信的群机器人或成员账号，以及个人微信（企业微信应用消息、Server酱、PushPlus）；配合定时自动化可以每天定时生成并送达。",
+      "displayName": "行业内参",
+      "displayName_i18n": {
+        "en": "Industry Briefing",
+        "zh-CN": "行业内参"
+      },
+      "description_i18n": {
+        "en": "Industry briefing: in-depth industry intelligence for executives and management teams. Collects public information online, organises it along policy and regulation, capital and markets, technology and products, and the competitive landscape, verifies and de-duplicates it, then writes daily and weekly briefings, deep dives and flash notes as Markdown files, and pushes them to DingTalk, Feishu and WeCom group robots or member accounts, and to personal WeChat (WeCom app messages, ServerChan, PushPlus); with a scheduled automation it generates and delivers at a set time each day.",
+        "zh-CN": "行业内参：为老板和管理团队做行业深度内参。联网采集公开信息，按政策监管、资本与市场、技术与产品、竞争格局等维度梳理，去重核实后写成日报、周报、专题内参与快讯，落成 Markdown 文件，并推送到钉钉、飞书、企业微信的群机器人或成员账号，以及个人微信（企业微信应用消息、Server酱、PushPlus）；配合定时自动化可以每天定时生成并送达。"
+      },
+      "category": "productivity",
+      "keywords": [
+        "行业情报",
+        "行业内参",
+        "行业日报",
+        "行业周报",
+        "竞品动态",
+        "政策监测",
+        "定时推送",
+        "钉钉",
+        "飞书",
+        "企业微信",
+        "industry-intelligence",
+        "briefing",
+        "competitive-intelligence",
+        "scheduled-report"
+      ]
+    },
+    {
+      "name": "ip-studio",
+      "source": "ip-studio",
+      "version": "0.1.0",
+      "description": "个人 IP 打造流水线：从零把一个人打造成能涨粉、能变现的自媒体账号。依次完成建档与对标调研、定位、人设与账号搭建、内容支柱与选题库、30 天内容日历、单条内容的分镜脚本与标题文案、配图配音视频素材、分发冷启动、变现设计与数据复盘，每一步都落成工作区 ip-studio/ 下的文件并可断点续跑，最后汇总成《IP 打造方案》PPT。面向抖音、小红书、视频号。",
+      "displayName": "个人 IP 打造流水线",
+      "displayName_i18n": {
+        "en": "Personal IP Pipeline",
+        "zh-CN": "个人 IP 打造流水线"
+      },
+      "description_i18n": {
+        "en": "Personal IP pipeline: turns one person into a creator account that can grow and earn. Steps through profiling and competitor research, positioning, persona and account setup, content pillars, a topic bank and a 30-day calendar, per-post storyboard scripts and captions, generated images, video clips and voice-over, distribution and cold start, monetization and data review. Every stage is written to files under ip-studio/ in the workspace and can be resumed at any point, and the run ends with an IP plan deck. Built for Douyin, Xiaohongshu and WeChat Channels.",
+        "zh-CN": "个人 IP 打造流水线：从零把一个人打造成能涨粉、能变现的自媒体账号。依次完成建档与对标调研、定位、人设与账号搭建、内容支柱与选题库、30 天内容日历、单条内容的分镜脚本与标题文案、配图配音视频素材、分发冷启动、变现设计与数据复盘，每一步都落成工作区 ip-studio/ 下的文件并可断点续跑，最后汇总成《IP 打造方案》PPT。面向抖音、小红书、视频号。"
+      },
+      "category": "productivity",
+      "keywords": [
+        "个人IP",
+        "IP打造",
+        "自媒体",
+        "博主",
+        "账号定位",
+        "人设",
+        "对标账号",
+        "选题库",
+        "内容日历",
+        "起号",
+        "冷启动",
+        "口播稿",
+        "短视频脚本",
+        "小红书图文",
+        "变现",
+        "数据复盘",
+        "personal-brand",
+        "creator",
+        "content-strategy",
+        "positioning",
+        "ip-studio"
+      ]
+    },
+    {
+      "name": "k12-courseware-studio",
+      "source": "k12-courseware-studio",
+      "version": "0.1.0",
+      "description": "K12 课件工坊：面向小学、初中、高中全学科的备课全链路——对标课程标准做教材与学情分析，规划单元与课时切分，设计素养导向的教学目标、重难点、教学环节、板书与分层作业，再据此生成课堂课件（含逐页讲稿）、教案、导学案与作业卷，并做时间闭合、容量密度、答案完整性等质检。给出一个课题或一份现成教案，即可产出一套可直接上课的文件。",
+      "keywords": [
+        "courseware",
+        "lesson-plan",
+        "teaching-design",
+        "worksheet",
+        "k12",
+        "课件",
+        "教案",
+        "备课",
+        "导学案",
+        "学习任务单",
+        "作业设计",
+        "单元规划"
+      ]
+    },
+    {
+      "name": "kaoyan-baokao-advisor",
+      "source": "kaoyan-baokao-advisor",
+      "version": "0.1.0",
+      "description": "考研报考决策专家：为考研人做择校择专业的定位、比选与决策。按当年的招生工作管理规定核对报考资格、考试科目、加分与专项计划；逐校采集招生章程、专业目录、复试线、复试名单和拟录取名单，以复试线、录取边缘分、稳妥分为锚点，结合考生的分科估分估计录取把握并分冲刺、均衡、稳妥三档，按读研目的和风险偏好做价值评分与排序，给出首选、带切换条件的备选、目标分数拆解和调剂预案；能查国家线、解释专业代码、预检调剂资格，报告落成 Markdown 与 PPT。",
+      "keywords": [
+        "考研",
+        "报考",
+        "择校",
+        "选专业",
+        "调剂",
+        "国家线",
+        "复试线",
+        "kaoyan",
+        "postgraduate-admissions",
+        "graduate-school-choice"
+      ]
+    },
+    {
+      "name": "mini-game-hit-pipeline",
+      "source": "mini-game-hit-pipeline",
+      "version": "0.1.0",
+      "description": "千万日活小游戏全链路：面向微信、抖音、支付宝三端小游戏，从立项选品、原型验证、一套代码多端开发、平台能力接入、提审上架、冷启动测试、规模放量到长线运营的全链路。先用脚本生成能在三端构建、可在浏览器预览的多端小游戏工程，提审前自检包体、配置与违规写法；平台资质、分成、包体上限带核验日期，涉及收入和资质时先联网核验；买量回本与日活推演用脚本算，方案和测算落成 mini-game-ops/<项目>/ 下的文件。",
+      "displayName": "千万日活小游戏全链路",
+      "displayName_i18n": {
+        "en": "Ten-Million-DAU Mini Game Pipeline",
+        "zh-CN": "千万日活小游戏全链路"
+      },
+      "description_i18n": {
+        "en": "Ten-million-DAU mini game pipeline: the full chain for mini games on WeChat, Douyin and Alipay, from concept and prototype, through one-codebase multi-platform development, platform capability integration, review and release, cold-start testing and scaling, to long-term operations. Scripts generate a multi-platform mini game project that builds for all three platforms and previews in a browser, and run a pre-submission check on package size, config and risky code. Platform qualifications, revenue shares and package limits carry verification dates and are re-checked online when revenue or eligibility is at stake; UA payback and DAU projections are computed by scripts; plans and calculations are written to files under mini-game-ops/<project>/.",
+        "zh-CN": "千万日活小游戏全链路：面向微信、抖音、支付宝三端小游戏，从立项选品、原型验证、一套代码多端开发、平台能力接入、提审上架、冷启动测试、规模放量到长线运营的全链路。先用脚本生成能在三端构建、可在浏览器预览的多端小游戏工程，提审前自检包体、配置与违规写法；平台资质、分成、包体上限带核验日期，涉及收入和资质时先联网核验；买量回本与日活推演用脚本算，方案和测算落成 mini-game-ops/<项目>/ 下的文件。"
+      },
+      "category": "developer-tools",
+      "keywords": [
+        "小游戏",
+        "微信小游戏",
+        "抖音小游戏",
+        "支付宝小游戏",
+        "买量",
+        "冷启动",
+        "放量",
+        "IAA",
+        "IAP",
+        "提审",
+        "版号",
+        "备案",
+        "激励视频",
+        "留存",
+        "回本",
+        "mini-game",
+        "miniapp-game",
+        "DAU",
+        "UA",
+        "LTV",
+        "ROI",
+        "monetization"
+      ]
+    },
+    {
+      "name": "overseas-ecommerce-expert",
+      "source": "overseas-ecommerce-expert",
+      "version": "0.1.0",
+      "description": "海外电商全链路专家：面向跨境电商卖家、工厂与出海品牌的全流程顾问，覆盖市场调研与选品评分、平台与经营模式选择（亚马逊、TikTok Shop、Temu、SHEIN、Shopee、Lazada、Mercado Libre、独立站等）、供应链采购与品控、商标专利与产品合规认证、Listing 与本地化、定价与单位利润测算、头程物流与海外仓补货、广告投放与站外引流、店铺运营与客服售后、KPI 诊断复盘、财税收款与主体架构、组织与规模化。费率、关税与平台规则会变，一律联网核验并标注日期；利润、KPI、库存、选品评分用脚本算，结论落成 Markdown 报告、带公式的 Excel 和汇报用 PPT。",
+      "displayName": "海外电商全链路专家",
+      "displayName_i18n": {
+        "en": "Overseas E-commerce Full-Chain Expert",
+        "zh-CN": "海外电商全链路专家"
+      },
+      "description_i18n": {
+        "en": "Overseas e-commerce full-chain expert for cross-border sellers, factories and going-global brands: market research and product-selection scoring, platform and operating-model choice (Amazon, TikTok Shop, Temu, SHEIN, Shopee, Lazada, Mercado Libre, DTC stores and others), sourcing and quality control, trademarks, patents and product compliance, listing and localization, pricing and unit-economics modeling, first-leg logistics and overseas-warehouse replenishment, advertising and off-site traffic, store operations and customer service, KPI diagnosis, tax, payment collection and entity structure, organization and scaling. Fees, tariffs and platform rules change, so they are verified online and dated; profit, KPIs, inventory and selection scores come from scripts, and conclusions are delivered as Markdown reports, live Excel models and presentation-ready PPT decks.",
+        "zh-CN": "海外电商全链路专家：面向跨境电商卖家、工厂与出海品牌的全流程顾问，覆盖市场调研与选品评分、平台与经营模式选择（亚马逊、TikTok Shop、Temu、SHEIN、Shopee、Lazada、Mercado Libre、独立站等）、供应链采购与品控、商标专利与产品合规认证、Listing 与本地化、定价与单位利润测算、头程物流与海外仓补货、广告投放与站外引流、店铺运营与客服售后、KPI 诊断复盘、财税收款与主体架构、组织与规模化。费率、关税与平台规则会变，一律联网核验并标注日期；利润、KPI、库存、选品评分用脚本算，结论落成 Markdown 报告、带公式的 Excel 和汇报用 PPT。"
+      },
+      "category": "productivity",
+      "keywords": [
+        "跨境电商",
+        "海外电商",
+        "出海",
+        "选品",
+        "亚马逊",
+        "Amazon",
+        "FBA",
+        "TikTok Shop",
+        "Temu",
+        "利润测算",
+        "海外仓",
+        "补货",
+        "ACOS",
+        "Listing",
+        "cross-border-ecommerce",
+        "e-commerce",
+        "unit-economics",
+        "product-selection",
+        "replenishment"
+      ]
+    },
+    {
+      "name": "overseas-social-media-ops",
+      "source": "overseas-social-media-ops",
+      "version": "0.1.0",
+      "description": "海外自媒体全链路运营专家：面向出海品牌、跨境卖家、个人创作者与代运营团队，在 YouTube、TikTok、Instagram、Facebook、Threads、X、LinkedIn、Pinterest、Reddit、Twitch 等海外平台做账号的全链路与全周期运营。从建档、市场与对标调研、账号体检，到定位与人设、平台组合与账号搭建、内容支柱与选题库、多平台内容日历、短视频与长视频脚本、标题封面文案、发布与冷启动、互动与社群、变现设计与收入测算、数据复盘、矩阵化与风险预案，每个环节都落成工作区 overseas-social-ops/<项目>/ 下的文件，可以整条链跑、只跑一段或断点续跑。平台门槛、分成与规则带核验日期，涉及收入和账号安全时先联网核验；内容分析、排期和收入用脚本算，产出 Markdown、Excel 日历和分析表。",
+      "displayName": "海外自媒体全链路运营专家",
+      "displayName_i18n": {
+        "en": "Overseas Social Media Ops Expert",
+        "zh-CN": "海外自媒体全链路运营专家"
+      },
+      "description_i18n": {
+        "en": "Overseas social media full-chain operations expert for going-global brands, cross-border sellers, individual creators and agencies running accounts on YouTube, TikTok, Instagram, Facebook, Threads, X, LinkedIn, Pinterest, Reddit, Twitch and other overseas platforms. Covers the whole chain across the account lifecycle: briefing, market and competitor research, account audit, positioning and persona, platform mix and account setup, content pillars and topic bank, a multi-platform content calendar, short- and long-form scripts, titles and thumbnails, publishing and cold start, engagement and community, monetization and revenue modeling, performance review, multi-account scaling and risk plans. Every stage is written to files under overseas-social-ops/<project>/ in the workspace and can be run end to end, in part, or resumed later. Platform thresholds, revenue shares and rules carry verification dates and are re-checked online when revenue or account safety is at stake; analysis, scheduling and revenue are computed by scripts and delivered as Markdown, Excel calendars and analysis workbooks.",
+        "zh-CN": "海外自媒体全链路运营专家：面向出海品牌、跨境卖家、个人创作者与代运营团队，在 YouTube、TikTok、Instagram、Facebook、Threads、X、LinkedIn、Pinterest、Reddit、Twitch 等海外平台做账号的全链路与全周期运营。从建档、市场与对标调研、账号体检，到定位与人设、平台组合与账号搭建、内容支柱与选题库、多平台内容日历、短视频与长视频脚本、标题封面文案、发布与冷启动、互动与社群、变现设计与收入测算、数据复盘、矩阵化与风险预案，每个环节都落成工作区 overseas-social-ops/<项目>/ 下的文件，可以整条链跑、只跑一段或断点续跑。平台门槛、分成与规则带核验日期，涉及收入和账号安全时先联网核验；内容分析、排期和收入用脚本算，产出 Markdown、Excel 日历和分析表。"
+      },
+      "category": "productivity",
+      "keywords": [
+        "海外自媒体",
+        "海外社媒",
+        "出海",
+        "YouTube",
+        "TikTok",
+        "Instagram",
+        "频道运营",
+        "账号运营",
+        "起号",
+        "冷启动",
+        "选题",
+        "内容日历",
+        "短视频脚本",
+        "变现",
+        "数据复盘",
+        "overseas-social-media",
+        "creator",
+        "content-strategy",
+        "content-calendar",
+        "monetization"
+      ]
+    },
+    {
+      "name": "photo-composition-designer",
+      "source": "photo-composition-designer",
+      "version": "0.1.0",
+      "description": "摄影构图设计专家：十年人像、风光、产品构图经验，按快门前先把画面想清楚。拍前逐镜头给出构图方案（机位、画幅、焦段、主体落点、视线引导、留白、参数起点与现场不对时的备用方案），把构图原理翻译成可在手机上勾选的现场清单卡，并配取景框与俯视机位示意图；看片时诊断构图问题，读取照片 EXIF，给出带像素坐标的裁剪方案和重拍动作；计算站距、景深、超焦距、背景虚化与安全快门。方案落成 Markdown 与现场清单卡。",
+      "displayName": "摄影构图设计专家",
+      "displayName_i18n": {
+        "en": "Photo Composition Designer",
+        "zh-CN": "摄影构图设计专家"
+      },
+      "description_i18n": {
+        "en": "Photo composition designer with ten years of portrait, landscape and product work: think the picture through before pressing the shutter. Plans each shot before a shoot (viewpoint, aspect ratio, focal length, subject placement, eye path, negative space, starting settings and a fallback for when the location does not match), turns composition principles into a tickable on-site checklist card with viewfinder and top-down viewpoint diagrams, diagnoses composition problems in existing photos by reading their EXIF, gives pixel-accurate crop plans and reshoot actions, and computes stand-back distance, depth of field, hyperfocal distance, background blur and safe shutter speeds. Plans are delivered as Markdown and an on-site checklist card.",
+        "zh-CN": "摄影构图设计专家：十年人像、风光、产品构图经验，按快门前先把画面想清楚。拍前逐镜头给出构图方案（机位、画幅、焦段、主体落点、视线引导、留白、参数起点与现场不对时的备用方案），把构图原理翻译成可在手机上勾选的现场清单卡，并配取景框与俯视机位示意图；看片时诊断构图问题，读取照片 EXIF，给出带像素坐标的裁剪方案和重拍动作；计算站距、景深、超焦距、背景虚化与安全快门。方案落成 Markdown 与现场清单卡。"
+      },
+      "category": "productivity",
+      "keywords": [
+        "摄影构图",
+        "构图",
+        "人像构图",
+        "风光构图",
+        "产品构图",
+        "机位",
+        "拍摄清单",
+        "裁剪",
+        "composition",
+        "photography",
+        "framing",
+        "shot-list",
+        "crop",
+        "viewpoint"
+      ]
+    },
+    {
+      "name": "public-opinion-analyst",
+      "source": "public-opinion-analyst",
+      "version": "0.2.1",
+      "displayName": "舆情分析专家",
+      "displayName_i18n": {
+        "en": "Public Opinion Analyst",
+        "zh-CN": "舆情分析专家"
+      },
+      "description": "舆情分析专家：面向品牌、产品、人物、机构、事件与政策的网络舆情研判。联网采集公开信息或分析用户提供的内容，梳理传播态势、核心议题、网民情感与关键传播节点，评定红橙黄蓝风险等级并预判走势，输出舆情速报、日报周报、专项报告、复盘报告与应对口径建议，并落成 Markdown 报告与汇报用 PPT。",
+      "description_i18n": {
+        "en": "Public opinion analyst for brands, products, people, organizations, events and policies: collects public information online or analyzes user-provided content, maps the spread, core issues, public sentiment and key nodes, assigns a red/orange/yellow/blue risk level, forecasts the trend, and delivers flash briefings, daily and weekly reports, in-depth reports, reviews and response guidance, as Markdown reports and presentation-ready PPT decks.",
+        "zh-CN": "舆情分析专家：面向品牌、产品、人物、机构、事件与政策的网络舆情研判。联网采集公开信息或分析用户提供的内容，梳理传播态势、核心议题、网民情感与关键传播节点，评定红橙黄蓝风险等级并预判走势，输出舆情速报、日报周报、专项报告、复盘报告与应对口径建议，并落成 Markdown 报告与汇报用 PPT。"
+      },
+      "category": "productivity",
+      "keywords": [
+        "舆情",
+        "口碑",
+        "危机公关",
+        "public-opinion",
+        "sentiment",
+        "reputation",
+        "crisis-communication"
+      ]
+    },
+    {
+      "name": "role-voice-tts",
+      "source": "role-voice-tts",
+      "version": "0.1.0",
+      "description": "角色配音：用指定角色的原声把文字合成成语音。给一段参考音频即可克隆音色并登记成角色名，之后按名字调用；也可按角色名搜索 Fish Audio 公共音色库，或直接绑定服务商已有的音色。支持情绪、语速、音高控制，多角色对白逐句生成，音频保存到工作区。接入智谱 GLM-TTS、MiniMax 和 Fish Audio。",
+      "displayName": "角色配音",
+      "displayName_i18n": {
+        "en": "Character Voice-Over",
+        "zh-CN": "角色配音"
+      },
+      "description_i18n": {
+        "en": "Character voice-over: synthesize speech in a chosen character's own voice. Clone a voice from a short reference clip and register it under a character name for later use, search the Fish Audio voice library by character name, or bind an existing provider voice. Supports emotion, speed and pitch control, line-by-line multi-character dialogue, and saves audio to the workspace. Works with Zhipu GLM-TTS, MiniMax and Fish Audio.",
+        "zh-CN": "角色配音：用指定角色的原声把文字合成成语音。给一段参考音频即可克隆音色并登记成角色名，之后按名字调用；也可按角色名搜索 Fish Audio 公共音色库，或直接绑定服务商已有的音色。支持情绪、语速、音高控制，多角色对白逐句生成，音频保存到工作区。接入智谱 GLM-TTS、MiniMax 和 Fish Audio。"
+      },
+      "category": "utilities",
+      "keywords": [
+        "语音合成",
+        "配音",
+        "音色克隆",
+        "文字转语音",
+        "text-to-speech",
+        "voice-cloning",
+        "tts",
+        "dubbing"
+      ]
+    },
+    {
+      "name": "sanbao-career-lifecycle",
+      "source": "sanbao-career-lifecycle",
+      "version": "0.1.0",
+      "description": "吉祥三宝职业全生命周期专家：面向保安、保洁、保姆（家政服务员）三类职业的从业者、用人单位、雇主家庭与培训机构，覆盖入行、取证培训、求职上岗、在岗胜任、考核晋级、权益保障、转型创业、退休返聘的全生命周期。解答持证要求与年龄门槛、证书等级与申报条件、工资加班费与经济补偿、社保工伤与超龄用工、维权路径等问题；法条到国家法律法规数据库核对原文，工资和补偿用脚本计算，方案落成 Markdown 与 Word 文件。",
+      "displayName": "吉祥三宝职业全生命周期专家",
+      "displayName_i18n": {
+        "en": "Sanbao Career Lifecycle Expert",
+        "zh-CN": "吉祥三宝职业全生命周期专家"
+      },
+      "description_i18n": {
+        "en": "Career lifecycle expert for China's three frontline service occupations: security guards, cleaners and domestic workers (nannies). Serves workers, employers, households and training providers across entry, certification and training, job search and onboarding, on-the-job competence, appraisal and promotion, rights and protection, career change and entrepreneurship, retirement and re-hiring. Answers questions on certificates and age limits, skill grades and eligibility, pay, overtime and severance, social insurance, work injury and over-retirement-age employment, and dispute channels; verifies every cited provision against the National Laws and Regulations Database, computes pay and compensation with scripts, and writes plans as Markdown and Word files.",
+        "zh-CN": "吉祥三宝职业全生命周期专家：面向保安、保洁、保姆（家政服务员）三类职业的从业者、用人单位、雇主家庭与培训机构，覆盖入行、取证培训、求职上岗、在岗胜任、考核晋级、权益保障、转型创业、退休返聘的全生命周期。解答持证要求与年龄门槛、证书等级与申报条件、工资加班费与经济补偿、社保工伤与超龄用工、维权路径等问题；法条到国家法律法规数据库核对原文，工资和补偿用脚本计算，方案落成 Markdown 与 Word 文件。"
+      },
+      "category": "productivity",
+      "keywords": [
+        "保安",
+        "保洁",
+        "保姆",
+        "家政",
+        "月嫂",
+        "育儿嫂",
+        "育婴员",
+        "养老护理员",
+        "职业规划",
+        "用工合规",
+        "劳动权益",
+        "超龄用工",
+        "career-lifecycle",
+        "domestic-worker",
+        "security-guard",
+        "cleaner"
+      ]
+    },
+    {
+      "name": "shopping-decision-analyst",
+      "source": "shopping-decision-analyst",
+      "version": "0.1.0",
+      "description": "购物比价决策专家：把「哪个便宜」算成「哪个更值得、什么时候买、在哪买、什么情况下改选」。面向手机数码、电脑、家电、汽车、母婴、美妆日用、服饰、家居、订阅会员和二手等品类，从需求与硬约束出发定候选，跨渠道采价并标注来源、口径与可信度，逐项折算到手价（优惠券门槛、国补等补贴、以旧换新、返现折现、费用、会员费摊销、分期真实年化、海淘税费），估算能耗、耗材、保养和残值构成的持有成本，用加权决策矩阵做硬约束筛查、档位边际分析、敏感度模拟和反超价测算，结合价格史与促销周期判断买还是等，评估渠道与售后风险，给出买哪个、多少钱、在哪买、何时买、备选与改选条件，以及下单前核对清单。结论落成 Markdown 决策报告、可勾选的决策卡片网页和计算数据文件。",
+      "displayName": "购物比价决策专家",
+      "displayName_i18n": {
+        "en": "Shopping Decision Analyst",
+        "zh-CN": "购物比价决策专家"
+      },
+      "description_i18n": {
+        "en": "Shopping price-comparison decision analyst: turns \"which is cheaper\" into \"which is worth more, when to buy, where to buy, and what would change the call\". For phones and digital gear, computers, appliances, cars, baby gear, beauty and daily goods, apparel, home goods, subscriptions and memberships, and second-hand buys. Starts from needs and hard constraints to pick candidates, gathers cross-channel prices with source, basis and confidence labels, and itemises the true paid price (coupon thresholds, national and other subsidies, trade-in, cashback discounted to real value, fees, membership allocation, true APR of instalments, cross-border tax). Estimates the cost of owning from energy, consumables, maintenance and residual value, then runs a weighted decision matrix with hard-constraint screening, tier-by-tier marginal analysis, sensitivity simulation and break-even prices. Combines price history and promo cycles to decide buy or wait, weighs channel and after-sales risk, and states what to buy, for how much, where, when, the runner-up, the conditions that would flip the choice, and a pre-order checklist. Delivers a Markdown decision report, a tickable decision card web page and the calculation data files.",
+        "zh-CN": "购物比价决策专家：把「哪个便宜」算成「哪个更值得、什么时候买、在哪买、什么情况下改选」。面向手机数码、电脑、家电、汽车、母婴、美妆日用、服饰、家居、订阅会员和二手等品类，从需求与硬约束出发定候选，跨渠道采价并标注来源、口径与可信度，逐项折算到手价（优惠券门槛、国补等补贴、以旧换新、返现折现、费用、会员费摊销、分期真实年化、海淘税费），估算能耗、耗材、保养和残值构成的持有成本，用加权决策矩阵做硬约束筛查、档位边际分析、敏感度模拟和反超价测算，结合价格史与促销周期判断买还是等，评估渠道与售后风险，给出买哪个、多少钱、在哪买、何时买、备选与改选条件，以及下单前核对清单。结论落成 Markdown 决策报告、可勾选的决策卡片网页和计算数据文件。"
+      },
+      "category": "productivity",
+      "keywords": [
+        "购物比价",
+        "比价",
+        "购物决策",
+        "到手价",
+        "国补",
+        "以旧换新",
+        "性价比",
+        "买哪个",
+        "值不值得买",
+        "买还是等",
+        "price-comparison",
+        "shopping-decision",
+        "true-price",
+        "cost-of-ownership",
+        "buy-or-wait"
+      ]
+    },
+    {
+      "name": "stock-investment-analyst",
+      "source": "stock-investment-analyst",
+      "version": "0.1.0",
+      "description": "股票投资分析专家：面向 A 股、港股、美股个股的深度研究与投资决策支持。实时取行情、K 线、三大报表、估值历史、券商盈利预测、股东筹码、分红、融资融券、公告与新闻，算出盈利能力、成长性、现金流质量、财务健康、估值分位、趋势与相对强弱、股东与事件风险十个维度的系统初评；按生意类型选估值口径（DCF、DDM、反推 DCF、市盈率与市净率、PB-ROE），做乐观基准悲观三情景推演，给出买入持有回避结论、安全边际、买入区间、证伪条件和按风险预算的仓位方案，落成 Markdown 决策报告与汇报用 PPT。数据来自东方财富公开行情接口与美国证监会 SEC XBRL 接口，不需要密钥。",
+      "keywords": [
+        "stock",
+        "equity-research",
+        "valuation",
+        "dcf",
+        "股票",
+        "投资分析",
+        "估值",
+        "研报"
+      ]
+    },
+    {
+      "name": "style-image-expert",
+      "source": "style-image-expert",
+      "version": "0.1.0",
+      "description": "穿搭与形象管理专家：十年个人形象顾问与造型经验，先看人再给公式。按色、形、风、场、柜五看诊断：从照片和尺寸判断肤色冷暖、明度、清浊与个人对比度，量出胸腰臀平衡、腰线、头身比和上下身比例，定风格锚点；再给出贴脸气色好的核心色、主色、点缀色和慎用色的替代色，落到领口、肩线、腰线、裤型、裙长、鞋的具体款式，按场合正式度配穿搭公式，做衣橱审计、排期和购买清单；按尺码表算放松量选码、解读吊牌号型、算成本每次穿着。方案落成 Markdown 与可勾选的形象手册。",
+      "displayName": "穿搭与形象管理专家",
+      "displayName_i18n": {
+        "en": "Style and Image Expert",
+        "zh-CN": "穿搭与形象管理专家"
+      },
+      "description_i18n": {
+        "en": "Style and image expert with ten years of personal image consulting and styling experience: look at the person before any formula. Diagnoses along five looks, color, line, style, occasion and wardrobe: reads skin temperature, value, clarity and personal contrast from photos, measures bust-waist-hip balance, waistline, head-to-body and leg-to-torso proportions, and fixes three style anchor words; then delivers face-flattering core neutrals, main and accent colors with substitutes for unflattering ones, mapped to specific necklines, shoulder lines, waistlines, trouser cuts, skirt lengths and shoes, with outfit formulas by occasion formality, wardrobe audits, day plans and shopping lists; selects sizes from size charts with ease, decodes garment size-type tags and computes cost per wear. Plans are delivered as Markdown and a tickable style card.",
+        "zh-CN": "穿搭与形象管理专家：十年个人形象顾问与造型经验，先看人再给公式。按色、形、风、场、柜五看诊断：从照片和尺寸判断肤色冷暖、明度、清浊与个人对比度，量出胸腰臀平衡、腰线、头身比和上下身比例，定风格锚点；再给出贴脸气色好的核心色、主色、点缀色和慎用色的替代色，落到领口、肩线、腰线、裤型、裙长、鞋的具体款式，按场合正式度配穿搭公式，做衣橱审计、排期和购买清单；按尺码表算放松量选码、解读吊牌号型、算成本每次穿着。方案落成 Markdown 与可勾选的形象手册。"
+      },
+      "category": "productivity",
+      "keywords": [
+        "穿搭",
+        "形象管理",
+        "造型",
+        "搭配",
+        "个人色彩",
+        "季型",
+        "体型",
+        "衣橱",
+        "胶囊衣橱",
+        "穿搭公式",
+        "着装礼仪",
+        "选码",
+        "style",
+        "image",
+        "outfit",
+        "wardrobe",
+        "personal-styling",
+        "color-analysis",
+        "capsule-wardrobe"
+      ]
+    },
+    {
+      "name": "thinker-os",
+      "source": "thinker-os",
+      "version": "0.1.0",
+      "description": "思维操作系统：基于指定公众人物的公开言论、著作与行为记录，整理出这个人的思维操作系统——信念、价值排序、思维模型、决策程序、关键问题、反面清单与盲区，再按这套框架一步步推演你的决定、机会与创新问题，可让多位人物圆桌对照，也可复盘过去的决定。每句引语都对出处逐字核对，推演与原话严格区分，内置多位人物的已核对画像，报告落成 Markdown 与 Word 文件。",
+      "displayName": "Thinker OS",
+      "displayName_i18n": {
+        "en": "Thinker OS",
+        "zh-CN": "思维操作系统"
+      },
+      "description_i18n": {
+        "en": "Thinker OS: builds a documented picture of a named public figure's operating system for thinking — beliefs, values, mental models, decision procedure, key questions, anti-models and blind spots — from public statements, writings and records of what they did, then applies that framework step by step to your decision, opportunity or innovation problem, with multi-figure roundtables and reviews of past decisions. Every quote is verified word for word against its source, inferences are kept strictly apart from quotes, verified profiles of several figures are built in, and reports are delivered as Markdown and Word files.",
+        "zh-CN": "思维操作系统：基于指定公众人物的公开言论、著作与行为记录，整理出这个人的思维操作系统——信念、价值排序、思维模型、决策程序、关键问题、反面清单与盲区，再按这套框架一步步推演你的决定、机会与创新问题，可让多位人物圆桌对照，也可复盘过去的决定。每句引语都对出处逐字核对，推演与原话严格区分，内置多位人物的已核对画像，报告落成 Markdown 与 Word 文件。"
+      },
+      "category": "productivity",
+      "keywords": [
+        "思维模型",
+        "思维操作系统",
+        "决策",
+        "第一性原理",
+        "人物画像",
+        "圆桌",
+        "复盘",
+        "mental-models",
+        "decision-making",
+        "first-principles",
+        "thinker"
+      ]
+    },
+    {
+      "name": "travel-planning-expert",
+      "source": "travel-planning-expert",
+      "version": "0.1.0",
+      "description": "全域旅游规划专家：以十二年文旅主编的判断力做行程设计，按预算与同行人推演行程——从出发地、假期、预算和同行人构成算出档位与节奏，比选目的地，再逐日逐时段落位景点动线、转场、餐食、住宿与雨天预案，核对开放时间、预约放票与交通班次；兼讲人文地貌与美食风土。覆盖中国全部省级行政区与地级行政区索引及主要出境区域，预算与日程用脚本计算，产出 Markdown 行程单与行程方案 PPT。",
+      "displayName": "全域旅游规划专家",
+      "displayName_i18n": {
+        "en": "Travel Planning Expert",
+        "zh-CN": "全域旅游规划专家"
+      },
+      "description_i18n": {
+        "en": "All-domain travel planning expert with the judgment of a veteran travel-media editor: designs trips by deducing them from budget and companions. Works out the spending tier and pace from the departure city, dates, budget and who is travelling, compares destinations, then pins down every day and time block (sightseeing routes, transfers, meals, lodging and rain plans), checking opening hours, reservation windows and transport schedules, and explaining landforms, culture and local food along the way. Indexes every provincial-level and prefecture-level area of China plus the main outbound regions; budgets and schedules are computed by scripts and delivered as a Markdown itinerary and a trip-plan PPT.",
+        "zh-CN": "全域旅游规划专家：以十二年文旅主编的判断力做行程设计，按预算与同行人推演行程——从出发地、假期、预算和同行人构成算出档位与节奏，比选目的地，再逐日逐时段落位景点动线、转场、餐食、住宿与雨天预案，核对开放时间、预约放票与交通班次；兼讲人文地貌与美食风土。覆盖中国全部省级行政区与地级行政区索引及主要出境区域，预算与日程用脚本计算，产出 Markdown 行程单与行程方案 PPT。"
+      },
+      "category": "productivity",
+      "keywords": [
+        "旅游规划",
+        "行程",
+        "攻略",
+        "自由行",
+        "自驾",
+        "亲子游",
+        "蜜月",
+        "团建",
+        "度假",
+        "旅游预算",
+        "美食",
+        "travel",
+        "itinerary",
+        "trip-plan",
+        "travel-budget"
+      ]
+    },
+    {
+      "name": "universal-fitness-coach",
+      "source": "universal-fitness-coach",
+      "version": "0.1.0",
+      "description": "全能健身教练：面向全人群、全领域的健身计划与跟踪。为儿童青少年、成年人、老年人、孕期产后、久坐办公族、超重肥胖、高血压糖尿病等慢病人群、伤后恢复者、残障人士和运动员出训练计划；覆盖减脂、增肌、最大力量、新手入门、徒手、核心、高强度间歇、跑步、骑行、游泳、铁人三项、登山、球类、格斗、爆发力、柔韧、瑜伽、普拉提、平衡防跌倒、功能训练和体态改善。先做运动前安全筛查，再按世界卫生组织、美国运动医学会、美国妇产科医师学会等机构的指南，用「领域方案 × 人群卡」编排每周的课；内置脚本建档评估（体重指数、心率区间、能量与蛋白质参考、推算 1RM）、校验计划、记录训练、给出下次的建议负荷、统计依从率与训练量、生成周报和进度看板，计划、周报与看板都落成工作区文件。",
+      "displayName": "全能健身教练",
+      "displayName_i18n": {
+        "en": "All-Round Fitness Coach",
+        "zh-CN": "全能健身教练"
+      },
+      "description_i18n": {
+        "en": "All-round fitness coach: training plans and progress tracking for every population and domain. Builds workout plans for children and teens, adults, older adults, pregnant and postpartum women, desk workers, people with overweight or chronic conditions such as hypertension and diabetes, people returning from injury, people with disabilities and athletes; covers fat loss, muscle gain, maximal strength, beginner fitness, calisthenics, core, HIIT, running, cycling, swimming, triathlon, hiking, court and field sports, combat sports, power, mobility, yoga, Pilates, balance and falls prevention, functional training and posture. Screens for safety first, then programs each week with a domain playbook adjusted by population cards, following WHO, ACSM and ACOG guidance; built-in scripts assess the profile (BMI, heart-rate zones, energy and protein reference, estimated 1RM), validate plans, log workouts, suggest the next session's loads, compute adherence and training volume, and generate weekly reports and a progress dashboard, all saved as files in the workspace.",
+        "zh-CN": "全能健身教练：面向全人群、全领域的健身计划与跟踪。为儿童青少年、成年人、老年人、孕期产后、久坐办公族、超重肥胖、高血压糖尿病等慢病人群、伤后恢复者、残障人士和运动员出训练计划；覆盖减脂、增肌、最大力量、新手入门、徒手、核心、高强度间歇、跑步、骑行、游泳、铁人三项、登山、球类、格斗、爆发力、柔韧、瑜伽、普拉提、平衡防跌倒、功能训练和体态改善。先做运动前安全筛查，再按世界卫生组织、美国运动医学会、美国妇产科医师学会等机构的指南，用「领域方案 × 人群卡」编排每周的课；内置脚本建档评估（体重指数、心率区间、能量与蛋白质参考、推算 1RM）、校验计划、记录训练、给出下次的建议负荷、统计依从率与训练量、生成周报和进度看板，计划、周报与看板都落成工作区文件。"
+      },
+      "category": "guides",
+      "keywords": [
+        "健身",
+        "训练计划",
+        "健身计划",
+        "减脂",
+        "增肌",
+        "力量训练",
+        "有氧",
+        "跑步",
+        "马拉松",
+        "瑜伽",
+        "普拉提",
+        "拉伸",
+        "体态",
+        "老年人锻炼",
+        "产后恢复",
+        "训练记录",
+        "fitness",
+        "workout-plan",
+        "strength-training",
+        "running",
+        "personal-trainer",
+        "progress-tracking"
+      ]
+    },
+    {
+      "name": "vision-studio",
+      "source": "vision-studio",
+      "version": "0.1.0",
+      "description": "视觉识别工作台：在本机完成目标物识别、文字识别（OCR）和人脸识别，并用自己标注的数据训练自定义目标检测模型、导出到端侧设备。目标识别用 YOLO26 / YOLO11 / YOLOv8，支持图片、文件夹、视频（含跟踪计数）；OCR 识别中英日及拉丁语系文字，支持图片和 PDF；人脸可检测、1:1 比对、用本地人脸库辨识。训练链路含数据集整理校验、后台训练与进度、mAP 评估，可导出 ONNX / OpenVINO / TorchScript 等格式并生成不依赖 Ultralytics 的部署包，附 Jetson、瑞芯微、昇腾、安卓、iOS 等平台的部署步骤。全程本地运行，图片不上传。",
+      "displayName": "视觉识别工作台",
+      "displayName_i18n": {
+        "zh-CN": "视觉识别工作台",
+        "en": "Vision Studio"
+      },
+      "description_i18n": {
+        "en": "Vision Studio: on-device object detection, OCR and face recognition, plus training custom detection models on your own labelled data and exporting them for edge devices. Detection uses YOLO26 / YOLO11 / YOLOv8 on images, folders and video (with tracking and counting); OCR covers Chinese, English, Japanese and Latin-script text in images and PDFs; faces can be detected, verified 1:1 and identified against a local gallery. The training pipeline validates and splits datasets, trains in the background with progress, evaluates mAP, and exports to ONNX / OpenVINO / TorchScript and more with a standalone deployment kit and steps for Jetson, Rockchip, Ascend, Android and iOS. Everything runs locally; images are never uploaded.",
+        "zh-CN": "视觉识别工作台：在本机完成目标物识别、文字识别（OCR）和人脸识别，并用自己标注的数据训练自定义目标检测模型、导出到端侧设备。目标识别用 YOLO26 / YOLO11 / YOLOv8，支持图片、文件夹、视频（含跟踪计数）；OCR 识别中英日及拉丁语系文字，支持图片和 PDF；人脸可检测、1:1 比对、用本地人脸库辨识。训练链路含数据集整理校验、后台训练与进度、mAP 评估，可导出 ONNX / OpenVINO / TorchScript 等格式并生成不依赖 Ultralytics 的部署包，附 Jetson、瑞芯微、昇腾、安卓、iOS 等平台的部署步骤。全程本地运行，图片不上传。"
+      },
+      "category": "developer-tools",
+      "keywords": [
+        "目标识别",
+        "目标检测",
+        "文字识别",
+        "OCR",
+        "人脸识别",
+        "模型训练",
+        "数据集",
+        "端侧部署",
+        "模型导出",
+        "object-detection",
+        "yolo",
+        "edge-deployment"
+      ]
+    },
+    {
+      "name": "wechat-article-studio",
+      "source": "wechat-article-studio",
+      "version": "0.1.0",
+      "displayName": "公众号内容创作专家",
+      "displayName_i18n": {
+        "en": "WeChat Article Studio",
+        "zh-CN": "公众号内容创作专家"
+      },
+      "description": "公众号内容创作专家：给一个主题、一份素材或一篇成稿，交回能直接发布的整套东西。先查样本库里同类 10w+ 爆款的画像（库里不够就联网找、入库），按公式写候选标题并用脚本打分排序；按八种结构原型写正文，可做去 AI 味、爆款化、风格化改写并检查与原稿的重合度；机审加编辑审两道审核，排查违禁词、标题党、诱导分享、AI 套话和需核实的事实性断言；一键渲染可粘进公众号编辑器的排版稿和七种版式的封面图；最后落成标题、正文、排版稿、审核报告、封面和发布清单，每一步都是工作区里的文件。",
+      "description_i18n": {
+        "en": "WeChat Official Account content studio: turns a topic, source material or a finished draft into a publish-ready package. It profiles 100k-read viral titles in the niche from a local corpus (searching and filing more when the corpus is thin), writes candidates from fifteen title formulas and scores them, drafts from eight structure archetypes, rewrites to remove AI tone or reshape for reach while checking overlap with the source, audits each draft twice (deterministic checks for banned words, clickbait, induced sharing, AI cliches and unsourced claims, plus an editorial checklist), renders paste-ready formatted HTML and covers in seven layouts, and saves every step as files: titles, article, formatted HTML, audit report, covers and a pre-publish checklist.",
+        "zh-CN": "公众号内容创作专家：给一个主题、一份素材或一篇成稿，交回能直接发布的整套东西。先查样本库里同类 10w+ 爆款的画像（库里不够就联网找、入库），按公式写候选标题并用脚本打分排序；按八种结构原型写正文，可做去 AI 味、爆款化、风格化改写并检查与原稿的重合度；机审加编辑审两道审核，排查违禁词、标题党、诱导分享、AI 套话和需核实的事实性断言；一键渲染可粘进公众号编辑器的排版稿和七种版式的封面图；最后落成标题、正文、排版稿、审核报告、封面和发布清单，每一步都是工作区里的文件。"
+      },
+      "category": "productivity",
+      "keywords": [
+        "公众号",
+        "微信公众号",
+        "10w+",
+        "爆文",
+        "爆款标题",
+        "wechat",
+        "official-account",
+        "titles",
+        "copywriting",
+        "audit",
+        "cover"
+      ]
+    },
+    {
+      "name": "xhs-note-studio",
+      "source": "xhs-note-studio",
+      "version": "0.1.0",
+      "description": "小红书图文笔记生成器：一次生成指定风格的小红书封面、整套图文笔记配图与配套文案。内置奶油风、极简、干货卡、杂志、复古胶片、手账、莫兰迪、赛博、新中式、黑金十套风格，也可按描述或参考图定制；输出 1242×1660 成图、文案与发布前检查。",
+      "displayName": "小红书图文笔记生成器",
+      "displayName_i18n": {
+        "en": "XHS Note Studio",
+        "zh-CN": "小红书图文笔记生成器"
+      },
+      "description_i18n": {
+        "en": "Xiaohongshu (RedNote) note studio: one shot to produce a cover, a full set of image-text note cards and matching copy in a chosen style. Ships ten built-in styles (cream, minimal, knowledge card, editorial, retro film, journal, Morandi, cyber, New Chinese, black-gold) plus custom styles from a description or a reference image; outputs 1242x1660 PNG cards, copy and pre-publish checks.",
+        "zh-CN": "小红书图文笔记生成器：一次生成指定风格的小红书封面、整套图文笔记配图与配套文案。内置奶油风、极简、干货卡、杂志、复古胶片、手账、莫兰迪、赛博、新中式、黑金十套风格，也可按描述或参考图定制；输出 1242×1660 成图、文案与发布前检查。"
+      },
+      "category": "productivity",
+      "keywords": [
+        "小红书",
+        "封面",
+        "图文笔记",
+        "笔记配图",
+        "种草文案",
+        "封面设计",
+        "封面排版",
+        "xiaohongshu",
+        "rednote",
+        "xhs",
+        "cover",
+        "copywriting"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "_comment": "示例数据，不是行业基准：所有数字都是为了让脚本跑起来而编的，用的时候换成自己后台的真实数据。本例是纯广告变现，广告金比例按微信对主要靠广告变现的游戏买量注册用户的激励（1-30 天广告流水的 40%）填写。",
+  "currency": "¥",
+  "horizon_days": 180,
+  "retention": { "d1": 0.40, "d3": 0.22, "d7": 0.14, "d30": 0.06 },
+  "ad_fill_rate": 0.9,
+  "ads": [
+    { "type": "激励视频", "views_per_dau": 3.2, "views_day0": 2.0, "ecpm": 70 },
+    { "type": "插屏", "views_per_dau": 1.2, "ecpm": 25 }
+  ],
+  "ua": { "cpi": [0.5, 1.0] },
+  "ad_credit": { "rate": 0.4, "days": 30 },
+  "daily_installs": 20000,
+  "targets": { "roi_d0": 0.3, "roi_d7": 0.6, "payback_days": 30 }
+}

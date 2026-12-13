@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "stock_investment_analyst": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${CURSOR_PLUGIN_ROOT}/mcp/server.mjs"],
+      "env": {
+        "STOCK_SEC_CONTACT": "${SEC_CONTACT}"
+      },
+      "timeoutMs": 120000
+    }
+  }
+}

@@ -1,0 +1,1629 @@
+{
+  "source": {
+    "title": "研究生教育学科专业目录（2022年）",
+    "document": "国务院学位委员会 教育部 学位〔2022〕15号 附件1",
+    "url": "http://www.moe.gov.cn/srcsite/A22/moe_833/202209/W020220914572994461110.pdf",
+    "note": "国务院学位委员会、教育部2022年9月13日印发，自2023年起实施；此后如有增补，以招生单位当年招生章程为准。"
+  },
+  "rules": {
+    "codeLength": "学科门类代码为两位阿拉伯数字，一级学科和专业学位类别代码为四位阿拉伯数字",
+    "professional": "代码第三位从“5”开始的为专业学位类别",
+    "cross": "除交叉学科门类外，各一级学科按所属学科门类授予学位",
+    "multi": "注明可授不同学科门类学位的一级学科，可分属不同学科门类，此类一级学科授予学位的学科门类由学位授予单位学位评定委员会决定",
+    "masterOnly": "名称后加“*”的仅可授硕士专业学位，其他可授硕士、博士专业学位"
+  },
+  "disciplines": [
+    {
+      "code": "01",
+      "name": "哲学",
+      "fields": [
+        {
+          "code": "0101",
+          "name": "哲学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0151",
+          "name": "应用伦理",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        }
+      ]
+    },
+    {
+      "code": "02",
+      "name": "经济学",
+      "fields": [
+        {
+          "code": "0201",
+          "name": "理论经济学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0202",
+          "name": "应用经济学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0251",
+          "name": "金融",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0252",
+          "name": "应用统计",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0253",
+          "name": "税务",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0254",
+          "name": "国际商务",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0255",
+          "name": "保险",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0256",
+          "name": "资产评估",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0258",
+          "name": "数字经济",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        }
+      ]
+    },
+    {
+      "code": "03",
+      "name": "法学",
+      "fields": [
+        {
+          "code": "0301",
+          "name": "法学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0302",
+          "name": "政治学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0303",
+          "name": "社会学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0304",
+          "name": "民族学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0305",
+          "name": "马克思主义理论",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0306",
+          "name": "公安学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0307",
+          "name": "中共党史党建学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0308",
+          "name": "纪检监察学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0351",
+          "name": "法律",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0352",
+          "name": "社会工作",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0353",
+          "name": "警务",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0354",
+          "name": "知识产权",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0355",
+          "name": "国际事务",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        }
+      ]
+    },
+    {
+      "code": "04",
+      "name": "教育学",
+      "fields": [
+        {
+          "code": "0401",
+          "name": "教育学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0402",
+          "name": "心理学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [
+            "教育学",
+            "理学"
+          ],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0403",
+          "name": "体育学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0451",
+          "name": "教育",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0452",
+          "name": "体育",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0453",
+          "name": "国际中文教育",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0454",
+          "name": "应用心理",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        }
+      ]
+    },
+    {
+      "code": "05",
+      "name": "文学",
+      "fields": [
+        {
+          "code": "0501",
+          "name": "中国语言文学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0502",
+          "name": "外国语言文学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0503",
+          "name": "新闻传播学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0551",
+          "name": "翻译",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0552",
+          "name": "新闻与传播",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0553",
+          "name": "出版",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        }
+      ]
+    },
+    {
+      "code": "06",
+      "name": "历史学",
+      "fields": [
+        {
+          "code": "0601",
+          "name": "考古学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0602",
+          "name": "中国史",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0603",
+          "name": "世界史",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0651",
+          "name": "博物馆",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        }
+      ]
+    },
+    {
+      "code": "07",
+      "name": "理学",
+      "fields": [
+        {
+          "code": "0701",
+          "name": "数学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0702",
+          "name": "物理学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0703",
+          "name": "化学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0704",
+          "name": "天文学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0705",
+          "name": "地理学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0706",
+          "name": "大气科学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0707",
+          "name": "海洋科学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0708",
+          "name": "地球物理学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0709",
+          "name": "地质学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0710",
+          "name": "生物学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0711",
+          "name": "系统科学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0712",
+          "name": "科学技术史",
+          "professional": false,
+          "masterOnly": false,
+          "also": [
+            "理学",
+            "工学",
+            "农学",
+            "医学"
+          ],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0713",
+          "name": "生态学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0714",
+          "name": "统计学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [
+            "理学",
+            "经济学"
+          ],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0751",
+          "name": "气象",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        }
+      ]
+    },
+    {
+      "code": "08",
+      "name": "工学",
+      "fields": [
+        {
+          "code": "0801",
+          "name": "力学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [
+            "工学",
+            "理学"
+          ],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0802",
+          "name": "机械工程",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0803",
+          "name": "光学工程",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0804",
+          "name": "仪器科学与技术",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0805",
+          "name": "材料科学与工程",
+          "professional": false,
+          "masterOnly": false,
+          "also": [
+            "工学",
+            "理学"
+          ],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0806",
+          "name": "冶金工程",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0807",
+          "name": "动力工程及工程热物理",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0808",
+          "name": "电气工程",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0809",
+          "name": "电子科学与技术",
+          "professional": false,
+          "masterOnly": false,
+          "also": [
+            "工学",
+            "理学"
+          ],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0810",
+          "name": "信息与通信工程",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0811",
+          "name": "控制科学与工程",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0812",
+          "name": "计算机科学与技术",
+          "professional": false,
+          "masterOnly": false,
+          "also": [
+            "工学",
+            "理学"
+          ],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0813",
+          "name": "建筑学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0814",
+          "name": "土木工程",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0815",
+          "name": "水利工程",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0816",
+          "name": "测绘科学与技术",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0817",
+          "name": "化学工程与技术",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0818",
+          "name": "地质资源与地质工程",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0819",
+          "name": "矿业工程",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0820",
+          "name": "石油与天然气工程",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0821",
+          "name": "纺织科学与工程",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0822",
+          "name": "轻工技术与工程",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0823",
+          "name": "交通运输工程",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0824",
+          "name": "船舶与海洋工程",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0825",
+          "name": "航空宇航科学与技术",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0826",
+          "name": "兵器科学与技术",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0827",
+          "name": "核科学与技术",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0828",
+          "name": "农业工程",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0829",
+          "name": "林业工程",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0830",
+          "name": "环境科学与工程",
+          "professional": false,
+          "masterOnly": false,
+          "also": [
+            "工学",
+            "理学",
+            "农学"
+          ],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0831",
+          "name": "生物医学工程",
+          "professional": false,
+          "masterOnly": false,
+          "also": [
+            "工学",
+            "理学",
+            "医学"
+          ],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0832",
+          "name": "食品科学与工程",
+          "professional": false,
+          "masterOnly": false,
+          "also": [
+            "工学",
+            "农学"
+          ],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0833",
+          "name": "城乡规划学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0835",
+          "name": "软件工程",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0836",
+          "name": "生物工程",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0837",
+          "name": "安全科学与工程",
+          "professional": false,
+          "masterOnly": false,
+          "also": [
+            "工学",
+            "管理学"
+          ],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0838",
+          "name": "公安技术",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0839",
+          "name": "网络空间安全",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0851",
+          "name": "建筑",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0853",
+          "name": "城乡规划",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0854",
+          "name": "电子信息",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0855",
+          "name": "机械",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0856",
+          "name": "材料与化工",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0857",
+          "name": "资源与环境",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0858",
+          "name": "能源动力",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0859",
+          "name": "土木水利",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0860",
+          "name": "生物与医药",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0861",
+          "name": "交通运输",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0862",
+          "name": "风景园林",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        }
+      ]
+    },
+    {
+      "code": "09",
+      "name": "农学",
+      "fields": [
+        {
+          "code": "0901",
+          "name": "作物学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0902",
+          "name": "园艺学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0903",
+          "name": "农业资源与环境",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0904",
+          "name": "植物保护",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0905",
+          "name": "畜牧学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0906",
+          "name": "兽医学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0907",
+          "name": "林学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0908",
+          "name": "水产",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0909",
+          "name": "草学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0910",
+          "name": "水土保持与荒漠化防治学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0951",
+          "name": "农业",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0952",
+          "name": "兽医",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0954",
+          "name": "林业",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "0955",
+          "name": "食品与营养",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        }
+      ]
+    },
+    {
+      "code": "10",
+      "name": "医学",
+      "fields": [
+        {
+          "code": "1001",
+          "name": "基础医学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [
+            "医学",
+            "理学"
+          ],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1002",
+          "name": "临床医学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": "1051"
+        },
+        {
+          "code": "1003",
+          "name": "口腔医学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": "1052"
+        },
+        {
+          "code": "1004",
+          "name": "公共卫生与预防医学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [
+            "医学",
+            "理学"
+          ],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1005",
+          "name": "中医学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1006",
+          "name": "中西医结合",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1007",
+          "name": "药学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [
+            "医学",
+            "理学"
+          ],
+          "pairedProfessional": "1055"
+        },
+        {
+          "code": "1008",
+          "name": "中药学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [
+            "医学",
+            "理学"
+          ],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1009",
+          "name": "特种医学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1011",
+          "name": "护理学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [
+            "医学",
+            "理学"
+          ],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1012",
+          "name": "法医学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1053",
+          "name": "公共卫生",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1054",
+          "name": "护理",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1056",
+          "name": "中药",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1057",
+          "name": "中医",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1058",
+          "name": "医学技术",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1059",
+          "name": "针灸",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        }
+      ]
+    },
+    {
+      "code": "11",
+      "name": "军事学",
+      "fields": [
+        {
+          "code": "1101",
+          "name": "军事思想与军事历史",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1102",
+          "name": "战略学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1103",
+          "name": "联合作战学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1104",
+          "name": "军兵种作战学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1105",
+          "name": "军队指挥学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1106",
+          "name": "军队政治工作学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1107",
+          "name": "军事后勤学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1108",
+          "name": "军事装备学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1109",
+          "name": "军事管理学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1110",
+          "name": "军事训练学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1111",
+          "name": "军事智能",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1152",
+          "name": "联合作战指挥",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1153",
+          "name": "军兵种作战指挥",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1154",
+          "name": "作战指挥保障",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1155",
+          "name": "战时政治工作",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1156",
+          "name": "后勤与装备保障",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1157",
+          "name": "军事训练与管理",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        }
+      ]
+    },
+    {
+      "code": "12",
+      "name": "管理学",
+      "fields": [
+        {
+          "code": "1201",
+          "name": "管理科学与工程",
+          "professional": false,
+          "masterOnly": false,
+          "also": [
+            "管理学",
+            "工学"
+          ],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1202",
+          "name": "工商管理学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1203",
+          "name": "农林经济管理",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1204",
+          "name": "公共管理学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1205",
+          "name": "信息资源管理",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1251",
+          "name": "工商管理",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1252",
+          "name": "公共管理",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1253",
+          "name": "会计",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1254",
+          "name": "旅游管理",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1255",
+          "name": "图书情报",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1256",
+          "name": "工程管理",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1257",
+          "name": "审计",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        }
+      ]
+    },
+    {
+      "code": "13",
+      "name": "艺术学",
+      "fields": [
+        {
+          "code": "1301",
+          "name": "艺术学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1352",
+          "name": "音乐",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1353",
+          "name": "舞蹈",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1354",
+          "name": "戏剧与影视",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1355",
+          "name": "戏曲与曲艺",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1356",
+          "name": "美术与书法",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1357",
+          "name": "设计",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        }
+      ]
+    },
+    {
+      "code": "14",
+      "name": "交叉学科",
+      "fields": [
+        {
+          "code": "1401",
+          "name": "集成电路科学与工程",
+          "professional": false,
+          "masterOnly": false,
+          "also": [
+            "理学",
+            "工学"
+          ],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1402",
+          "name": "国家安全学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [
+            "法学",
+            "工学",
+            "管理学",
+            "军事学"
+          ],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1403",
+          "name": "设计学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [
+            "工学",
+            "艺术学"
+          ],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1404",
+          "name": "遥感科学与技术",
+          "professional": false,
+          "masterOnly": false,
+          "also": [
+            "理学",
+            "工学"
+          ],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1405",
+          "name": "智能科学与技术",
+          "professional": false,
+          "masterOnly": false,
+          "also": [
+            "理学",
+            "工学"
+          ],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1406",
+          "name": "纳米科学与工程",
+          "professional": false,
+          "masterOnly": false,
+          "also": [
+            "理学",
+            "工学"
+          ],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1407",
+          "name": "区域国别学",
+          "professional": false,
+          "masterOnly": false,
+          "also": [
+            "经济学",
+            "法学",
+            "文学",
+            "历史学"
+          ],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1451",
+          "name": "文物",
+          "professional": true,
+          "masterOnly": false,
+          "also": [],
+          "pairedProfessional": ""
+        },
+        {
+          "code": "1452",
+          "name": "密码",
+          "professional": true,
+          "masterOnly": true,
+          "also": [],
+          "pairedProfessional": ""
+        }
+      ]
+    }
+  ]
+}

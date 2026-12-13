@@ -1,0 +1,25 @@
+{
+  "name": "不锈钢保温杯 750ml 主推款（虚构示例）",
+  "periods": [
+    {
+      "label": "2026-10",
+      "impressions": 1200000, "clicks": 4800, "sessions": 4100, "orders": 420, "units": 455, "revenue": 12480,
+      "adImpressions": 400000, "adClicks": 1800, "adSpend": 3100, "adRevenue": 9900, "adOrders": 335,
+      "returnedUnits": 30, "refundAmount": 810, "stockoutDays": 0
+    },
+    {
+      "label": "2026-11",
+      "impressions": 1000000, "clicks": 3700, "sessions": 3150, "orders": 300, "units": 325, "revenue": 8775,
+      "adImpressions": 380000, "adClicks": 1650, "adSpend": 3200, "adRevenue": 7200, "adOrders": 240,
+      "returnedUnits": 22, "refundAmount": 600, "stockoutDays": 6
+    },
+    {
+      "label": "2026-12 上半月",
+      "impressions": 1150000, "clicks": 4300, "sessions": 3900, "orders": 330, "units": 360, "revenue": 9000,
+      "adImpressions": 420000, "adClicks": 1900, "adSpend": 3450, "adRevenue": 7400, "adOrders": 265,
+      "returnedUnits": 38, "refundAmount": 1050, "stockoutDays": 0
+    }
+  ],
+  "benchmarks": { "ctr": [0.004, 0.008], "cvr": [0.10, 0.18], "acos": [0.20, 0.30], "returnRate": 0.08, "adOrderShare": 0.7 },
+  "targetTacos": 0.15
+}

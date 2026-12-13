@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "role_voice_tts": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${CURSOR_PLUGIN_ROOT}/mcp/server.mjs"],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "ROLE_TTS_DATA_DIR": "${CURSOR_PLUGIN_ROOT}/.plugin-data",
+        "ROLE_TTS_PROVIDER": "${DEFAULT_PROVIDER}",
+        "ROLE_TTS_ZHIPU_API_KEY": "${ZHIPU_API_KEY}",
+        "ROLE_TTS_MINIMAX_API_KEY": "${MINIMAX_API_KEY}",
+        "ROLE_TTS_MINIMAX_MODEL": "${MINIMAX_MODEL}",
+        "ROLE_TTS_FISH_API_KEY": "${FISH_AUDIO_API_KEY}",
+        "ROLE_TTS_FISH_MODEL": "${FISH_AUDIO_MODEL}"
+      },
+      "timeoutMs": 180000
+    }
+  }
+}

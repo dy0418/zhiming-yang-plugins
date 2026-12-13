@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "vision_studio": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${CURSOR_PLUGIN_ROOT}/mcp/server.mjs"],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "VISION_DATA_DIR": "${CURSOR_PLUGIN_ROOT}/.plugin-data",
+        "VISION_PYTHON": "${PYTHON_PATH}",
+        "VISION_MANAGE_ENV": "${MANAGE_ENV}",
+        "VISION_GPU": "${USE_GPU}",
+        "VISION_PIP_INDEX": "${PIP_INDEX}",
+        "VISION_TORCH_INDEX": "${TORCH_INDEX}",
+        "VISION_MIRRORS": "${MIRROR_PREFIXES}"
+      },
+      "timeoutMs": 600000
+    }
+  }
+}

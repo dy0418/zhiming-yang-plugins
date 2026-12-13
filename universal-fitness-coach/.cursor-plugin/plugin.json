@@ -1,0 +1,38 @@
+{
+  "name": "universal-fitness-coach",
+  "version": "0.1.0",
+  "description": "全能健身教练：面向全人群、全领域的健身计划与跟踪。为儿童青少年、成年人、老年人、孕期产后、久坐办公族、超重肥胖、高血压糖尿病等慢病人群、伤后恢复者、残障人士和运动员出训练计划；覆盖减脂、增肌、最大力量、新手入门、徒手、核心、高强度间歇、跑步、骑行、游泳、铁人三项、登山、球类、格斗、爆发力、柔韧、瑜伽、普拉提、平衡防跌倒、功能训练和体态改善。先做运动前安全筛查，再按世界卫生组织、美国运动医学会、美国妇产科医师学会等机构的指南，用「领域方案 × 人群卡」编排每周的课；内置脚本建档评估（体重指数、心率区间、能量与蛋白质参考、推算 1RM）、校验计划、记录训练、给出下次的建议负荷、统计依从率与训练量、生成周报和进度看板，计划、周报与看板都落成工作区文件。",
+  "description_i18n": {
+    "en": "All-round fitness coach: training plans and progress tracking for every population and domain. Builds workout plans for children and teens, adults, older adults, pregnant and postpartum women, desk workers, people with overweight or chronic conditions such as hypertension and diabetes, people returning from injury, people with disabilities and athletes; covers fat loss, muscle gain, maximal strength, beginner fitness, calisthenics, core, HIIT, running, cycling, swimming, triathlon, hiking, court and field sports, combat sports, power, mobility, yoga, Pilates, balance and falls prevention, functional training and posture. Screens for safety first, then programs each week with a domain playbook adjusted by population cards, following WHO, ACSM and ACOG guidance; built-in scripts assess the profile (BMI, heart-rate zones, energy and protein reference, estimated 1RM), validate plans, log workouts, suggest the next session's loads, compute adherence and training volume, and generate weekly reports and a progress dashboard, all saved as files in the workspace.",
+    "zh-CN": "全能健身教练：面向全人群、全领域的健身计划与跟踪。为儿童青少年、成年人、老年人、孕期产后、久坐办公族、超重肥胖、高血压糖尿病等慢病人群、伤后恢复者、残障人士和运动员出训练计划；覆盖减脂、增肌、最大力量、新手入门、徒手、核心、高强度间歇、跑步、骑行、游泳、铁人三项、登山、球类、格斗、爆发力、柔韧、瑜伽、普拉提、平衡防跌倒、功能训练和体态改善。先做运动前安全筛查，再按世界卫生组织、美国运动医学会、美国妇产科医师学会等机构的指南，用「领域方案 × 人群卡」编排每周的课；内置脚本建档评估（体重指数、心率区间、能量与蛋白质参考、推算 1RM）、校验计划、记录训练、给出下次的建议负荷、统计依从率与训练量、生成周报和进度看板，计划、周报与看板都落成工作区文件。"
+  },
+  "author": {
+    "name": "Jimmy"
+  },
+  "license": "MIT",
+  "keywords": [
+    "健身",
+    "训练计划",
+    "健身计划",
+    "减脂",
+    "增肌",
+    "力量训练",
+    "有氧",
+    "跑步",
+    "马拉松",
+    "瑜伽",
+    "普拉提",
+    "拉伸",
+    "体态",
+    "老年人锻炼",
+    "产后恢复",
+    "训练记录",
+    "fitness",
+    "workout-plan",
+    "strength-training",
+    "running",
+    "personal-trainer",
+    "progress-tracking"
+  ],
+  "skills": "./skills"
+}

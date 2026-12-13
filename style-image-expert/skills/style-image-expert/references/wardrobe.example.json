@@ -1,0 +1,18 @@
+[
+  { "id": "t1", "name": "白衬衫", "cat": "top", "colors": ["纯白"], "formality": 4, "seasons": ["spring", "autumn", "winter"], "pairs": ["b1", "b2", "b3"] },
+  { "id": "t2", "name": "浅蓝条纹衬衫", "cat": "top", "colors": ["#A8C8E8"], "formality": 4, "seasons": ["spring", "autumn"] },
+  { "id": "t3", "name": "黑色高领针织", "cat": "top", "colors": ["黑色"], "formality": 3, "seasons": ["autumn", "winter"] },
+  { "id": "t4", "name": "米白针织开衫", "cat": "top", "colors": ["米白"], "formality": 3, "seasons": ["spring", "autumn"] },
+  { "id": "t5", "name": "藏青西装外套", "cat": "outer", "colors": ["藏青"], "formality": 4, "seasons": ["spring", "autumn", "winter"] },
+  { "id": "t6", "name": "驼色大衣", "cat": "outer", "colors": ["驼色"], "formality": 3, "seasons": ["autumn", "winter"] },
+  { "id": "t7", "name": "灰色连帽卫衣", "cat": "top", "colors": ["中灰"], "formality": 2, "seasons": ["spring", "autumn", "winter"] },
+  { "id": "b1", "name": "藏青直筒裤", "cat": "bottom", "colors": ["藏青"], "formality": 4, "seasons": ["spring", "autumn", "winter"] },
+  { "id": "b2", "name": "浅蓝直筒牛仔裤", "cat": "bottom", "colors": ["牛仔蓝"], "formality": 2, "seasons": ["spring", "autumn", "summer"] },
+  { "id": "b3", "name": "黑色西裤", "cat": "bottom", "colors": ["黑色"], "formality": 4, "seasons": ["spring", "autumn", "winter"] },
+  { "id": "d1", "name": "酒红真丝连衣裙", "cat": "dress", "colors": ["酒红"], "formality": 4, "seasons": ["spring", "autumn"], "price": 1200, "wears": 4 },
+  { "id": "s1", "name": "黑色乐福鞋", "cat": "shoe", "colors": ["黑色"], "formality": 3, "seasons": ["spring", "autumn", "summer"] },
+  { "id": "s2", "name": "白色帆布鞋", "cat": "shoe", "colors": ["纯白"], "formality": 2, "seasons": ["spring", "summer", "autumn"] },
+  { "id": "s3", "name": "裸色尖头高跟鞋", "cat": "shoe", "colors": ["裸色"], "formality": 4, "seasons": ["spring", "summer", "autumn"] },
+  { "id": "s4", "name": "黑色切尔西短靴", "cat": "shoe", "colors": ["黑色"], "formality": 3, "seasons": ["autumn", "winter"], "pairs": ["b1"] },
+  { "id": "g1", "name": "芥末黄手提包", "cat": "bag", "colors": ["芥末黄"], "formality": 2, "seasons": ["spring", "autumn"], "price": 899, "wears": 12 }
+]

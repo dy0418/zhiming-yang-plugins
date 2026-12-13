@@ -1,0 +1,58 @@
+{
+  "currency": "元",
+  "discountRateAnnual": 0.02,
+  "offers": [
+    {
+      "id": "a-jd",
+      "candidate": "甲机",
+      "channel": "京东自营",
+      "sellerType": "平台自营",
+      "listPrice": 5999,
+      "price": 5499,
+      "coupons": [{ "name": "平台券", "value": 400, "minSpend": 5000 }],
+      "subsidy": {
+        "name": "购新补贴",
+        "rate": 0.15,
+        "cap": 500,
+        "maxPrice": 6000,
+        "source": { "note": "示例数字，运行时须现查当地当期规则", "at": "2026-12-13" }
+      },
+      "installment": { "periods": 12, "feeRate": 0.006 },
+      "source": { "url": "https://example.com/item/001", "at": "2026-12-13", "grade": "B" }
+    },
+    {
+      "id": "a-pdd",
+      "candidate": "甲机",
+      "channel": "拼多多百亿补贴",
+      "sellerType": "第三方",
+      "listPrice": 5999,
+      "price": 4799,
+      "rebate": { "name": "平台购物券", "type": "voucher", "value": 200, "realization": 0.6 },
+      "source": { "note": "用户提供的商品页截图", "at": "2026-12-13", "grade": "A" }
+    },
+    {
+      "id": "b-store",
+      "candidate": "乙机",
+      "channel": "天猫旗舰店",
+      "sellerType": "品牌官方",
+      "listPrice": 6299,
+      "price": 6199,
+      "subsidy": {
+        "name": "购新补贴",
+        "rate": 0.15,
+        "cap": 500,
+        "maxPrice": 6000,
+        "source": { "note": "示例数字，运行时须现查当地当期规则", "at": "2026-12-13" }
+      },
+      "tradeIn": {
+        "name": "旧手机",
+        "quote": 900,
+        "extraSubsidy": 300,
+        "marketResale": 1350,
+        "source": { "note": "店铺页的以旧换新说明", "at": "2026-12-13" }
+      },
+      "fees": [{ "name": "碎保服务", "value": 199 }],
+      "source": { "note": "旗舰店商品页", "at": "2026-12-13", "grade": "B" }
+    }
+  ]
+}

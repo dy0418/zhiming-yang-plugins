@@ -1,0 +1,22 @@
+{
+  "currency": "元",
+  "years": 10,
+  "usageUnit": "天",
+  "items": [
+    {
+      "id": "fridge-a",
+      "name": "甲冰箱（一级能效）",
+      "purchase": 4500,
+      "energy": { "kwhPerYear": 320, "pricePerKwh": 0.55 },
+      "recurring": [{ "name": "滤芯", "price": 80, "everyYears": 2, "skipFirst": true }],
+      "residual": { "rate": 0.15 }
+    },
+    {
+      "id": "fridge-b",
+      "name": "乙冰箱（三级能效）",
+      "purchase": 3800,
+      "energy": { "kwhPerYear": 520, "pricePerKwh": 0.55 },
+      "residual": { "rate": 0.15 }
+    }
+  ]
+}

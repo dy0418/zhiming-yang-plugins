@@ -1,0 +1,14 @@
+{
+  "yield": 95,
+  "multipleMin": 2,
+  "multipleMax": 4,
+  "targetPrice": 300000,
+  "items": [
+    { "name": "关节执行器", "cost": 2000, "qty": 20, "note": "按中批量价格估" },
+    { "name": "灵巧手", "cost": 8000, "qty": 2 },
+    { "name": "计算模组", "cost": 15000, "qty": 1 },
+    { "name": "传感器", "cost": 8000, "qty": 1, "note": "相机、激光雷达、力传感器" },
+    { "name": "电池与电源", "cost": 4000, "qty": 1 },
+    { "name": "结构件与线缆", "cost": 6000, "qty": 1 }
+  ]
+}

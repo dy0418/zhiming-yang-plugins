@@ -1,0 +1,48 @@
+{
+  "title": "Mia Photo Tips · 4 周内容日历",
+  "timezone": "America/New_York",
+  "operatorTimezone": "Asia/Shanghai",
+  "start": "2026-12-14",
+  "weeks": 4,
+  "cadence": {
+    "youtube:long": 1,
+    "youtube:short": 2,
+    "tiktok": 3,
+    "instagram": 2
+  },
+  "items": [
+    { "week": 1, "day": "Mon", "time": "17:00", "platform": "youtube", "format": "long", "pillar": "Basics", "title": "iPhone vs. Android: Night Mode, 8 Phones Tested", "hook": "Eight phones, one dark street. The winner costs a third of the loser.", "status": "scheduled", "owner": "Mia" },
+    { "week": 1, "day": "Mon", "time": "19:00", "platform": "tiktok", "format": "short", "pillar": "Composition", "title": "Stop Zooming, Start Moving", "hook": "Your photos look flat because your feet are lazy.", "status": "script", "owner": "Mia" },
+    { "week": 1, "day": "Tue", "time": "19:00", "platform": "tiktok", "format": "short", "pillar": "Quick tips", "title": "Clean Your Lens. Seriously. (Part 2)", "hook": "This took 10 seconds and doubled my sharpness.", "status": "script", "owner": "Mia" },
+    { "week": 1, "day": "Wed", "time": "12:00", "platform": "youtube", "format": "short", "pillar": "Composition", "title": "Frame Within a Frame in 20 Seconds", "hook": "Find a window. Now you are a cinematographer.", "status": "script", "owner": "Mia" },
+    { "week": 1, "day": "Thu", "time": "11:30", "platform": "instagram", "format": "short", "pillar": "Lighting", "title": "One Light, Three Looks", "hook": "Same lamp. Three different moods.", "status": "edited", "owner": "Mia" },
+    { "week": 1, "day": "Thu", "time": "19:00", "platform": "tiktok", "format": "short", "pillar": "Lighting", "title": "Backlight Is Your Friend", "hook": "Everyone fears backlight. It is the easiest glow you can get.", "status": "script", "owner": "Mia" },
+    { "week": 1, "day": "Fri", "time": "12:00", "platform": "youtube", "format": "short", "pillar": "Composition", "title": "Golden Hour in 30 Seconds", "hook": "", "status": "idea", "owner": "Mia" },
+    { "date": "2026-12-20", "time": "10:00", "platform": "instagram", "format": "carousel", "pillar": "Composition", "title": "5 Composition Mistakes (Swipe Through)", "hook": "", "status": "idea", "owner": "Mia" },
+
+    { "week": 2, "day": "Mon", "time": "17:00", "platform": "youtube", "format": "long", "pillar": "Basics", "title": "The Only 3 Camera Settings You Need", "hook": "You are changing 12 settings. Three of them matter.", "status": "script", "owner": "Mia" },
+    { "week": 2, "day": "Mon", "time": "19:00", "platform": "tiktok", "format": "short", "pillar": "Quick tips", "title": "Shoot Through Glass, No Reflections", "hook": "", "status": "idea", "owner": "Mia" },
+    { "week": 2, "day": "Tue", "time": "19:00", "platform": "tiktok", "format": "short", "pillar": "Editing", "title": "Free App That Fixes Skewed Shots", "hook": "", "status": "idea", "owner": "Mia" },
+    { "week": 2, "day": "Wed", "time": "12:00", "platform": "youtube", "format": "short", "pillar": "Basics", "title": "Portrait Mode Is Lying to You (30s)", "hook": "", "status": "idea", "owner": "Mia" },
+    { "week": 2, "day": "Thu", "time": "11:30", "platform": "instagram", "format": "short", "pillar": "Lighting", "title": "Window Light Portrait in 20 Seconds", "hook": "", "status": "idea", "owner": "Mia" },
+    { "week": 2, "day": "Thu", "time": "19:00", "platform": "tiktok", "format": "short", "pillar": "Editing", "title": "Edit a Photo in 60 Seconds", "hook": "", "status": "idea", "owner": "Mia" },
+    { "week": 2, "day": "Fri", "time": "12:00", "platform": "youtube", "format": "short", "pillar": "Editing", "title": "Stop Oversharpening Your Photos", "hook": "", "status": "idea", "owner": "Mia" },
+    { "week": 2, "day": "Sun", "time": "10:00", "platform": "instagram", "format": "carousel", "pillar": "Editing", "title": "Before / After: 6 One-Tap Edits", "hook": "", "status": "idea", "owner": "Mia" },
+
+    { "week": 3, "day": "Mon", "time": "17:00", "platform": "youtube", "format": "long", "pillar": "Gear", "title": "Budget Tripod vs. Phone Stack: 6 Shots Compared", "hook": "", "status": "idea", "owner": "Mia" },
+    { "week": 3, "day": "Mon", "time": "19:00", "platform": "tiktok", "format": "short", "pillar": "Workflow", "title": "How I Plan a Photo Walk", "hook": "", "status": "idea", "owner": "Mia" },
+    { "week": 3, "day": "Tue", "time": "11:30", "platform": "instagram", "format": "short", "pillar": "Lighting", "title": "Golden Hour Timer Trick", "hook": "", "status": "idea", "owner": "Mia" },
+    { "week": 3, "day": "Tue", "time": "19:00", "platform": "tiktok", "format": "short", "pillar": "Basics", "title": "HDR: When It Helps, When It Ruins", "hook": "", "status": "idea", "owner": "Mia" },
+    { "week": 3, "day": "Wed", "time": "12:00", "platform": "youtube", "format": "short", "pillar": "Workflow", "title": "Ask Before You Shoot: 3 Questions", "hook": "", "status": "idea", "owner": "Mia" },
+    { "week": 3, "day": "Thu", "time": "19:00", "platform": "tiktok", "format": "short", "pillar": "Composition", "title": "Shoot Food Like a Menu Photographer", "hook": "", "status": "idea", "owner": "Mia", "notes": "假期周，主动减量" },
+
+    { "week": 4, "day": "Mon", "time": "17:00", "platform": "youtube", "format": "long", "pillar": "Basics", "title": "Shoot RAW on Any Phone: Worth It?", "hook": "", "status": "idea", "owner": "Mia" },
+    { "week": 4, "day": "Mon", "time": "19:00", "platform": "tiktok", "format": "short", "pillar": "Composition", "title": "Grid Lines Off? Try This Instead", "hook": "", "status": "idea", "owner": "Mia" },
+    { "week": 4, "day": "Tue", "time": "19:00", "platform": "tiktok", "format": "short", "pillar": "Editing", "title": "One-Tap Edit: Warm vs. Cool", "hook": "", "status": "idea", "owner": "Mia" },
+    { "week": 4, "day": "Wed", "time": "12:00", "platform": "youtube", "format": "short", "pillar": "Basics", "title": "Night Mode Without a Tripod", "hook": "", "status": "idea", "owner": "Mia" },
+    { "week": 4, "day": "Thu", "time": "11:30", "platform": "instagram", "format": "short", "pillar": "Editing", "title": "Edit on the Train: 3 Fixes", "hook": "", "status": "idea", "owner": "Mia" },
+    { "week": 4, "day": "Thu", "time": "19:00", "platform": "tiktok", "format": "short", "pillar": "Quick tips", "title": "Clean Your Lens (Part 3): Front Camera", "hook": "", "status": "idea", "owner": "Mia" },
+    { "week": 4, "day": "Fri", "time": "12:00", "platform": "youtube", "format": "short", "pillar": "Composition", "title": "Composition Trick: Leading Lines", "hook": "", "status": "idea", "owner": "Mia" },
+    { "week": 4, "day": "Sun", "time": "10:00", "platform": "instagram", "format": "carousel", "pillar": "Workflow", "title": "Our 9 Best Shots of the Year", "hook": "", "status": "idea", "owner": "Mia" }
+  ]
+}

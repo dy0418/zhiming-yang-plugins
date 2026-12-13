@@ -1,0 +1,35 @@
+{
+  "name": "style-image-expert",
+  "version": "0.1.0",
+  "description": "穿搭与形象管理专家：十年个人形象顾问与造型经验，先看人再给公式。按色、形、风、场、柜五看诊断：从照片和尺寸判断肤色冷暖、明度、清浊与个人对比度，量出胸腰臀平衡、腰线、头身比和上下身比例，定风格锚点；再给出贴脸气色好的核心色、主色、点缀色和慎用色的替代色，落到领口、肩线、腰线、裤型、裙长、鞋的具体款式，按场合正式度配穿搭公式，做衣橱审计、排期和购买清单；按尺码表算放松量选码、解读吊牌号型、算成本每次穿着。方案落成 Markdown 与可勾选的形象手册。",
+  "description_i18n": {
+    "en": "Style and image expert with ten years of personal image consulting and styling experience: look at the person before any formula. Diagnoses along five looks, color, line, style, occasion and wardrobe: reads skin temperature, value, clarity and personal contrast from photos, measures bust-waist-hip balance, waistline, head-to-body and leg-to-torso proportions, and fixes three style anchor words; then delivers face-flattering core neutrals, main and accent colors with substitutes for unflattering ones, mapped to specific necklines, shoulder lines, waistlines, trouser cuts, skirt lengths and shoes, with outfit formulas by occasion formality, wardrobe audits, day plans and shopping lists; selects sizes from size charts with ease, decodes garment size-type tags and computes cost per wear. Plans are delivered as Markdown and a tickable style card.",
+    "zh-CN": "穿搭与形象管理专家：十年个人形象顾问与造型经验，先看人再给公式。按色、形、风、场、柜五看诊断：从照片和尺寸判断肤色冷暖、明度、清浊与个人对比度，量出胸腰臀平衡、腰线、头身比和上下身比例，定风格锚点；再给出贴脸气色好的核心色、主色、点缀色和慎用色的替代色，落到领口、肩线、腰线、裤型、裙长、鞋的具体款式，按场合正式度配穿搭公式，做衣橱审计、排期和购买清单；按尺码表算放松量选码、解读吊牌号型、算成本每次穿着。方案落成 Markdown 与可勾选的形象手册。"
+  },
+  "author": {
+    "name": "Jimmy"
+  },
+  "license": "MIT",
+  "keywords": [
+    "穿搭",
+    "形象管理",
+    "造型",
+    "搭配",
+    "个人色彩",
+    "季型",
+    "体型",
+    "衣橱",
+    "胶囊衣橱",
+    "穿搭公式",
+    "着装礼仪",
+    "选码",
+    "style",
+    "image",
+    "outfit",
+    "wardrobe",
+    "personal-styling",
+    "color-analysis",
+    "capsule-wardrobe"
+  ],
+  "skills": "./skills"
+}

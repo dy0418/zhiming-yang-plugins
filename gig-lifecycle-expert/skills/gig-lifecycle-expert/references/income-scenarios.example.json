@@ -1,0 +1,50 @@
+{
+  "_comment": "compare 子命令的示例。数字是编出来演示格式的，不是任何平台、任何城市的真实单价。用的时候换成当事人实测或当地当期的数。",
+  "scenarios": [
+    {
+      "name": "众包外卖",
+      "job": "rider",
+      "days": 26,
+      "hours": 10,
+      "idle": 0.2,
+      "ordersPerHour": 2.5,
+      "unitPrice": 5.5,
+      "deduct": 200,
+      "battery": 300,
+      "energyPerDay": 6,
+      "other": 100,
+      "social": 1500,
+      "setup": 2000
+    },
+    {
+      "name": "加盟网点快递",
+      "job": "courier",
+      "days": 26,
+      "hours": 9,
+      "idle": 0.1,
+      "ordersPerHour": 18,
+      "unitPrice": 1.1,
+      "deduct": 150,
+      "energyPerDay": 10,
+      "other": 100,
+      "social": 1500
+    },
+    {
+      "name": "租车跑网约车",
+      "job": "driver",
+      "days": 26,
+      "hours": 10,
+      "idle": 0.25,
+      "hourlyRate": 32,
+      "commission": 20,
+      "rent": 4500,
+      "kmPerDay": 260,
+      "energyPerKm": 0.12,
+      "insuranceYear": 15000,
+      "maintenance": 300,
+      "other": 200,
+      "social": 1500,
+      "setup": 10000
+    }
+  ]
+}

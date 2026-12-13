@@ -1,0 +1,35 @@
+{
+  "mcpServers": {
+    "industry_briefing": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${CURSOR_PLUGIN_ROOT}/mcp/server.mjs"],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "BRIEF_DATA_DIR": "${CURSOR_PLUGIN_ROOT}/.plugin-data",
+        "BRIEF_DEFAULT_CHANNELS": "${DEFAULT_CHANNELS}",
+        "BRIEF_DINGTALK_WEBHOOK": "${DINGTALK_WEBHOOK}",
+        "BRIEF_DINGTALK_SECRET": "${DINGTALK_SECRET}",
+        "BRIEF_DINGTALK_APP_KEY": "${DINGTALK_APP_KEY}",
+        "BRIEF_DINGTALK_APP_SECRET": "${DINGTALK_APP_SECRET}",
+        "BRIEF_DINGTALK_ROBOT_CODE": "${DINGTALK_ROBOT_CODE}",
+        "BRIEF_DINGTALK_USER_IDS": "${DINGTALK_USER_IDS}",
+        "BRIEF_FEISHU_WEBHOOK": "${FEISHU_WEBHOOK}",
+        "BRIEF_FEISHU_SECRET": "${FEISHU_SECRET}",
+        "BRIEF_FEISHU_APP_ID": "${FEISHU_APP_ID}",
+        "BRIEF_FEISHU_APP_SECRET": "${FEISHU_APP_SECRET}",
+        "BRIEF_FEISHU_RECEIVE_ID": "${FEISHU_RECEIVE_ID}",
+        "BRIEF_FEISHU_RECEIVE_TYPE": "${FEISHU_RECEIVE_ID_TYPE}",
+        "BRIEF_WECOM_WEBHOOK": "${WECOM_WEBHOOK}",
+        "BRIEF_WECOM_CORP_ID": "${WECOM_CORP_ID}",
+        "BRIEF_WECOM_CORP_SECRET": "${WECOM_CORP_SECRET}",
+        "BRIEF_WECOM_AGENT_ID": "${WECOM_AGENT_ID}",
+        "BRIEF_WECOM_TO_USER": "${WECOM_TO_USER}",
+        "BRIEF_SERVERCHAN_KEY": "${SERVERCHAN_SENDKEY}",
+        "BRIEF_PUSHPLUS_TOKEN": "${PUSHPLUS_TOKEN}",
+        "BRIEF_EXTRA_CHANNELS": "${EXTRA_CHANNELS}"
+      },
+      "timeoutMs": 60000
+    }
+  }
+}

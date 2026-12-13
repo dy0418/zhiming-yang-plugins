@@ -1,0 +1,13 @@
+{
+  "name": "kaoyan-baokao-advisor-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-tests for the kaoyan-baokao-advisor skill scripts: score line and major-code lookup, the admission-chance model, the pool assessment, transfer pre-checks, the deck builder and the docs.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}

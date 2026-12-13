@@ -1,0 +1,1939 @@
+{
+ "detect": {
+  "images": [
+   {
+    "file": "C:\\Users\\Jimmy\\AppData\\Local\\Temp\\vision-scratch\\rt1\\workspace\\images\\公交车 测试.jpg",
+    "width": 810,
+    "height": 1080,
+    "detections": [
+     {
+      "class_id": 5,
+      "class_name": "bus",
+      "confidence": 0.8809,
+      "box": [
+       0,
+       230.5,
+       802.9,
+       750.7
+      ]
+     },
+     {
+      "class_id": 0,
+      "class_name": "person",
+      "confidence": 0.8709,
+      "box": [
+       48.5,
+       397.7,
+       240.3,
+       902.4
+      ]
+     },
+     {
+      "class_id": 0,
+      "class_name": "person",
+      "confidence": 0.8603,
+      "box": [
+       222.9,
+       404.8,
+       345.5,
+       861
+      ]
+     },
+     {
+      "class_id": 0,
+      "class_name": "person",
+      "confidence": 0.8481,
+      "box": [
+       669.7,
+       394.2,
+       809.9,
+       879.4
+      ]
+     },
+     {
+      "class_id": 0,
+      "class_name": "person",
+      "confidence": 0.6625,
+      "box": [
+       0.2,
+       553.2,
+       59.4,
+       871.5
+      ]
+     }
+    ],
+    "count": 5,
+    "ms": {
+     "preprocess": 2.8,
+     "inference": 74.17,
+     "postprocess": 1.28
+    }
+   }
+  ],
+  "summary": {
+   "images": 1,
+   "images_with_detections": 1,
+   "detections": 5,
+   "classes": [
+    {
+     "class_name": "person",
+     "detections": 4,
+     "images": 1
+    },
+    {
+     "class_name": "bus",
+     "detections": 1,
+     "images": 1
+    }
+   ],
+   "seconds": 2.48,
+   "avg_inference_ms": 74.17
+  },
+  "annotated_dir": "C:\\Users\\Jimmy\\AppData\\Local\\Temp\\vision-scratch\\rt1\\workspace\\vision-out\\detect1\\annotated",
+  "model": "C:\\Users\\Jimmy\\AppData\\Local\\Temp\\vision-scratch\\rt1\\data\\weights\\yolo26n.pt",
+  "classes": [
+   "person",
+   "bicycle",
+   "car",
+   "motorcycle",
+   "airplane",
+   "bus",
+   "train",
+   "truck",
+   "boat",
+   "traffic light",
+   "fire hydrant",
+   "stop sign",
+   "parking meter",
+   "bench",
+   "bird",
+   "cat",
+   "dog",
+   "horse",
+   "sheep",
+   "cow",
+   "elephant",
+   "bear",
+   "zebra",
+   "giraffe",
+   "backpack",
+   "umbrella",
+   "handbag",
+   "tie",
+   "suitcase",
+   "frisbee",
+   "skis",
+   "snowboard",
+   "sports ball",
+   "kite",
+   "baseball bat",
+   "baseball glove",
+   "skateboard",
+   "surfboard",
+   "tennis racket",
+   "bottle",
+   "wine glass",
+   "cup",
+   "fork",
+   "knife",
+   "spoon",
+   "bowl",
+   "banana",
+   "apple",
+   "sandwich",
+   "orange",
+   "broccoli",
+   "carrot",
+   "hot dog",
+   "pizza",
+   "donut",
+   "cake",
+   "chair",
+   "couch",
+   "potted plant",
+   "bed",
+   "dining table",
+   "toilet",
+   "tv",
+   "laptop",
+   "mouse",
+   "remote",
+   "keyboard",
+   "cell phone",
+   "microwave",
+   "oven",
+   "toaster",
+   "sink",
+   "refrigerator",
+   "book",
+   "clock",
+   "vase",
+   "scissors",
+   "teddy bear",
+   "hair drier",
+   "toothbrush"
+  ],
+  "options": {
+   "conf": 0.25,
+   "iou": 0.7,
+   "max_det": 300,
+   "classes": null,
+   "device": null,
+   "imgsz": 640
+  },
+  "generated_at": "2026-12-12T19:42:59Z"
+ },
+ "detect-video": {
+  "video": "C:\\Users\\Jimmy\\AppData\\Local\\Temp\\vision-scratch\\rt1\\workspace\\视频\\监控片段.mp4",
+  "frames": [
+   {
+    "frame": 1,
+    "time": 0.1,
+    "count": 5,
+    "classes": {
+     "bus": 1,
+     "person": 4
+    }
+   },
+   {
+    "frame": 3,
+    "time": 0.3,
+    "count": 6,
+    "classes": {
+     "bus": 1,
+     "person": 5
+    }
+   },
+   {
+    "frame": 5,
+    "time": 0.5,
+    "count": 5,
+    "classes": {
+     "bus": 1,
+     "person": 4
+    }
+   },
+   {
+    "frame": 7,
+    "time": 0.7,
+    "count": 5,
+    "classes": {
+     "bus": 1,
+     "person": 4
+    }
+   },
+   {
+    "frame": 9,
+    "time": 0.9,
+    "count": 5,
+    "classes": {
+     "bus": 1,
+     "person": 4
+    }
+   },
+   {
+    "frame": 11,
+    "time": 1.1,
+    "count": 6,
+    "classes": {
+     "bus": 1,
+     "person": 5
+    }
+   },
+   {
+    "frame": 13,
+    "time": 1.3,
+    "count": 5,
+    "classes": {
+     "bus": 1,
+     "person": 4
+    }
+   },
+   {
+    "frame": 15,
+    "time": 1.5,
+    "count": 6,
+    "classes": {
+     "bus": 1,
+     "person": 5
+    }
+   },
+   {
+    "frame": 17,
+    "time": 1.7,
+    "count": 6,
+    "classes": {
+     "bus": 1,
+     "person": 5
+    }
+   },
+   {
+    "frame": 19,
+    "time": 1.9,
+    "count": 5,
+    "classes": {
+     "bus": 1,
+     "person": 4
+    }
+   },
+   {
+    "frame": 21,
+    "time": 2.1,
+    "count": 5,
+    "classes": {
+     "bus": 1,
+     "person": 4
+    }
+   },
+   {
+    "frame": 23,
+    "time": 2.3,
+    "count": 6,
+    "classes": {
+     "bus": 1,
+     "person": 5
+    }
+   },
+   {
+    "frame": 25,
+    "time": 2.5,
+    "count": 5,
+    "classes": {
+     "bus": 1,
+     "person": 4
+    }
+   },
+   {
+    "frame": 27,
+    "time": 2.7,
+    "count": 5,
+    "classes": {
+     "bus": 1,
+     "person": 4
+    }
+   },
+   {
+    "frame": 29,
+    "time": 2.9,
+    "count": 6,
+    "classes": {
+     "bus": 1,
+     "person": 5
+    }
+   }
+  ],
+  "summary": {
+   "frames_processed": 15,
+   "frames_total": 30,
+   "seconds_covered": 3,
+   "sampled_fps": 5,
+   "seconds": 3.37,
+   "avg_inference_ms": 43.43,
+   "classes": [
+    {
+     "class_name": "person",
+     "detections": 66,
+     "frames": 15
+    },
+    {
+     "class_name": "bus",
+     "detections": 15,
+     "frames": 15
+    }
+   ],
+   "tracked": false,
+   "frame_log_truncated": false
+  },
+  "annotated_video": "C:\\Users\\Jimmy\\AppData\\Local\\Temp\\vision-scratch\\rt1\\workspace\\vision-out\\detect3\\监控片段-annotated.mp4",
+  "model": "C:\\Users\\Jimmy\\AppData\\Local\\Temp\\vision-scratch\\rt1\\data\\weights\\yolo26n.pt",
+  "classes": [
+   "person",
+   "bicycle",
+   "car",
+   "motorcycle",
+   "airplane",
+   "bus",
+   "train",
+   "truck",
+   "boat",
+   "traffic light",
+   "fire hydrant",
+   "stop sign",
+   "parking meter",
+   "bench",
+   "bird",
+   "cat",
+   "dog",
+   "horse",
+   "sheep",
+   "cow",
+   "elephant",
+   "bear",
+   "zebra",
+   "giraffe",
+   "backpack",
+   "umbrella",
+   "handbag",
+   "tie",
+   "suitcase",
+   "frisbee",
+   "skis",
+   "snowboard",
+   "sports ball",
+   "kite",
+   "baseball bat",
+   "baseball glove",
+   "skateboard",
+   "surfboard",
+   "tennis racket",
+   "bottle",
+   "wine glass",
+   "cup",
+   "fork",
+   "knife",
+   "spoon",
+   "bowl",
+   "banana",
+   "apple",
+   "sandwich",
+   "orange",
+   "broccoli",
+   "carrot",
+   "hot dog",
+   "pizza",
+   "donut",
+   "cake",
+   "chair",
+   "couch",
+   "potted plant",
+   "bed",
+   "dining table",
+   "toilet",
+   "tv",
+   "laptop",
+   "mouse",
+   "remote",
+   "keyboard",
+   "cell phone",
+   "microwave",
+   "oven",
+   "toaster",
+   "sink",
+   "refrigerator",
+   "book",
+   "clock",
+   "vase",
+   "scissors",
+   "teddy bear",
+   "hair drier",
+   "toothbrush"
+  ],
+  "options": {
+   "conf": 0.25,
+   "iou": 0.7,
+   "max_det": 300,
+   "classes": null,
+   "device": null,
+   "imgsz": 640
+  },
+  "generated_at": "2026-12-12T19:43:29Z"
+ },
+ "ocr": {
+  "source": "C:\\Users\\Jimmy\\AppData\\Local\\Temp\\vision-scratch\\rt1\\workspace\\images\\发票.png",
+  "items": [
+   {
+    "file": "发票.png",
+    "lines": [
+     {
+      "text": "视觉识别工作台 Vision Studio",
+      "score": 0.9886,
+      "box": [
+       [
+        34,
+        34
+       ],
+       [
+        643,
+        34
+       ],
+       [
+        643,
+        90
+       ],
+       [
+        34,
+        90
+       ]
+      ]
+     },
+     {
+      "text": "发票号码：No.20261213001",
+      "score": 0.9999,
+      "box": [
+       [
+        37,
+        114
+       ],
+       [
+        446,
+        111
+       ],
+       [
+        446,
+        148
+       ],
+       [
+        37,
+        151
+       ]
+      ]
+     },
+     {
+      "text": "金额合计 ¥1,280.50 日期 2026-12-13",
+      "score": 0.9745,
+      "box": [
+       [
+        37,
+        172
+       ],
+       [
+        578,
+        170
+       ],
+       [
+        578,
+        209
+       ],
+       [
+        37,
+        210
+       ]
+      ]
+     },
+     {
+      "text": "The quick brown fox jumps over the lazy dog.",
+      "score": 0.9789,
+      "box": [
+       [
+        37,
+        232
+       ],
+       [
+        692,
+        233
+       ],
+       [
+        692,
+        273
+       ],
+       [
+        37,
+        272
+       ]
+      ]
+     }
+    ],
+    "text": "视觉识别工作台 Vision Studio\n发票号码：No.20261213001\n金额合计 ¥1,280.50 日期 2026-12-13\nThe quick brown fox jumps over the lazy dog.",
+    "line_count": 4,
+    "avg_score": 0.9855,
+    "ms": 749.6
+   }
+  ],
+  "text": "## 发票.png\n视觉识别工作台 Vision Studio\n发票号码：No.20261213001\n金额合计 ¥1,280.50 日期 2026-12-13\nThe quick brown fox jumps over the lazy dog.",
+  "summary": {
+   "items": 1,
+   "pages_with_text": 1,
+   "lines": 4,
+   "chars": 112,
+   "avg_score": 0.9855,
+   "low_confidence_lines": 0,
+   "seconds": 1.13,
+   "language": "自带多语言模型（简体中文、繁体中文、英文、日文、拉丁语系（法德西葡越等））",
+   "truncated": null
+  },
+  "annotated_dir": "C:\\Users\\Jimmy\\AppData\\Local\\Temp\\vision-scratch\\rt1\\workspace\\vision-out\\ocr1\\annotated",
+  "text_dir": "C:\\Users\\Jimmy\\AppData\\Local\\Temp\\vision-scratch\\rt1\\workspace\\vision-out\\ocr1\\text",
+  "all_text_file": "C:\\Users\\Jimmy\\AppData\\Local\\Temp\\vision-scratch\\rt1\\workspace\\vision-out\\ocr1\\all_text.txt",
+  "generated_at": "2026-12-12T19:43:41Z"
+ },
+ "face-detect": {
+  "images": [
+   {
+    "file": "zidane.jpg",
+    "width": 1280,
+    "height": 720,
+    "faces": [
+     {
+      "box": [
+       917,
+       98.8,
+       1053,
+       272.9
+      ],
+      "score": 0.9389,
+      "landmarks": [
+       [
+        964.8,
+        165.2
+       ],
+       [
+        1031.1,
+        169.5
+       ],
+       [
+        1001.3,
+        205.7
+       ],
+       [
+        960.1,
+        221.6
+       ],
+       [
+        1022.4,
+        226.1
+       ]
+      ],
+      "size": 136.1
+     },
+     {
+      "box": [
+       555.4,
+       261.7,
+       656.1,
+       421.5
+      ],
+      "score": 0.9009,
+      "landmarks": [
+       [
+        618.3,
+        325.7
+       ],
+       [
+        644.4,
+        327.9
+       ],
+       [
+        648.4,
+        351.5
+       ],
+       [
+        617.2,
+        383
+       ],
+       [
+        637.8,
+        384.9
+       ]
+      ],
+      "size": 100.7
+     }
+    ],
+    "count": 2
+   }
+  ],
+  "summary": {
+   "images": 1,
+   "faces": 2,
+   "images_with_faces": 1,
+   "largest_face_px": 136.1,
+   "seconds": 0.29
+  },
+  "annotated_dir": "C:\\Users\\Jimmy\\AppData\\Local\\Temp\\vision-scratch\\rt1\\workspace\\vision-out\\f1\\annotated",
+  "generated_at": "2026-12-12T19:44:01Z"
+ },
+ "face-enroll": {
+  "name": "张三",
+  "samples": 3,
+  "used_files": [
+   "A-big.jpg",
+   "A.jpg",
+   "A2.jpg"
+  ],
+  "skipped": [
+   {
+    "file": "无人.jpg",
+    "reason": "没有检测到人脸"
+   },
+   {
+    "file": "远.jpg",
+    "reason": "人脸只有约 17 像素，太小"
+   }
+  ],
+  "gallery": [
+   {
+    "name": "张三",
+    "samples": 3,
+    "created_at": "2026-12-12T19:44:02Z",
+    "note": "测试"
+   }
+  ],
+  "gallery_file": "C:\\Users\\Jimmy\\AppData\\Local\\Temp\\vision-scratch\\rt1\\data\\faces\\gallery.json"
+ },
+ "face-recognize": {
+  "images": [
+   {
+    "file": "A-big.jpg",
+    "faces": [
+     {
+      "box": [
+       96,
+       107.2,
+       314.1,
+       400.7
+      ],
+      "score": 0.9428,
+      "landmarks": [
+       [
+        173.8,
+        206.6
+       ],
+       [
+        271.4,
+        215.5
+       ],
+       [
+        228.5,
+        270.1
+       ],
+       [
+        170.3,
+        311.1
+       ],
+       [
+        255,
+        318.6
+       ]
+      ],
+      "size": 218.1,
+      "name": "张三",
+      "similarity": 1,
+      "same_person": true,
+      "warnings": []
+     }
+    ],
+    "count": 1
+   },
+   {
+    "file": "A.jpg",
+    "faces": [
+     {
+      "box": [
+       56.1,
+       63.9,
+       201.5,
+       241.6
+      ],
+      "score": 0.9361,
+      "landmarks": [
+       [
+        105.5,
+        127.4
+       ],
+       [
+        170,
+        130.4
+       ],
+       [
+        143.6,
+        167.9
+       ],
+       [
+        105.5,
+        190.4
+       ],
+       [
+        162,
+        194.2
+       ]
+      ],
+      "size": 145.5,
+      "name": "张三",
+      "similarity": 1,
+      "same_person": true,
+      "warnings": []
+     }
+    ],
+    "count": 1
+   },
+   {
+    "file": "A2.jpg",
+    "faces": [
+     {
+      "box": [
+       56.8,
+       58.8,
+       196.7,
+       238.6
+      ],
+      "score": 0.9359,
+      "landmarks": [
+       [
+        106.5,
+        127.8
+       ],
+       [
+        171.9,
+        125
+       ],
+       [
+        150.2,
+        166.4
+       ],
+       [
+        113.4,
+        191.3
+       ],
+       [
+        170.2,
+        189.3
+       ]
+      ],
+      "size": 139.9,
+      "name": "张三",
+      "similarity": 1,
+      "same_person": true,
+      "warnings": []
+     }
+    ],
+    "count": 1
+   },
+   {
+    "file": "B-big.jpg",
+    "faces": [
+     {
+      "box": [
+       110.1,
+       104.3,
+       268.7,
+       366.6
+      ],
+      "score": 0.8865,
+      "landmarks": [
+       [
+        218.7,
+        201.2
+       ],
+       [
+        252.9,
+        206
+       ],
+       [
+        265.3,
+        249.4
+       ],
+       [
+        212.7,
+        298.4
+       ],
+       [
+        232.3,
+        303.8
+       ]
+      ],
+      "size": 158.6,
+      "name": "李四",
+      "similarity": 1,
+      "same_person": true,
+      "warnings": [
+       "检测置信度偏低（0.89），可能遮挡或角度较大"
+      ]
+     }
+    ],
+    "count": 1
+   },
+   {
+    "file": "B.jpg",
+    "faces": [
+     {
+      "box": [
+       56.7,
+       52.2,
+       168.7,
+       226.2
+      ],
+      "score": 0.8941,
+      "landmarks": [
+       [
+        131.3,
+        122.4
+       ],
+       [
+        150.9,
+        120.6
+       ],
+       [
+        164.9,
+        149.5
+       ],
+       [
+        131.1,
+        181.8
+       ],
+       [
+        146.5,
+        180.9
+       ]
+      ],
+      "size": 112,
+      "name": "李四",
+      "similarity": 1,
+      "same_person": true,
+      "warnings": [
+       "检测置信度偏低（0.89），可能遮挡或角度较大"
+      ]
+     }
+    ],
+    "count": 1
+   },
+   {
+    "file": "无人.jpg",
+    "faces": [],
+    "count": 0
+   },
+   {
+    "file": "远.jpg",
+    "faces": [
+     {
+      "box": [
+       111.1,
+       11.2,
+       128.1,
+       32.9
+      ],
+      "score": 0.8622,
+      "landmarks": [
+       [
+        115.4,
+        19.9
+       ],
+       [
+        122.6,
+        19.6
+       ],
+       [
+        118.5,
+        24.2
+       ],
+       [
+        116.5,
+        26.7
+       ],
+       [
+        122.1,
+        28.1
+       ]
+      ],
+      "size": 17,
+      "name": "张三",
+      "similarity": 0.726,
+      "same_person": true,
+      "warnings": [
+       "人脸只有约 17 像素，小于 40 像素时比对结果不可靠",
+       "检测置信度偏低（0.86），可能遮挡或角度较大"
+      ]
+     }
+    ],
+    "count": 1
+   }
+  ],
+  "summary": {
+   "images": 7,
+   "faces": 6,
+   "recognized_faces": 6,
+   "people": [
+    {
+     "name": "张三",
+     "faces": 4,
+     "images": 4,
+     "best_similarity": 1
+    },
+    {
+     "name": "李四",
+     "faces": 2,
+     "images": 2,
+     "best_similarity": 1
+    }
+   ],
+   "gallery_size": 2,
+   "threshold": 0.363,
+   "seconds": 0.45
+  },
+  "annotated_dir": "C:\\Users\\Jimmy\\AppData\\Local\\Temp\\vision-scratch\\rt1\\workspace\\vision-out\\f2\\annotated",
+  "generated_at": "2026-12-12T19:44:04Z"
+ },
+ "face-verify": {
+  "image_a": "C:\\Users\\Jimmy\\AppData\\Local\\Temp\\vision-scratch\\rt1\\workspace\\faces\\A.jpg",
+  "image_b": "C:\\Users\\Jimmy\\AppData\\Local\\Temp\\vision-scratch\\rt1\\workspace\\faces\\A2.jpg",
+  "similarity": 0.952,
+  "norm_l2": 0.3097,
+  "threshold": 0.363,
+  "same_person": true,
+  "face_a": {
+   "box": [
+    56.1,
+    63.9,
+    201.5,
+    241.6
+   ],
+   "score": 0.9361,
+   "size": 145.5
+  },
+  "face_b": {
+   "box": [
+    56.8,
+    58.8,
+    196.7,
+    238.6
+   ],
+   "score": 0.9359,
+   "size": 139.9
+  },
+  "warnings": [],
+  "advice": null,
+  "generated_at": "2026-12-12T19:44:05Z"
+ },
+ "face-forget": {
+  "removed": [
+   "张三"
+  ],
+  "gallery": [
+   {
+    "name": "李四",
+    "samples": 2,
+    "created_at": "2026-12-12T19:44:03Z",
+    "note": null
+   }
+  ],
+  "gallery_file": "C:\\Users\\Jimmy\\AppData\\Local\\Temp\\vision-scratch\\rt1\\data\\faces\\gallery.json"
+ },
+ "dataset": {
+  "format_detected": "yolo",
+  "classes": [
+   "class_0",
+   "class_1",
+   "class_2",
+   "class_3",
+   "class_4",
+   "class_5",
+   "class_6",
+   "class_7",
+   "class_8",
+   "class_9",
+   "class_10",
+   "class_11",
+   "class_12",
+   "class_13",
+   "class_14",
+   "class_15",
+   "class_16",
+   "class_17",
+   "class_18",
+   "class_19",
+   "class_20",
+   "class_21",
+   "class_22",
+   "class_23",
+   "class_24",
+   "class_25",
+   "class_26",
+   "class_27",
+   "class_28",
+   "class_29",
+   "class_30",
+   "class_31",
+   "class_32",
+   "class_33",
+   "class_34",
+   "class_35",
+   "class_36",
+   "class_37",
+   "class_38",
+   "class_39",
+   "class_40",
+   "class_41",
+   "class_42",
+   "class_43",
+   "class_44",
+   "class_45",
+   "class_46",
+   "class_47",
+   "class_48",
+   "class_49",
+   "class_50",
+   "class_51",
+   "class_52",
+   "class_53",
+   "class_54",
+   "class_55",
+   "class_56",
+   "class_57",
+   "class_58",
+   "class_59",
+   "class_60",
+   "class_61",
+   "class_62",
+   "class_63",
+   "class_64",
+   "class_65",
+   "class_66",
+   "class_67",
+   "class_68",
+   "class_69",
+   "class_70",
+   "class_71",
+   "class_72",
+   "class_73",
+   "class_74",
+   "class_75"
+  ],
+  "data_yaml": "ds-out/flat/data.yaml",
+  "dataset_dir": "ds-out/flat",
+  "splits": {
+   "train": {
+    "images": 5,
+    "instances": 8
+   },
+   "val": {
+    "images": 3,
+    "instances": 14
+   },
+   "test": {
+    "images": 1,
+    "instances": 8
+   }
+  },
+  "per_class": {
+   "class_0": {
+    "train": 1,
+    "val": 9,
+    "test": 0,
+    "instances": 10
+   },
+   "class_16": {
+    "train": 1,
+    "val": 0,
+    "test": 0,
+    "instances": 1
+   },
+   "class_17": {
+    "train": 0,
+    "val": 2,
+    "test": 0,
+    "instances": 2
+   },
+   "class_20": {
+    "train": 0,
+    "val": 2,
+    "test": 0,
+    "instances": 2
+   },
+   "class_22": {
+    "train": 1,
+    "val": 0,
+    "test": 0,
+    "instances": 1
+   },
+   "class_23": {
+    "train": 2,
+    "val": 0,
+    "test": 0,
+    "instances": 2
+   },
+   "class_25": {
+    "train": 1,
+    "val": 0,
+    "test": 0,
+    "instances": 1
+   },
+   "class_45": {
+    "train": 0,
+    "val": 0,
+    "test": 3,
+    "instances": 3
+   },
+   "class_49": {
+    "train": 0,
+    "val": 0,
+    "test": 4,
+    "instances": 4
+   },
+   "class_50": {
+    "train": 0,
+    "val": 0,
+    "test": 1,
+    "instances": 1
+   },
+   "class_58": {
+    "train": 1,
+    "val": 1,
+    "test": 0,
+    "instances": 2
+   },
+   "class_75": {
+    "train": 1,
+    "val": 0,
+    "test": 0,
+    "instances": 1
+   }
+  },
+  "unlabeled_images": 2,
+  "small_object_ratio": 0,
+  "image_sizes": {
+   "min_w": 381,
+   "max_w": 900,
+   "min_h": 320,
+   "max_h": 640
+  },
+  "errors": [],
+  "error_count": 0,
+  "warnings": [
+   "没有找到类别名（classes.txt 或 data.yaml），已用 class_0、class_1… 代替。训练后结果里的类别名没有意义，建议用 classes 参数传入真实的类别名。",
+   "有 1 张没有目标的背景图没有纳入（背景图控制在有目标图片数的 15% 以内，太多会让模型漏检；要全部保留传 background_ratio=null）。",
+   "标注里的类别序号到了 75，但有 76 个序号没有类别名，已临时命名为 class_N。训练前请用 classes 参数给出完整的类别名，否则结果里的类别名没有意义。"
+  ],
+  "advice": [
+   "这些类别的图片太少，训练效果会很差：class_16（1 张）、class_22（1 张）、class_25（1 张）、class_50（1 张）、class_75（1 张）、class_17（2 张）、class_20（2 张）、class_23（2 张）、class_58（2 张）、class_45（3 张）、class_49（4 张）、class_0（10 张）。建议补到每类至少 150–200 张，覆盖不同角度、光照、距离。",
+   "这些类别在验证集里没有样本，它们的 mAP 评估不到（样本只有 1 张，或验证集名额不够）：class_16（1 张）、class_22（1 张）、class_25（1 张）、class_75（1 张）、class_23（2 张）。",
+   "有 20% 的图片没有任何标注：如果这些图里其实有目标，模型会学到「这不算目标」，务必补标。"
+  ],
+  "preview": "ds-out/flat/preview.jpg",
+  "ready_for_training": true,
+  "generated_at": "2026-12-12T19:52:25Z"
+ },
+ "train": {
+  "run_dir": "vision-runs/t1",
+  "weights": {
+   "best": "vision-runs/t1/weights/best.pt",
+   "last": "vision-runs/t1/weights/last.pt"
+  },
+  "data_yaml": "ds-out/flat/data.yaml",
+  "model": "C:/Users/Jimmy/AppData/Local/Temp/vision-scratch/rt1/data/weights/yolo26n.pt",
+  "device": "cpu",
+  "imgsz": 64,
+  "epochs_requested": 2,
+  "epochs_completed": 2,
+  "stopped_early": false,
+  "resumed": false,
+  "classes": [
+   "class_0",
+   "class_1",
+   "class_2",
+   "class_3",
+   "class_4",
+   "class_5",
+   "class_6",
+   "class_7",
+   "class_8",
+   "class_9",
+   "class_10",
+   "class_11",
+   "class_12",
+   "class_13",
+   "class_14",
+   "class_15",
+   "class_16",
+   "class_17",
+   "class_18",
+   "class_19",
+   "class_20",
+   "class_21",
+   "class_22",
+   "class_23",
+   "class_24",
+   "class_25",
+   "class_26",
+   "class_27",
+   "class_28",
+   "class_29",
+   "class_30",
+   "class_31",
+   "class_32",
+   "class_33",
+   "class_34",
+   "class_35",
+   "class_36",
+   "class_37",
+   "class_38",
+   "class_39",
+   "class_40",
+   "class_41",
+   "class_42",
+   "class_43",
+   "class_44",
+   "class_45",
+   "class_46",
+   "class_47",
+   "class_48",
+   "class_49",
+   "class_50",
+   "class_51",
+   "class_52",
+   "class_53",
+   "class_54",
+   "class_55",
+   "class_56",
+   "class_57",
+   "class_58",
+   "class_59",
+   "class_60",
+   "class_61",
+   "class_62",
+   "class_63",
+   "class_64",
+   "class_65",
+   "class_66",
+   "class_67",
+   "class_68",
+   "class_69",
+   "class_70",
+   "class_71",
+   "class_72",
+   "class_73",
+   "class_74",
+   "class_75"
+  ],
+  "metrics": {
+   "map50": 0,
+   "map50_95": 0,
+   "map75": 0,
+   "precision": 0,
+   "recall": 0,
+   "per_class": [
+    {
+     "class_id": 0,
+     "name": "class_0",
+     "precision": 0,
+     "recall": 0,
+     "ap50": 0,
+     "ap": 0,
+     "instances": 9,
+     "missed": 0,
+     "false_positives": 0
+    },
+    {
+     "class_id": 17,
+     "name": "class_17",
+     "precision": 0,
+     "recall": 0,
+     "ap50": 0,
+     "ap": 0,
+     "instances": 2,
+     "missed": 0,
+     "false_positives": 0
+    },
+    {
+     "class_id": 20,
+     "name": "class_20",
+     "precision": 0,
+     "recall": 0,
+     "ap50": 0,
+     "ap": 0,
+     "instances": 2,
+     "missed": 0,
+     "false_positives": 0
+    },
+    {
+     "class_id": 58,
+     "name": "class_58",
+     "precision": 0,
+     "recall": 0,
+     "ap50": 0,
+     "ap": 0,
+     "instances": 1,
+     "missed": 0,
+     "false_positives": 0
+    }
+   ],
+   "ms_per_image": {
+    "preprocess": 0.03,
+    "inference": 5.13,
+    "loss": 0,
+    "postprocess": 0.25
+   }
+  },
+  "history": {
+   "epochs": 2,
+   "best_epoch": 1,
+   "best_map50_95": 0,
+   "best_map50": 0,
+   "last_map50_95": 0,
+   "last_map50": 0,
+   "series": {
+    "train_box_loss": [
+     2.4151,
+     1.7782
+    ],
+    "train_cls_loss": [
+     4.2715,
+     4.6112
+    ],
+    "val_box_loss": [
+     4.0898,
+     4.0898
+    ],
+    "val_cls_loss": [
+     6.0966,
+     6.0966
+    ],
+    "precision": [
+     0,
+     0
+    ],
+    "recall": [
+     0,
+     0
+    ]
+   },
+   "seconds": 1.1
+  },
+  "plots": {
+   "BoxF1_curve.png": "vision-runs/t1/BoxF1_curve.png",
+   "BoxP_curve.png": "vision-runs/t1/BoxP_curve.png",
+   "BoxPR_curve.png": "vision-runs/t1/BoxPR_curve.png",
+   "BoxR_curve.png": "vision-runs/t1/BoxR_curve.png",
+   "confusion_matrix.png": "vision-runs/t1/confusion_matrix.png",
+   "confusion_matrix_normalized.png": "vision-runs/t1/confusion_matrix_normalized.png",
+   "results.png": "vision-runs/t1/results.png"
+  },
+  "prediction_samples": {
+   "val_batch0_pred.jpg": "vision-runs/t1/val_batch0_pred.jpg"
+  },
+  "seconds": 10.1,
+  "next_steps": [
+   "用自训模型识别：detect_objects(model=\"vision-runs/t1/weights/best.pt\", source=…)，imgsz 用训练时的尺寸。",
+   "对比精度：evaluate_detector(model=\"vision-runs/t1/weights/best.pt\", data=\"ds-out/flat/data.yaml\")。",
+   "导出部署：export_model(model=best.pt, format=\"onnx\")，再按目标平台选择格式（见部署指南）。"
+  ],
+  "generated_at": "2026-12-12T19:52:43Z",
+  "notes": [
+   "mAP50 偏低（低于 0.3）：先看验证集预览和混淆矩阵，多半是标注有误、类别不一致，或每个类别的图片太少。",
+   "类别「class_0」AP50 只有 0.000：验证集里只有 9 个样本",
+   "类别「class_17」AP50 只有 0.000：验证集里只有 2 个样本",
+   "类别「class_20」AP50 只有 0.000：验证集里只有 2 个样本",
+   "类别「class_58」AP50 只有 0.000：验证集里只有 1 个样本",
+   "最好的结果出现在第 1 轮，之后 1 轮没有再提升：这份数据大致训到头了，再加轮数帮助不大。"
+  ]
+ },
+ "evaluate": {
+  "model": "vision-runs/t1/weights/best.pt",
+  "data_yaml": "ds-out/flat/data.yaml",
+  "split": "val",
+  "imgsz": 64,
+  "device": "cpu",
+  "metrics": {
+   "map50": 0,
+   "map50_95": 0,
+   "map75": 0,
+   "precision": 0,
+   "recall": 0,
+   "per_class": [
+    {
+     "class_id": 0,
+     "name": "class_0",
+     "precision": 0,
+     "recall": 0,
+     "ap50": 0,
+     "ap": 0,
+     "instances": 9,
+     "missed": 0,
+     "false_positives": 9
+    },
+    {
+     "class_id": 17,
+     "name": "class_17",
+     "precision": 0,
+     "recall": 0,
+     "ap50": 0,
+     "ap": 0,
+     "instances": 2,
+     "missed": 0,
+     "false_positives": 2
+    },
+    {
+     "class_id": 20,
+     "name": "class_20",
+     "precision": 0,
+     "recall": 0,
+     "ap50": 0,
+     "ap": 0,
+     "instances": 2,
+     "missed": 0,
+     "false_positives": 2
+    },
+    {
+     "class_id": 58,
+     "name": "class_58",
+     "precision": 0,
+     "recall": 0,
+     "ap50": 0,
+     "ap": 0,
+     "instances": 1,
+     "missed": 0,
+     "false_positives": 1
+    }
+   ],
+   "ms_per_image": {
+    "preprocess": 0.06,
+    "inference": 17.29,
+    "loss": 0,
+    "postprocess": 0.8
+   },
+   "seconds": 6.23
+  },
+  "plots": {
+   "BoxF1_curve.png": "vision-out/eval-pt/eval/BoxF1_curve.png",
+   "BoxP_curve.png": "vision-out/eval-pt/eval/BoxP_curve.png",
+   "BoxPR_curve.png": "vision-out/eval-pt/eval/BoxPR_curve.png",
+   "BoxR_curve.png": "vision-out/eval-pt/eval/BoxR_curve.png",
+   "confusion_matrix.png": "vision-out/eval-pt/eval/confusion_matrix.png",
+   "confusion_matrix_normalized.png": "vision-out/eval-pt/eval/confusion_matrix_normalized.png"
+  },
+  "prediction_samples": {
+   "val_batch0_pred.jpg": "vision-out/eval-pt/eval/val_batch0_pred.jpg"
+  },
+  "notes": [
+   "mAP50 偏低（低于 0.3）：先看验证集预览和混淆矩阵，多半是标注有误、类别不一致，或每个类别的图片太少。",
+   "类别「class_0」AP50 只有 0.000：验证集里只有 9 个样本；误检多（9 个）",
+   "类别「class_17」AP50 只有 0.000：验证集里只有 2 个样本",
+   "类别「class_20」AP50 只有 0.000：验证集里只有 2 个样本",
+   "类别「class_58」AP50 只有 0.000：验证集里只有 1 个样本"
+  ],
+  "generated_at": "2026-12-12T19:54:54Z"
+ },
+ "benchmark": {
+  "model": "vision-exports/onnx-dyn/yolo26n.onnx",
+  "model_mb": 10.03,
+  "imgsz": 640,
+  "device": "cpu",
+  "machine": {
+   "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+   "gpu": null,
+   "cuda": false,
+   "torch_threads": 1,
+   "python": "3.12.16",
+   "system": "Windows 11"
+  },
+  "end_to_end": {
+   "avg_ms": 28.32,
+   "p50_ms": 28.01,
+   "p95_ms": 30.65,
+   "min_ms": 26.4,
+   "fps": 35.3,
+   "runs": 20,
+   "breakdown_ms": {
+    "preprocess": 2.96,
+    "inference": 23.3,
+    "postprocess": 1.03
+   }
+  },
+  "notes": [
+   "这是本机的数字，batch=1，测试图 1080×810。目标设备（Jetson、瑞芯微、手机等）请把部署包拷过去，用 yolo_infer.py --runs 实测。",
+   "本机 PyTorch 用了 1 个 CPU 线程；线程数不同，CPU 上的数字不能直接比较。"
+  ],
+  "generated_at": "2026-12-12T19:56:06Z",
+  "model_only": {
+   "error": "FileNotFoundError: [Errno 2] No such file or directory: 'D:\\\\workspace\\\\imooc_agent\\\\plugins\\\\vision-studio\\\\runtime\\\\vision\\\\kit\\\\yolo_infer.py'"
+  }
+ },
+ "status": {
+  "versions": {
+   "ultralytics": "8.4.235",
+   "torch": "2.15.0+cpu",
+   "torchvision": "0.29.2+cpu",
+   "onnx": "1.23.2",
+   "onnxslim": "0.1.99",
+   "onnxruntime": "1.32.0",
+   "openvino": "2026.5.1-23908-ab249a03430-releases/2026/5.1",
+   "nncf": "3.5.0",
+   "cv2": "5.1.0",
+   "rapidocr": "已安装",
+   "numpy": "2.5.5",
+   "pypdfium2": "已安装"
+  },
+  "missing": [],
+  "torch": {
+   "cuda": false,
+   "cuda_version": null,
+   "devices": [],
+   "threads": 1,
+   "inference_threads": 8
+  },
+  "platform": "win32",
+  "export_formats": [
+   {
+    "format": "torchscript",
+    "label": "TorchScript",
+    "suffix": ".torchscript",
+    "cpu": true,
+    "gpu": true,
+    "arguments": [
+     "batch",
+     "quantize",
+     "nms",
+     "dynamic",
+     "embed"
+    ],
+    "env": "base"
+   },
+   {
+    "format": "onnx",
+    "label": "ONNX",
+    "suffix": ".onnx",
+    "cpu": true,
+    "gpu": true,
+    "arguments": [
+     "batch",
+     "data",
+     "dynamic",
+     "quantize",
+     "opset",
+     "simplify",
+     "nms",
+     "fraction",
+     "embed"
+    ],
+    "env": "base"
+   },
+   {
+    "format": "openvino",
+    "label": "OpenVINO",
+    "suffix": "_openvino_model",
+    "cpu": true,
+    "gpu": false,
+    "arguments": [
+     "batch",
+     "data",
+     "dynamic",
+     "quantize",
+     "nms",
+     "fraction",
+     "embed"
+    ],
+    "env": "base"
+   },
+   {
+    "format": "engine",
+    "label": "TensorRT",
+    "suffix": ".engine",
+    "cpu": false,
+    "gpu": true,
+    "arguments": [
+     "batch",
+     "data",
+     "dynamic",
+     "quantize",
+     "opset",
+     "simplify",
+     "workspace",
+     "nms",
+     "fraction",
+     "embed"
+    ],
+    "env": "base"
+   },
+   {
+    "format": "coreml",
+    "label": "CoreML",
+    "suffix": ".mlpackage",
+    "cpu": true,
+    "gpu": false,
+    "arguments": [
+     "batch",
+     "dynamic",
+     "quantize",
+     "nms",
+     "embed"
+    ],
+    "env": "coreml"
+   },
+   {
+    "format": "coreai",
+    "label": "Core AI",
+    "suffix": ".aimodel",
+    "cpu": true,
+    "gpu": false,
+    "arguments": [
+     "batch",
+     "quantize",
+     "embed"
+    ],
+    "env": "base"
+   },
+   {
+    "format": "saved_model",
+    "label": "TensorFlow SavedModel",
+    "suffix": "_saved_model",
+    "cpu": true,
+    "gpu": true,
+    "arguments": [
+     "batch",
+     "opset",
+     "nms",
+     "embed"
+    ],
+    "env": "tensorflow"
+   },
+   {
+    "format": "pb",
+    "label": "TensorFlow GraphDef",
+    "suffix": ".pb",
+    "cpu": true,
+    "gpu": true,
+    "arguments": [
+     "batch",
+     "opset",
+     "embed"
+    ],
+    "env": "tensorflow"
+   },
+   {
+    "format": "edgetpu",
+    "label": "TensorFlow Edge TPU",
+    "suffix": "_edgetpu.tflite",
+    "cpu": true,
+    "gpu": false,
+    "arguments": [
+     "data",
+     "fraction",
+     "quantize",
+     "opset"
+    ],
+    "env": "tensorflow"
+   },
+   {
+    "format": "litert",
+    "label": "LiteRT",
+    "suffix": ".tflite",
+    "cpu": true,
+    "gpu": false,
+    "arguments": [
+     "batch",
+     "quantize",
+     "data",
+     "fraction",
+     "embed"
+    ],
+    "env": "litert"
+   },
+   {
+    "format": "nxp",
+    "label": "NXP",
+    "suffix": "_nxp.tflite",
+    "cpu": false,
+    "gpu": false,
+    "arguments": [
+     "quantize",
+     "data",
+     "fraction"
+    ],
+    "env": "isolated-nxp"
+   },
+   {
+    "format": "paddle",
+    "label": "PaddlePaddle",
+    "suffix": "_paddle_model",
+    "cpu": true,
+    "gpu": true,
+    "arguments": [
+     "batch",
+     "embed"
+    ],
+    "env": "paddle"
+   },
+   {
+    "format": "mnn",
+    "label": "MNN",
+    "suffix": ".mnn",
+    "cpu": true,
+    "gpu": true,
+    "arguments": [
+     "batch",
+     "dynamic",
+     "quantize",
+     "opset",
+     "simplify",
+     "nms",
+     "embed"
+    ],
+    "env": "mnn"
+   },
+   {
+    "format": "ncnn",
+    "label": "NCNN",
+    "suffix": "_ncnn_model",
+    "cpu": true,
+    "gpu": true,
+    "arguments": [
+     "quantize",
+     "embed"
+    ],
+    "env": "ncnn"
+   },
+   {
+    "format": "imx",
+    "label": "IMX",
+    "suffix": "_imx_model",
+    "cpu": true,
+    "gpu": true,
+    "arguments": [
+     "data",
+     "quantize",
+     "fraction",
+     "nms"
+    ],
+    "env": "isolated-imx"
+   },
+   {
+    "format": "rknn",
+    "label": "RKNN",
+    "suffix": "_rknn_model",
+    "cpu": false,
+    "gpu": false,
+    "arguments": [
+     "batch",
+     "name",
+     "quantize",
+     "opset",
+     "simplify",
+     "data",
+     "fraction"
+    ],
+    "env": "isolated-rknn"
+   },
+   {
+    "format": "executorch",
+    "label": "ExecuTorch",
+    "suffix": "_executorch_model",
+    "cpu": true,
+    "gpu": false,
+    "arguments": [
+     "batch",
+     "quantize",
+     "data",
+     "fraction",
+     "embed"
+    ],
+    "env": "executorch"
+   },
+   {
+    "format": "axelera",
+    "label": "Axelera AI",
+    "suffix": "_axelera_model",
+    "cpu": false,
+    "gpu": false,
+    "arguments": [
+     "quantize",
+     "fraction",
+     "data"
+    ],
+    "env": "isolated-axelera"
+   },
+   {
+    "format": "deepx",
+    "label": "DEEPX",
+    "suffix": "_deepx_model",
+    "cpu": false,
+    "gpu": false,
+    "arguments": [
+     "data",
+     "quantize",
+     "opset",
+     "simplify",
+     "optimize"
+    ],
+    "env": "isolated-deepx"
+   },
+   {
+    "format": "qnn",
+    "label": "Qualcomm QNN",
+    "suffix": "_qnn.onnx",
+    "cpu": false,
+    "gpu": false,
+    "arguments": [
+     "batch",
+     "name",
+     "quantize",
+     "opset",
+     "simplify",
+     "fraction",
+     "data"
+    ],
+    "env": "qnn"
+   },
+   {
+    "format": "hailo",
+    "label": "Hailo",
+    "suffix": "_hailo_model",
+    "cpu": false,
+    "gpu": false,
+    "arguments": [
+     "name",
+     "quantize",
+     "data",
+     "fraction",
+     "simplify",
+     "conf",
+     "iou"
+    ],
+    "env": "base"
+   },
+   {
+    "format": "ascend",
+    "label": "Huawei Ascend",
+    "suffix": "_ascend_model",
+    "cpu": false,
+    "gpu": false,
+    "arguments": [
+     "batch",
+     "name",
+     "quantize",
+     "opset",
+     "simplify",
+     "nms"
+    ],
+    "env": "base"
+   },
+   {
+    "format": "xilinx",
+    "label": "AMD Xilinx",
+    "suffix": "_xilinx_model",
+    "cpu": true,
+    "gpu": false,
+    "arguments": [
+     "name",
+     "quantize",
+     "data",
+     "fraction",
+     "opset",
+     "simplify"
+    ],
+    "env": "isolated-xilinx"
+   },
+   {
+    "format": "stedgeai",
+    "label": "ST Edge AI",
+    "suffix": "_stedgeai.onnx",
+    "cpu": true,
+    "gpu": false,
+    "arguments": [
+     "quantize",
+     "data",
+     "fraction",
+     "opset",
+     "simplify"
+    ],
+    "env": "base"
+   }
+  ],
+  "cached": {
+   "weights": [
+    "yolo26n.pt"
+   ],
+   "models": [
+    "sface.onnx",
+    "yunet.onnx"
+   ]
+  },
+  "label_font": "C:/Windows/Fonts/msyh.ttc"
+ }
+}

@@ -1,0 +1,54 @@
+{
+  "scaleMax": 10,
+  "budget": 5200,
+  "weights": { "fit": 35, "cost": 30, "channel": 15, "risk": 20 },
+  "names": { "fit": "需求契合", "cost": "价格", "channel": "渠道与售后", "risk": "风险" },
+  "costCurve": [
+    { "price": 3000, "score": 10 },
+    { "price": 6000, "score": 5 }
+  ],
+  "sensitivity": { "runs": 20000, "weightNoise": 0.3, "scoreNoise": 0.5, "seed": 20261213 },
+  "candidates": [
+    {
+      "id": "a",
+      "name": "甲机",
+      "netCost": 4599,
+      "constraints": [
+        { "name": "内存 12GB 及以上", "status": "pass" },
+        { "name": "重量 200g 以内", "status": "pass", "note": "官方标称 187g" }
+      ],
+      "scores": { "fit": 8.5, "channel": 9, "risk": 8 },
+      "evidence": { "fit": "主摄和电池满足三个核心场景", "channel": "自营，国补可叠加" },
+      "pros": ["到手价最低档位里拍照最强", "12 期免息"],
+      "cons": ["没有无线充电"]
+    },
+    {
+      "id": "b",
+      "name": "乙机",
+      "netCost": 5048,
+      "constraints": [{ "name": "内存 12GB 及以上", "status": "pass" }],
+      "scores": { "fit": 9, "channel": 8, "risk": 7 },
+      "evidence": { "fit": "长焦更好，但日常用不上" },
+      "pros": ["影像最强", "质感好"],
+      "cons": ["贵 449 元", "换新补贴拿不到"]
+    },
+    {
+      "id": "c",
+      "name": "丙机",
+      "netCost": 3999,
+      "constraints": [{ "name": "内存 12GB 及以上", "status": "fail", "note": "这个价位只有 8GB 版本" }],
+      "scores": { "fit": 6, "channel": 6, "risk": 6 },
+      "pros": ["便宜"],
+      "cons": ["内存不够"]
+    },
+    {
+      "id": "d",
+      "name": "丁机",
+      "netCost": 4299,
+      "constraints": [{ "name": "系统更新不少于 4 年", "status": "unknown", "note": "没查到官方承诺" }],
+      "scores": { "fit": 7, "channel": 7, "risk": 7 },
+      "pros": ["便宜 300 元"],
+      "cons": ["系统更新年限没查到"]
+    }
+  ]
+}

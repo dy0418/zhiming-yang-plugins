@@ -1,0 +1,26 @@
+{
+  "project": "tote-picking",
+  "mode": "buy-integrate",
+  "form": "mobile-manipulator",
+  "route": "整机外购（轮式双臂复合机器人），自己做场景适配、技能与运维",
+  "nodes": {
+    "actuator": { "approach": "buy", "decision": "随整机外购；单臂额定负载 5 kg，满足最重料箱 3 kg", "owner": "系统组" },
+    "sensor": { "approach": "buy", "decision": "整机自带头部与腕部相机、安全激光雷达；加装一路腕部补光", "owner": "系统组" },
+    "compute-power": { "approach": "buy", "decision": "机载算力满足模型推理；一个班次换电一次", "owner": "系统组" },
+    "rtos": { "approach": "reuse", "decision": "使用厂商提供的 ROS 2 接口与技能开发框架", "owner": "软件组" },
+    "motion": { "approach": "buy", "decision": "底盘导航与机械臂控制用厂商成熟能力，上层只发目标位姿", "owner": "软件组" },
+    "state-est": { "approach": "design", "decision": "现场标定手眼；每日班前自检末端定位误差，超过 2 mm 复标", "owner": "软件组" },
+    "perception": { "approach": "reuse", "decision": "料箱检测用开放词汇检测模型，现场数据做少量微调", "owner": "算法组" },
+    "skill": { "approach": "design", "decision": "三个技能：定位料箱、抓取、放置；失败检测靠腕部力与在手状态估计，最多重试两次", "owner": "算法组" },
+    "vla": { "approach": "na", "decision": "", "owner": "", "open": "物体种类少、位姿较固定，本期用经典感知加规划；视觉-语言-动作模型留到物体种类扩展时评估" },
+    "data": { "approach": "design", "decision": "遥操作采集 2000 小时合格数据，12 周，约 10 个工位", "owner": "数据组" },
+    "sim": { "approach": "reuse", "decision": "仿真只用于技能回归测试和评测，不用于训练", "owner": "算法组" },
+    "train": { "approach": "design", "decision": "微调抓取与位姿模型；每两周一个版本，固定评测集验证后灰度", "owner": "算法组" },
+    "eval": { "approach": "design", "decision": "每个任务每个条件 100 次试验；现场成功率目标不低于 98%，干预率不超过 0.3 次每小时", "owner": "测试组" },
+    "deploy": { "approach": "design", "decision": "远程接管 1 人看 10 台；升级按灰度流程，可一键回滚", "owner": "运维组" },
+    "safety": { "approach": "design", "decision": "机器人与人用安全区域扫描加限速隔离；风险评估按现行协作安全标准做", "owner": "安全负责人" },
+    "product-def": { "approach": "design", "decision": "一期只做单一规格料箱的拣选；异形件不在范围内", "owner": "产品组" },
+    "cost-supply": { "approach": "buy", "decision": "整机外购；备件按两套关键件备货", "owner": "采购" },
+    "business": { "approach": "design", "decision": "目标 18 个月回本；替代人数按试点实测折算", "owner": "产品组" }
+  }
+}

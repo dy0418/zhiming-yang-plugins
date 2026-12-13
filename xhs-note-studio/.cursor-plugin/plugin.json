@@ -1,0 +1,13 @@
+{
+  "name": "xhs-note-studio",
+  "version": "0.1.0",
+  "description": "小红书图文笔记生成器：一次生成指定风格的小红书封面、整套图文笔记配图与配套文案。内置奶油风、极简、干货卡、杂志、复古胶片、手账、莫兰迪、赛博、新中式、黑金十套风格，也可按描述或参考图定制；输出 1242×1660 成图、文案与发布前检查。",
+  "description_i18n": {
+    "en": "Xiaohongshu (RedNote) note studio: one shot to produce a cover, a full set of image-text note cards and matching copy in a chosen style. Ships ten built-in styles (cream, minimal, knowledge card, editorial, retro film, journal, Morandi, cyber, New Chinese, black-gold) plus custom styles from a description or a reference image; outputs 1242x1660 PNG cards, copy and pre-publish checks.",
+    "zh-CN": "小红书图文笔记生成器：一次生成指定风格的小红书封面、整套图文笔记配图与配套文案。内置奶油风、极简、干货卡、杂志、复古胶片、手账、莫兰迪、赛博、新中式、黑金十套风格，也可按描述或参考图定制；输出 1242×1660 成图、文案与发布前检查。"
+  },
+  "author": {
+    "name": "Jimmy"
+  },
+  "skills": "./skills"
+}

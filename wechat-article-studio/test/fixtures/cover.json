@@ -1,0 +1,14 @@
+{
+  "meta": { "title": "下班后的2小时，决定你5年后的样子", "brand": "深夜加班簿" },
+  "defaults": { "style": "warm" },
+  "covers": [
+    { "id": "A", "layout": "big-text", "kicker": "职场观察", "title": "拉开差距的\n是下班后\n那**2小时**", "sub": "不是不够努力，是努力错了地方", "deco": "grid" },
+    { "id": "B", "layout": "photo-bar", "photo": "city.png", "focus": "center", "title": "下班后的2小时\n决定你5年后的样子", "style": { "base": "blue" } },
+    { "id": "C", "layout": "dialogue", "style": "ink", "me": "我", "you": "同事", "bubbles": [ { "side": "left", "text": "你怎么每天都准点走？" }, { "side": "right", "text": "因为我的2小时\n比上班8小时更值钱。" } ] },
+    { "id": "D", "layout": "quote", "style": "green", "text": "一个人怎么过晚上\n就会怎么过一生", "by": "深夜加班簿" },
+    { "id": "E", "layout": "note", "style": "paper", "kicker": "今晚的小事", "title": "到家先空出30分钟", "sub": "不刷手机，让脑子慢下来" },
+    { "id": "F", "layout": "big-text", "style": "dark", "safe": false, "align": "center", "deco": "glow", "title": "别把休息也过成任务", "sub": "休息不是偷懒" },
+    { "id": "G", "layout": "split", "style": "yellow", "ratio": "1", "photo": "city.png", "focus": "top", "title": "下班后的2小时", "sub": "才是自己的" },
+    { "id": "H", "layout": "big-text", "style": "red", "deco": "circle", "title": "下班后的两小时决定了你五年后的样子和收入水平" }
+  ]
+}

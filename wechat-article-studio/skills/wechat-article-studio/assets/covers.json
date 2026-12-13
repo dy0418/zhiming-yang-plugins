@@ -1,0 +1,40 @@
+{
+  "about": "封面风格库与画布规格。封面的文字用系统字体渲染，背景色、强调色可以按文章改。",
+  "updated": "2026-12-13",
+  "canvas": {
+    "2.35": { "width": 900, "height": 383, "name": "头条封面", "note": "头条封面 900×383（约 2.35:1）" },
+    "1": { "width": 900, "height": 900, "name": "方图", "note": "次条封面与分享卡片用的 1:1 方图，按 900×900 出图后由后台缩放" }
+  },
+  "safeZone": {
+    "note": "宽图在部分位置会被裁成中间的正方形，关键文字和主体要落在正中的方形安全区内。",
+    "padding": 8
+  },
+  "defaults": { "font": "sans", "deco": "none", "align": "left" },
+  "fonts": {
+    "sans": "'PingFang SC','Microsoft YaHei','Hiragino Sans GB',system-ui,sans-serif",
+    "serif": "'Songti SC','STSong','SimSun','Noto Serif CJK SC',serif",
+    "kai": "'Kaiti SC','KaiTi','STKaiti','AR PL UKai CN',serif"
+  },
+  "decos": ["none", "grid", "dots", "lines", "circle", "glow"],
+  "styles": [
+    { "id": "red", "name": "红金", "bg": "#C8102E", "fg": "#FFFFFF", "accent": "#FFD666", "muted": "#FFD9DE", "note": "节庆、促销、情绪强烈的情感稿" },
+    { "id": "ink", "name": "黑白极简", "bg": "#FFFFFF", "fg": "#111111", "accent": "#111111", "muted": "#888888", "note": "观点、评论，最耐看" },
+    { "id": "warm", "name": "暖米", "bg": "#F6EFE6", "fg": "#2B2622", "accent": "#E85D2A", "muted": "#8C837B", "note": "生活方式、情感、亲子" },
+    { "id": "blue", "name": "商务蓝", "bg": "#0B2A5B", "fg": "#FFFFFF", "accent": "#5EC2FF", "muted": "#A9C3E6", "note": "行业、财经、职场" },
+    { "id": "green", "name": "墨绿", "bg": "#12382F", "fg": "#F3EDE2", "accent": "#E8C15A", "muted": "#A9BFB5", "font": "serif", "note": "读书、文化、方法论" },
+    { "id": "yellow", "name": "明黄", "bg": "#FFD400", "fg": "#111111", "accent": "#111111", "muted": "#6B5A00", "note": "干货、清单、提醒类" },
+    { "id": "dark", "name": "深色质感", "bg": "#15171C", "fg": "#F2F2F2", "accent": "#FF6B3D", "muted": "#9AA0AA", "note": "科技、深度、人物" },
+    { "id": "paper", "name": "纸感", "bg": "#EFE7D6", "fg": "#3A3228", "accent": "#B23A2E", "muted": "#8A7F70", "font": "kai", "note": "随笔、信件、手账感" },
+    { "id": "pink", "name": "奶油粉", "bg": "#FCE6E4", "fg": "#4A2B2B", "accent": "#E0475B", "muted": "#A98A8A", "note": "美妆、女性成长、恋爱" },
+    { "id": "purple", "name": "紫罗兰", "bg": "#2E1A47", "fg": "#FFFFFF", "accent": "#C9A7FF", "muted": "#B3A6C9", "note": "心理、夜话、文艺" }
+  ],
+  "layouts": [
+    { "id": "big-text", "name": "大字报", "safe": true, "note": "纯色或渐变底 + 超大标题。不需要图片，最稳。", "fields": ["kicker 引导语", "title 主标题", "sub 副标题", "mark 高亮词"] },
+    { "id": "photo-bar", "name": "图上文下", "safe": false, "note": "照片占上部，文字在下方的色条里；mode 设为 overlay 时文字压在照片上。", "fields": ["photo 图片路径", "focus 对焦位置", "title", "sub", "kicker", "bar 色条底色", "barText 色条文字色"] },
+    { "id": "split", "name": "左图右文", "safe": false, "note": "宽图时照片在左、文字在右；方图时照片在上、文字在下。", "fields": ["photo", "focus", "title", "sub", "kicker"] },
+    { "id": "dialogue", "name": "对话气泡", "safe": true, "note": "微信聊天样式的气泡，一问一答。", "fields": ["bubbles 气泡数组，每项 side（left 或 right）和 text"] },
+    { "id": "quote", "name": "金句卡", "safe": true, "note": "一句大字金句加署名。", "fields": ["text 金句", "by 署名"] },
+    { "id": "note", "name": "便签", "safe": true, "note": "一张贴了胶带的纸片，楷体标题。", "fields": ["title", "sub"] },
+    { "id": "blank", "name": "自定义", "safe": false, "note": "自己写 HTML，工具只负责截图。", "fields": ["html 片段，写在 #shot 里面"] }
+  ]
+}

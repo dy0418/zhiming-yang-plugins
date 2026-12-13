@@ -1,0 +1,99 @@
+{
+  "title": "成都五日（一家三口）",
+  "travelers": 3,
+  "with": ["kids"],
+  "dailyBudget": 912,
+  "costs": [
+    { "name": "亲子酒店 4 晚", "cost": 2800, "scope": "group" }
+  ],
+  "days": [
+    {
+      "label": "D1",
+      "date": "2027-07-14",
+      "title": "抵达成都，先学会慢",
+      "stay": "春熙路",
+      "intensity": 1,
+      "blocks": [
+        { "start": "08:30", "end": "11:30", "kind": "move", "title": "高铁 广州南 → 成都东", "cost": 960 },
+        { "start": "11:30", "end": "12:15", "kind": "move", "title": "地铁到春熙路，寄存行李", "cost": 10 },
+        { "start": "12:15", "end": "13:15", "kind": "meal", "title": "午餐：住宿楼下的面馆", "cost": 20 },
+        { "start": "13:15", "end": "15:30", "kind": "rest", "title": "入住，午休" },
+        { "start": "16:00", "end": "17:30", "kind": "visit", "title": "人民公园：鹤鸣茶社喝茶", "cost": 30 },
+        { "start": "17:30", "end": "18:15", "kind": "move", "title": "步行到骡马市", "cost": 0 },
+        { "start": "18:15", "end": "19:15", "kind": "meal", "title": "晚餐：陈麻婆豆腐（骡马市店）", "cost": 150, "scope": "group" },
+        { "start": "19:30", "end": "20:30", "kind": "free", "title": "春熙路、太古里散步" }
+      ]
+    },
+    {
+      "label": "D2",
+      "date": "2027-07-15",
+      "title": "熊猫的一天",
+      "stay": "春熙路",
+      "intensity": 3,
+      "blocks": [
+        { "start": "08:00", "end": "08:40", "kind": "move", "title": "地铁加景区摆渡车到熊猫基地", "cost": 10 },
+        { "start": "08:40", "end": "11:40", "kind": "visit", "title": "熊猫基地：太阳产房、月亮产房、幼年园", "cost": 55 },
+        { "start": "11:40", "end": "12:20", "kind": "move", "title": "返回市区", "cost": 10 },
+        { "start": "12:20", "end": "13:20", "kind": "meal", "title": "午餐：建设路的小馆", "cost": 25 },
+        { "start": "13:20", "end": "15:00", "kind": "rest", "title": "回酒店午休" },
+        { "start": "15:30", "end": "15:50", "kind": "move", "title": "地铁到天府广场", "cost": 5 },
+        { "start": "15:50", "end": "17:20", "kind": "visit", "title": "成都博物馆：皮影与木偶展", "cost": 0 },
+        { "start": "17:20", "end": "17:50", "kind": "move", "title": "步行到奎星楼街", "cost": 5 },
+        { "start": "18:00", "end": "19:00", "kind": "meal", "title": "晚餐：奎星楼街", "cost": 60 },
+        { "start": "19:15", "end": "20:15", "kind": "free", "title": "自由活动：太古里的书店" }
+      ]
+    },
+    {
+      "label": "D3",
+      "date": "2027-07-16",
+      "title": "古蜀的一天",
+      "stay": "春熙路",
+      "intensity": 3,
+      "blocks": [
+        { "start": "08:30", "end": "09:30", "kind": "move", "title": "城际列车或包车到广汉", "cost": 60 },
+        { "start": "09:30", "end": "12:45", "kind": "visit", "title": "三星堆博物馆，请讲解", "cost": 160 },
+        { "start": "12:45", "end": "13:45", "kind": "meal", "title": "午餐：广汉的连山回锅肉", "cost": 40 },
+        { "start": "13:45", "end": "14:45", "kind": "move", "title": "返回成都", "cost": 60 },
+        { "start": "14:45", "end": "16:30", "kind": "rest", "title": "回酒店歇" },
+        { "start": "17:00", "end": "18:00", "kind": "meal", "title": "晚餐：玉林的串串", "cost": 70 },
+        { "start": "18:15", "end": "19:30", "kind": "free", "title": "玉林路散步" }
+      ]
+    },
+    {
+      "label": "D4",
+      "date": "2027-07-17",
+      "title": "杜甫、巷子和一场川剧",
+      "stay": "春熙路",
+      "intensity": 2,
+      "blocks": [
+        { "start": "08:30", "end": "09:00", "kind": "move", "title": "打车到杜甫草堂", "cost": 15 },
+        { "start": "09:00", "end": "11:00", "kind": "visit", "title": "杜甫草堂", "cost": 50 },
+        { "start": "11:00", "end": "11:30", "kind": "move", "title": "到午餐的馆子", "cost": 5 },
+        { "start": "11:30", "end": "12:30", "kind": "meal", "title": "午餐：钟水饺", "cost": 30 },
+        { "start": "12:30", "end": "13:00", "kind": "move", "title": "回酒店", "cost": 10 },
+        { "start": "13:00", "end": "15:00", "kind": "rest", "title": "午休" },
+        { "start": "15:30", "end": "15:45", "kind": "move", "title": "地铁到宽窄巷子", "cost": 5 },
+        { "start": "15:45", "end": "17:15", "kind": "visit", "title": "宽窄巷子", "cost": 0 },
+        { "start": "17:30", "end": "18:30", "kind": "meal", "title": "晚餐：人民食堂", "cost": 80 },
+        { "start": "19:15", "end": "20:15", "kind": "show", "title": "蜀风雅韵：川剧变脸", "cost": 180, "scope": "group" }
+      ]
+    },
+    {
+      "label": "D5",
+      "date": "2027-07-18",
+      "title": "竹子、抄手，回家",
+      "stay": "回家",
+      "intensity": 1,
+      "blocks": [
+        { "start": "08:00", "end": "09:00", "kind": "meal", "title": "早餐：抄手", "cost": 15 },
+        { "start": "09:00", "end": "09:30", "kind": "hotel", "title": "退房，寄存行李" },
+        { "start": "09:45", "end": "10:15", "kind": "move", "title": "地铁到望江楼公园", "cost": 10 },
+        { "start": "10:15", "end": "11:30", "kind": "visit", "title": "望江楼公园：竹林和薛涛", "cost": 20 },
+        { "start": "11:30", "end": "12:00", "kind": "move", "title": "回酒店取行李", "cost": 10 },
+        { "start": "12:00", "end": "13:00", "kind": "meal", "title": "午餐", "cost": 30 },
+        { "start": "13:00", "end": "13:40", "kind": "move", "title": "地铁到成都东站", "cost": 10 },
+        { "start": "13:40", "end": "16:40", "kind": "move", "title": "高铁 成都东 → 广州南", "cost": 960 }
+      ]
+    }
+  ]
+}

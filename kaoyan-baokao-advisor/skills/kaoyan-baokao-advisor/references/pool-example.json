@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "title": "小林的报考定位测算（虚构示例）",
+    "student": "小林",
+    "cycle": "2028",
+    "asOf": "2026-12-13",
+    "note": "整个文件是虚构示例，学校、数据、估分都不是真的，只用来演示字段怎么填。"
+  },
+  "profile": {
+    "goal": "就业",
+    "risk": "均衡",
+    "est": [310, 330, 345]
+  },
+  "candidates": [
+    {
+      "id": "a",
+      "school": "东川大学",
+      "college": "计算机学院",
+      "major": "计算机科学与技术",
+      "code": "081200",
+      "type": "学硕",
+      "mode": "全日制",
+      "city": "成都",
+      "zone": "A",
+      "selfLine": false,
+      "subjects": [
+        { "name": "思想政治理论", "full": 100, "unified": true, "est": [55, 62, 68] },
+        { "name": "英语（一）", "full": 100, "unified": true, "est": [48, 58, 65] },
+        { "name": "数学（一）", "full": 150, "unified": true, "est": [95, 110, 122] },
+        { "name": "计算机学科专业基础", "full": 150, "unified": true, "est": [95, 108, 120] }
+      ],
+      "thisYear": { "plan": 36, "note": "招生目录拟招 36 人，已扣除推免" },
+      "years": [
+        { "year": 2024, "applicants": 480, "recommended": 30, "admitted": 42, "retest": 52, "line": 320, "admitMin": 325, "admitAvg": 350, "retestWeight": 0.3, "source": "虚构示例数据，无链接" },
+        { "year": 2025, "applicants": 560, "recommended": 34, "admitted": 40, "retest": 50, "line": 335, "admitMin": 338, "admitAvg": 361, "retestWeight": 0.3, "source": "虚构示例数据，无链接" },
+        { "year": 2026, "applicants": 610, "recommended": 38, "admitted": 38, "retest": 47, "line": 328, "admitMin": 331, "admitAvg": 356, "retestWeight": 0.3, "source": "虚构示例数据，无链接" }
+      ],
+      "value": { "discipline": 4, "platform": 4, "location": 3, "funding": 3, "fit": 5 },
+      "unknowns": ["是否提供宿舍没查到"],
+      "notes": "自命题改统考后，报名人数连续两年上涨"
+    },
+    {
+      "id": "b",
+      "school": "西原科技大学",
+      "college": "计算机科学与技术学院",
+      "major": "计算机科学与技术",
+      "code": "081200",
+      "type": "学硕",
+      "mode": "全日制",
+      "city": "西安",
+      "zone": "A",
+      "selfLine": false,
+      "subjects": [
+        { "name": "思想政治理论", "full": 100, "unified": true, "est": [55, 62, 68] },
+        { "name": "英语（一）", "full": 100, "unified": true, "est": [48, 58, 65] },
+        { "name": "数学（一）", "full": 150, "unified": true, "est": [95, 110, 122] },
+        { "name": "数据结构与操作系统", "full": 150, "unified": false, "est": [100, 115, 128] }
+      ],
+      "years": [
+        { "year": 2024, "applicants": 350, "recommended": 20, "admitted": 60, "retest": 74, "line": 300, "admitMin": 305, "admitAvg": 338, "retestWeight": 0.4, "source": "虚构示例数据，无链接" },
+        { "year": 2025, "applicants": 410, "recommended": 24, "admitted": 58, "retest": 70, "line": 312, "admitMin": 316, "admitAvg": 346, "retestWeight": 0.4, "source": "虚构示例数据，无链接" },
+        { "year": 2026, "applicants": 440, "recommended": 28, "admitted": 55, "retest": 68, "line": 305, "admitMin": 309, "admitAvg": 341, "retestWeight": 0.4, "source": "虚构示例数据，无链接" }
+      ],
+      "value": { "discipline": 3, "platform": 3, "location": 4, "funding": 4, "fit": 4 }
+    },
+    {
+      "id": "c",
+      "school": "东川大学",
+      "college": "计算机学院",
+      "major": "电子信息（计算机技术）",
+      "code": "085404",
+      "type": "专硕",
+      "mode": "全日制",
+      "city": "成都",
+      "zone": "A",
+      "selfLine": false,
+      "subjects": [
+        { "name": "思想政治理论", "full": 100, "unified": true, "est": [55, 62, 68] },
+        { "name": "英语（二）", "full": 100, "unified": true, "est": [55, 64, 70] },
+        { "name": "数学（二）", "full": 150, "unified": true, "est": [100, 115, 126] },
+        { "name": "程序设计", "full": 150, "unified": false, "est": [100, 115, 128] }
+      ],
+      "thisYear": { "plan": 45, "note": "招生目录拟招 45 人，比去年少 15 人" },
+      "years": [
+        { "year": 2024, "applicants": 900, "recommended": 25, "admitted": 70, "retest": 90, "line": 330, "admitMin": 334, "admitAvg": 360, "retestWeight": 0.4, "source": "虚构示例数据，无链接" },
+        { "year": 2025, "applicants": 1050, "recommended": 30, "admitted": 65, "retest": 82, "line": 345, "admitMin": 349, "admitAvg": 372, "retestWeight": 0.4, "source": "虚构示例数据，无链接" },
+        { "year": 2026, "applicants": 1100, "recommended": 35, "admitted": 60, "retest": 76, "line": 338, "admitMin": 342, "admitAvg": 366, "retestWeight": 0.4, "source": "虚构示例数据，无链接" }
+      ],
+      "value": { "discipline": 4, "platform": 4, "location": 3, "funding": 2, "fit": 4 }
+    },
+    {
+      "id": "d",
+      "school": "南岭大学",
+      "college": "软件学院",
+      "major": "软件工程",
+      "code": "083500",
+      "type": "学硕",
+      "mode": "全日制",
+      "city": "广州",
+      "zone": "A",
+      "selfLine": true,
+      "est": [318, 338, 352],
+      "years": [
+        { "year": 2025, "recommended": 20, "admitted": 30, "retest": 36, "line": 340, "admitMin": 343, "admitAvg": 368, "source": "虚构示例数据，无链接" },
+        { "year": 2026, "recommended": 22, "admitted": 28, "retest": 34, "line": 352, "admitMin": 355, "admitAvg": 380, "source": "虚构示例数据，无链接" }
+      ],
+      "value": { "discipline": 4, "platform": 4, "location": 5, "funding": 2, "fit": 3 },
+      "blockers": ["学费每年 7.9 万元，超过考生 6 万元/年的预算上限"],
+      "unknowns": ["推免后实际留给统考的名额要等 10 月推免名单公示后才能确认"]
+    },
+    {
+      "id": "e",
+      "school": "北漠大学",
+      "college": "信息工程学院",
+      "major": "计算机科学与技术",
+      "code": "081200",
+      "type": "学硕",
+      "mode": "全日制",
+      "city": "银川（虚构）",
+      "zone": "B",
+      "selfLine": false,
+      "years": [{ "year": 2026, "recommended": 5, "admitted": 25, "line": 272, "source": "虚构示例数据，无链接" }],
+      "value": { "discipline": 3, "platform": 3, "location": 2, "funding": 5, "fit": 3 }
+    },
+    {
+      "id": "f",
+      "school": "青屿研究院",
+      "college": "",
+      "major": "计算机应用技术",
+      "code": "081203",
+      "type": "学硕",
+      "mode": "全日制",
+      "city": "北京",
+      "zone": "A",
+      "years": [],
+      "unknowns": ["官网只公布了复试细则，没找到历年复试线和拟录取名单"]
+    }
+  ]
+}

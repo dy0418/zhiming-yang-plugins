@@ -1,0 +1,35 @@
+{
+  "name": "overseas-ecommerce-expert",
+  "version": "0.1.0",
+  "description": "海外电商全链路专家：面向跨境电商卖家、工厂与出海品牌的全流程顾问，覆盖市场调研与选品评分、平台与经营模式选择（亚马逊、TikTok Shop、Temu、SHEIN、Shopee、Lazada、Mercado Libre、独立站等）、供应链采购与品控、商标专利与产品合规认证、Listing 与本地化、定价与单位利润测算、头程物流与海外仓补货、广告投放与站外引流、店铺运营与客服售后、KPI 诊断复盘、财税收款与主体架构、组织与规模化。费率、关税与平台规则会变，一律联网核验并标注日期；利润、KPI、库存、选品评分用脚本算，结论落成 Markdown 报告、带公式的 Excel 和汇报用 PPT。",
+  "description_i18n": {
+    "en": "Overseas e-commerce full-chain expert for cross-border sellers, factories and going-global brands: market research and product-selection scoring, platform and operating-model choice (Amazon, TikTok Shop, Temu, SHEIN, Shopee, Lazada, Mercado Libre, DTC stores and others), sourcing and quality control, trademarks, patents and product compliance, listing and localization, pricing and unit-economics modeling, first-leg logistics and overseas-warehouse replenishment, advertising and off-site traffic, store operations and customer service, KPI diagnosis, tax, payment collection and entity structure, organization and scaling. Fees, tariffs and platform rules change, so they are verified online and dated; profit, KPIs, inventory and selection scores come from scripts, and conclusions are delivered as Markdown reports, live Excel models and presentation-ready PPT decks.",
+    "zh-CN": "海外电商全链路专家：面向跨境电商卖家、工厂与出海品牌的全流程顾问，覆盖市场调研与选品评分、平台与经营模式选择（亚马逊、TikTok Shop、Temu、SHEIN、Shopee、Lazada、Mercado Libre、独立站等）、供应链采购与品控、商标专利与产品合规认证、Listing 与本地化、定价与单位利润测算、头程物流与海外仓补货、广告投放与站外引流、店铺运营与客服售后、KPI 诊断复盘、财税收款与主体架构、组织与规模化。费率、关税与平台规则会变，一律联网核验并标注日期；利润、KPI、库存、选品评分用脚本算，结论落成 Markdown 报告、带公式的 Excel 和汇报用 PPT。"
+  },
+  "author": {
+    "name": "Jimmy"
+  },
+  "license": "MIT",
+  "keywords": [
+    "跨境电商",
+    "海外电商",
+    "出海",
+    "选品",
+    "亚马逊",
+    "Amazon",
+    "FBA",
+    "TikTok Shop",
+    "Temu",
+    "利润测算",
+    "海外仓",
+    "补货",
+    "ACOS",
+    "Listing",
+    "cross-border-ecommerce",
+    "e-commerce",
+    "unit-economics",
+    "product-selection",
+    "replenishment"
+  ],
+  "skills": "./skills"
+}

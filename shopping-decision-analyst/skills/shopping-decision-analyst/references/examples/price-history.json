@@ -1,0 +1,19 @@
+{
+  "current": { "price": 4699, "date": "2026-11-11" },
+  "windowDays": 90,
+  "promo": { "name": "双11", "start": "2026-11-01" },
+  "claimed": { "listPrice": 5999, "label": "划线价" },
+  "expectedDiscount": 0.05,
+  "history": [
+    { "date": "2026-08-10", "price": 4999 },
+    { "date": "2026-08-20", "price": 4999 },
+    { "date": "2026-08-30", "price": 4999 },
+    { "date": "2026-09-10", "price": 4988 },
+    { "date": "2026-09-20", "price": 4999 },
+    { "date": "2026-09-30", "price": 4999 },
+    { "date": "2026-10-01", "price": 4999 },
+    { "date": "2026-10-20", "price": 5499 },
+    { "date": "2026-10-25", "price": 5499 },
+    { "date": "2026-10-30", "price": 5499 }
+  ]
+}

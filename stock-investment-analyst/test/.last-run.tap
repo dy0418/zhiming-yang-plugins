@@ -1,0 +1,928 @@
+TAP version 13
+# Subtest: 握手与工具清单：协议版本、服务信息、十五个工具
+not ok 1 - 握手与工具清单：协议版本、服务信息、十五个工具
+  ---
+  duration_ms: 4.6466
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\server.test.mjs:29:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    9 !== 11
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 11
+  actual: 9
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/server.test.mjs:59:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.start (node:internal/test_runner/test:1242:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: 工具调用：结果以 JSON 文本返回；参数错误按失败返回；通知不会触发执行
+not ok 2 - 工具调用：结果以 JSON 文本返回；参数错误按失败返回；通知不会触发执行
+  ---
+  duration_ms: 19.988
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\server.test.mjs:62:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'length')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/server.test.mjs:69:30)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: 取消：宿主取消在途调用后不再回应，取消信号一路传到数据源请求
+not ok 3 - 取消：宿主取消在途调用后不再回应，取消信号一路传到数据源请求
+  ---
+  duration_ms: 0.6437
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\server.test.mjs:98:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    
+    undefined !== []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/server.test.mjs:116:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: 子进程：握手、列工具、调用、报错，然后在标准输入关闭后正常退出
+not ok 4 - 子进程：握手、列工具、调用、报错，然后在标准输入关闭后正常退出
+  ---
+  duration_ms: 79.9759
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\server.test.mjs:168:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'tools')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/server.test.mjs:177:32)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: 注册表里的十五个工具都有说明和入参结构，名字不重复
+ok 5 - 注册表里的十五个工具都有说明和入参结构，名字不重复
+  ---
+  duration_ms: 1.9227
+  type: 'test'
+  ...
+# Subtest: 行情快照：放大过的整数还原成价格与比率，估值字段取对
+ok 6 - 行情快照：放大过的整数还原成价格与比率，估值字段取对
+  ---
+  duration_ms: 17.1565
+  type: 'test'
+  ...
+# Subtest: 行情快照：超过七天没更新的行情给出提示；港股美股不给估值字段；指数不给涨跌停
+ok 7 - 行情快照：超过七天没更新的行情给出提示；港股美股不给估值字段；指数不给涨跌停
+  ---
+  duration_ms: 1.9048
+  type: 'test'
+  ...
+# Subtest: 行情快照与搜索会拦下的输入
+not ok 8 - 行情快照与搜索会拦下的输入
+  ---
+  duration_ms: 1.3853
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\tools.test.mjs:134:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /没有找到可分析/. Input:
+    
+    'Error: 数据源返回了无法解析的内容'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: '数据源返回了无法解析的内容'
+  stack: |-
+    Object.json (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:34:52)
+    async quote (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/mcp/lib/em.mjs:42:20)
+    async resolveTarget (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/mcp/lib/tools/shared.mjs:16:22)
+    async snapshotOf (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/mcp/lib/tools/quotes.mjs:56:18)
+    async Object.runQuote [as run] (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/mcp/lib/tools/quotes.mjs:66:38)
+    async waitForActual (node:assert:646:5)
+    async strict.rejects (node:assert:769:25)
+    async TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:138:3)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:138:3)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: 搜索：按类型过滤并标出市场
+ok 9 - 搜索：按类型过滤并标出市场
+  ---
+  duration_ms: 0.6393
+  type: 'test'
+  ...
+# Subtest: 价格历史：收益用复权价，高低点用不复权价，基准取沪深三百
+not ok 10 - 价格历史：收益用复权价，高低点用不复权价，基准取沪深三百
+  ---
+  duration_ms: 15.3821
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\tools.test.mjs:156:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    42.28 !== 69.24
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 69.24
+  actual: 42.28
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:172:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: A 股财务：年度、单季、滚动值、资产负债与红旗都由累计值推出来
+not ok 11 - A 股财务：年度、单季、滚动值、资产负债与红旗都由累计值推出来
+  ---
+  duration_ms: 5.314
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\tools.test.mjs:243:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   null,
+    +   null,
+    +   null,
+    +   null
+    -   41.4,
+    -   2,
+    -   39.4,
+    -   0.9
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 41.4
+    1: 2
+    2: 39.4
+    3: 0.9
+  actual:
+    0: ~
+    1: ~
+    2: ~
+    3: ~
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:255:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: A 股财务：银行按公司类型 3 取报表，监管指标取比率字段而不是余额字段，不给现金流指标
+not ok 12 - A 股财务：银行按公司类型 3 取报表，监管指标取比率字段而不是余额字段，不给现金流指标
+  ---
+  duration_ms: 1.2894
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\tools.test.mjs:290:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + {}
+    - {
+    -   '不良贷款率': 1.29,
+    -   '净息差': 1.29,
+    -   '存款总额': 393274.12,
+    -   '拨备覆盖率': 211.64,
+    -   '核心一级资本充足率': 13.07,
+    -   '贷存比': 81.96,
+    -   '资本充足率': 18.5
+    - }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    净息差: 1.29
+    不良贷款率: 1.29
+    拨备覆盖率: 211.64
+    核心一级资本充足率: 13.07
+    资本充足率: 18.5
+    贷存比: 81.96
+    存款总额: 393274.12
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:298:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: A 股财务：类型对不上时换一种再试；取不到时报错而不是返回空表
+not ok 13 - A 股财务：类型对不上时换一种再试；取不到时报错而不是返回空表
+  ---
+  duration_ms: 1.1337
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\tools.test.mjs:306:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        '4',
+    +   '3',
+        '1',
+    +   '2'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '4'
+    1: '1'
+  actual:
+    0: '4'
+    1: '3'
+    2: '1'
+    3: '2'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:310:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: 估值分位：A 股用数据源的每日估值，按现价换算分位价格
+not ok 14 - 估值分位：A 股用数据源的每日估值，按现价换算分位价格
+  ---
+  duration_ms: 13.3208
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\tools.test.mjs:320:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    966.17 !== 965
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 965
+  actual: 966.17
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:334:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: 港股财务：按起止日期分年报与中期，滚动值用上一财年加本期减上年同期
+ok 15 - 港股财务：按起止日期分年报与中期，滚动值用上一财年加本期减上年同期
+  ---
+  duration_ms: 1.3546
+  type: 'test'
+  ...
+# Subtest: 港股估值：用价格乘总股本除以已披露的滚动净利润与净资产，财报按月份延后生效
+not ok 16 - 港股估值：用价格乘总股本除以已披露的滚动净利润与净资产，财报按月份延后生效
+  ---
+  duration_ms: 11.7115
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\tools.test.mjs:373:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /没有取到 .* 的历史行情/. Input:
+    
+    'Error: 没有为这个地址准备响应：https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_HKF10_FN_MAININDICATOR&columns=ALL&filter=(SECUCODE%3D%2200700.HK'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: '没有为这个地址准备响应：https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_HKF10_FN_MAININDICATOR&columns=ALL&filter=(SECUCODE%3D%2200700.HK'
+  stack: |-
+    respond (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:24:21)
+    Object.json (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:33:30)
+    datacenter (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/mcp/lib/em.mjs:22:31)
+    datacenterF10 (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/mcp/lib/em.mjs:131:61)
+    hkFinancials (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/mcp/lib/tools/financials.mjs:271:23)
+    Object.hkValuation [as HK] (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/mcp/lib/tools/valuation.mjs:104:36)
+    Object.run (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/mcp/lib/tools/valuation.mjs:206:82)
+    async waitForActual (node:assert:646:5)
+    async strict.rejects (node:assert:769:25)
+    async TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:384:3)
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:384:3)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: 港股估值：最新一期披露后的市盈率等于价格乘股本除以滚动净利润
+ok 17 - 港股估值：最新一期披露后的市盈率等于价格乘股本除以滚动净利润
+  ---
+  duration_ms: 9.1702
+  type: 'test'
+  ...
+# Subtest: 港股估值：报表币种不是港元时按汇率折算，取不到汇率就说明原因
+not ok 18 - 港股估值：报表币种不是港元时按汇率折算，取不到汇率就说明原因
+  ---
+  duration_ms: 8.5136
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\tools.test.mjs:408:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    3.36 !== 2.45
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2.45
+  actual: 3.36
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:418:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: 美股财务：没填 SEC 联系邮箱时给出配置指引；填了才去取
+not ok 19 - 美股财务：没填 SEC 联系邮箱时给出配置指引；填了才去取
+  ---
+  duration_ms: 3.1934
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\tools.test.mjs:443:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        [
+          '2025-09-27',
+    +     0,
+    +     0,
+    -     4000,
+    -     1200,
+          null
+        ],
+        [
+          '2024-09-28',
+          null,
+    +     0,
+    -     1000,
+          null
+        ]
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      0: '2025-09-27'
+      1: 4000
+      2: 1200
+      3: ~
+    1:
+      0: '2024-09-28'
+      1: ~
+      2: 1000
+      3: ~
+  actual:
+    0:
+      0: '2025-09-27'
+      1: 0
+      2: 0
+      3: ~
+    1:
+      0: '2024-09-28'
+      1: ~
+      2: 0
+      3: ~
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:451:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: 美股估值：按申报日生效的盈利与股本逐日估算，拆股按比例修正
+ok 20 - 美股估值：按申报日生效的盈利与股本逐日估算，拆股按比例修正
+  ---
+  duration_ms: 18.9041
+  type: 'test'
+  ...
+# Subtest: 只支持某些市场的工具会拦下别的市场
+not ok 21 - 只支持某些市场的工具会拦下别的市场
+  ---
+  duration_ms: 0.609
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\tools.test.mjs:491:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /只支持 A 股/. Input:
+    
+    'Error: 卖方预期目前只支持A股，苹果 属于美股'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: '卖方预期目前只支持A股，苹果 属于美股'
+  stack: |-
+    requireMarket (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/mcp/lib/tools/shared.mjs:42:11)
+    Object.run (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/mcp/lib/tools/expectations.mjs:88:7)
+    async waitForActual (node:assert:646:5)
+    async strict.rejects (node:assert:769:25)
+    async TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:493:3)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:493:3)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: 卖方预期：只统计近一百八十天的研报，评级没变的不算调整
+not ok 22 - 卖方预期：只统计近一百八十天的研报，评级没变的不算调整
+  ---
+  duration_ms: 1.2761
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\tools.test.mjs:506:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+    +   nextYear: 83.33,
+    +   thisYear: 100,
+    +   yearAfter: 71.43
+    -   nextYear: 8.33,
+    -   thisYear: 10,
+    -   yearAfter: 7.14
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    thisYear: 10
+    nextYear: 8.33
+    yearAfter: 7.14
+  actual:
+    thisYear: 100
+    nextYear: 83.33
+    yearAfter: 71.43
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:516:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: 股东与筹码：户数、十大股东、机构类型、质押、增减持、解禁与融资
+not ok 23 - 股东与筹码：户数、十大股东、机构类型、质押、增减持、解禁与融资
+  ---
+  duration_ms: 1.3539
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\tools.test.mjs:556:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1.43 !== 1.44
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1.44
+  actual: 1.43
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:567:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: 股东与筹码：近一年没有增减持时净买入是未知，融资余额取不到时如实说明
+ok 24 - 股东与筹码：近一年没有增减持时净买入是未知，融资余额取不到时如实说明
+  ---
+  duration_ms: 0.5087
+  type: 'test'
+  ...
+# Subtest: 分红：近十二个月按除权除息日加总，已公告未除权的单列
+ok 25 - 分红：近十二个月按除权除息日加总，已公告未除权的单列
+  ---
+  duration_ms: 0.9988
+  type: 'test'
+  ...
+# Subtest: 新闻：去掉高亮标签，列出公告与风险词命中；港股美股没有公告
+ok 26 - 新闻：去掉高亮标签，列出公告与风险词命中；港股美股没有公告
+  ---
+  duration_ms: 1.1473
+  type: 'test'
+  ...
+# Subtest: 市场概览：三个市场的指数，A 股的涨跌家数、成交额与行业榜单
+ok 27 - 市场概览：三个市场的指数，A 股的涨跌家数、成交额与行业榜单
+  ---
+  duration_ms: 1.2027
+  type: 'test'
+  ...
+# Subtest: 同业对比：按市值排序，中位数只算正估值，给出本股相对位置
+ok 28 - 同业对比：按市值排序，中位数只算正估值，给出本股相对位置
+  ---
+  duration_ms: 0.4741
+  type: 'test'
+  ...
+# Subtest: 研究底稿：一次取全并做系统初评；没取新闻时事件风险留空
+not ok 29 - 研究底稿：一次取全并做系统初评；没取新闻时事件风险留空
+  ---
+  duration_ms: 25.6594
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\tools.test.mjs:695:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - '沪深300'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '沪深300'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:701:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: 研究底稿：某一块取不到时照常返回，并在那一块写明原因
+ok 30 - 研究底稿：某一块取不到时照常返回，并在那一块写明原因
+  ---
+  duration_ms: 29.4583
+  type: 'test'
+  ...
+# Subtest: 研究底稿只接受个股，指数交给单项工具
+not ok 31 - 研究底稿只接受个股，指数交给单项工具
+  ---
+  duration_ms: 0.3449
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\tools.test.mjs:760:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /没有找到可分析/. Input:
+    
+    'Error: 数据源返回了无法解析的内容'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: '数据源返回了无法解析的内容'
+  stack: |-
+    Object.json (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:34:52)
+    async quote (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/mcp/lib/em.mjs:42:20)
+    async resolveTarget (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/mcp/lib/tools/shared.mjs:16:22)
+    async Object.run (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/mcp/lib/tools/snapshot.mjs:209:22)
+    async waitForActual (node:assert:646:5)
+    async strict.rejects (node:assert:769:25)
+    async TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:761:3)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:761:3)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: 估值模型工具：算得对、报得清
+ok 32 - 估值模型工具：算得对、报得清
+  ---
+  duration_ms: 2.4698
+  type: 'test'
+  ...
+# Subtest: 评分卡工具与仓位工具
+not ok 33 - 评分卡工具与仓位工具
+  ---
+  duration_ms: 5.383
+  type: 'test'
+  location: 'D:\\workspace\\imooc_agent\\plugins\\stock-investment-analyst\\test\\tools.test.mjs:791:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'undefined'
+    - 'number'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'number'
+  actual: 'undefined'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/workspace/imooc_agent/plugins/stock-investment-analyst/test/tools.test.mjs:813:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: num 把各种缺失形态统一成 null
+ok 34 - num 把各种缺失形态统一成 null
+  ---
+  duration_ms: 1.3224
+  type: 'test'
+  ...
+# Subtest: 增速的基期不大于 0 时没有意义
+ok 35 - 增速的基期不大于 0 时没有意义
+  ---
+  duration_ms: 0.1746
+  type: 'test'
+  ...
+# Subtest: 折年收益按日历天数算
+ok 36 - 折年收益按日历天数算
+  ---
+  duration_ms: 0.1688
+  type: 'test'
+  ...
+# Subtest: 百分位、中位数、标准差
+ok 37 - 百分位、中位数、标准差
+  ---
+  duration_ms: 0.309
+  type: 'test'
+  ...
+# Subtest: 价格取整与日期
+ok 38 - 价格取整与日期
+  ---
+  duration_ms: 15.5775
+  type: 'test'
+  ...
+# Subtest: 常见写法直接换成 secid，美股交给搜索
+ok 39 - 常见写法直接换成 secid，美股交给搜索
+  ---
+  duration_ms: 0.4933
+  type: 'test'
+  ...
+# Subtest: 板块规则与涨跌停价
+ok 40 - 板块规则与涨跌停价
+  ---
+  duration_ms: 0.9258
+  type: 'test'
+  ...
+# Subtest: 由搜索结果判断标的市场与类型；没有分类信息时不猜
+ok 41 - 由搜索结果判断标的市场与类型；没有分类信息时不猜
+  ---
+  duration_ms: 0.4072
+  type: 'test'
+  ...
+# Subtest: 区间收益：只看复权收盘价，数据不够的区间不出现
+ok 42 - 区间收益：只看复权收盘价，数据不够的区间不出现
+  ---
+  duration_ms: 2.8748
+  type: 'test'
+  ...
+# Subtest: 分年收益：第一年没有上年收盘做基数，最后一年没走完不算完整年度
+ok 43 - 分年收益：第一年没有上年收盘做基数，最后一年没走完不算完整年度
+  ---
+  duration_ms: 0.5176
+  type: 'test'
+  ...
+# Subtest: 回撤：当前回撤、最大回撤与修复日期
+ok 44 - 回撤：当前回撤、最大回撤与修复日期
+  ---
+  duration_ms: 0.2376
+  type: 'test'
+  ...
+# Subtest: 波动率、均线、强弱指标、区间高低
+ok 45 - 波动率、均线、强弱指标、区间高低
+  ---
+  duration_ms: 2.6232
+  type: 'test'
+  ...
+# Subtest: 摆动高低点给出现价上方的阻力与下方的支撑
+ok 46 - 摆动高低点给出现价上方的阻力与下方的支撑
+  ---
+  duration_ms: 0.3558
+  type: 'test'
+  ...
+# Subtest: 从复权与不复权的偏离里识别拆股，现金分红不算
+ok 47 - 从复权与不复权的偏离里识别拆股，现金分红不算
+  ---
+  duration_ms: 0.3181
+  type: 'test'
+  ...
+# Subtest: 相对基准：同步涨跌的序列贝塔是 1，放大一倍是 2，反向是负的
+ok 48 - 相对基准：同步涨跌的序列贝塔是 1，放大一倍是 2，反向是负的
+  ---
+  duration_ms: 6.2275
+  type: 'test'
+  ...
+# Subtest: 现金流折现：不增长、折现率一成时，价值正好是现金流的十倍
+ok 49 - 现金流折现：不增长、折现率一成时，价值正好是现金流的十倍
+  ---
+  duration_ms: 0.6026
+  type: 'test'
+  ...
+# Subtest: 现金流折现的参数校验
+ok 50 - 现金流折现的参数校验
+  ---
+  duration_ms: 0.2835
+  type: 'test'
+  ...
+# Subtest: 敏感性表是三乘三，中心就是基准价值，折现率越高价值越低
+ok 51 - 敏感性表是三乘三，中心就是基准价值，折现率越高价值越低
+  ---
+  duration_ms: 0.3653
+  type: 'test'
+  ...
+# Subtest: 股利折现与隐含回报率互为反函数
+ok 52 - 股利折现与隐含回报率互为反函数
+  ---
+  duration_ms: 0.6661
+  type: 'test'
+  ...
+# Subtest: 反推增长率：市值正好等于不增长的价值时，隐含增速是零；翻倍时能反解回同一个市值
+ok 53 - 反推增长率：市值正好等于不增长的价值时，隐含增速是零；翻倍时能反解回同一个市值
+  ---
+  duration_ms: 1.112
+  type: 'test'
+  ...
+# Subtest: 倍数估值、合理市净率、安全边际、情景期望、凯利
+ok 54 - 倍数估值、合理市净率、安全边际、情景期望、凯利
+  ---
+  duration_ms: 0.62
+  type: 'test'
+  ...
+# Subtest: 估值分位：只用正的观察值，亏损期计入占比，分位价格按现价折算
+ok 55 - 估值分位：只用正的观察值，亏损期计入占比，分位价格按现价折算
+  ---
+  duration_ms: 9.9713
+  type: 'test'
+  ...
+# Subtest: 评分卡的十个维度、权重与满分：没检索到风险事件时事件风险最多四分
+ok 56 - 评分卡的十个维度、权重与满分：没检索到风险事件时事件风险最多四分
+  ---
+  duration_ms: 0.7946
+  type: 'test'
+  ...
+# Subtest: 盈利能力按阈值打分，金融类公司用另一套标准
+ok 57 - 盈利能力按阈值打分，金融类公司用另一套标准
+  ---
+  duration_ms: 0.7604
+  type: 'test'
+  ...
+# Subtest: 成长性：两项取平均，单季明显放慢要扣分，缺一项用另一项
+ok 58 - 成长性：两项取平均，单季明显放慢要扣分，缺一项用另一项
+  ---
+  duration_ms: 0.3239
+  type: 'test'
+  ...
+# Subtest: 现金流质量：倍数分档，滚动现金流为负而账面盈利时最多一分，金融类不适用
+ok 59 - 现金流质量：倍数分档，滚动现金流为负而账面盈利时最多一分，金融类不适用
+  ---
+  duration_ms: 0.2021
+  type: 'test'
+  ...
+# Subtest: 财务健康：净现金、有息负债对经营现金流、资产负债率三步判断
+ok 60 - 财务健康：净现金、有息负债对经营现金流、资产负债率三步判断
+  ---
+  duration_ms: 0.3504
+  type: 'test'
+  ...
+# Subtest: 会计质量：每个硬性红旗扣一分；估值：分位越低越好，亏损或超高市盈率要封顶
+ok 61 - 会计质量：每个硬性红旗扣一分；估值：分位越低越好，亏损或超高市盈率要封顶
+  ---
+  duration_ms: 0.5028
+  type: 'test'
+  ...
+# Subtest: 趋势、股东筹码、预期与事件风险
+ok 62 - 趋势、股东筹码、预期与事件风险
+  ---
+  duration_ms: 0.4482
+  type: 'test'
+  ...
+# Subtest: 评分卡定稿：总分、等级、安全边际与情景期望
+ok 63 - 评分卡定稿：总分、等级、安全边际与情景期望
+  ---
+  duration_ms: 0.6883
+  type: 'test'
+  ...
+# Subtest: 评分卡定稿会拦下的情况
+ok 64 - 评分卡定稿会拦下的情况
+  ---
+  duration_ms: 0.2685
+  type: 'test'
+  ...
+# Subtest: 评分卡定稿的矛盾提示
+ok 65 - 评分卡定稿的矛盾提示
+  ---
+  duration_ms: 0.5627
+  type: 'test'
+  ...
+# Subtest: 仓位：先按风险预算算股数，再受仓位上限、凯利比例与交易单位约束
+ok 66 - 仓位：先按风险预算算股数，再受仓位上限、凯利比例与交易单位约束
+  ---
+  duration_ms: 0.7726
+  type: 'test'
+  ...
+# Subtest: 仓位的凯利封顶：信心档决定用几分之一个凯利，没有统计优势就是零股
+ok 67 - 仓位的凯利封顶：信心档决定用几分之一个凯利，没有统计优势就是零股
+  ---
+  duration_ms: 0.3409
+  type: 'test'
+  ...
+# Subtest: 仓位取整与交易单位：不足一手时给零股并提示，不要硬凑
+ok 68 - 仓位取整与交易单位：不足一手时给零股并提示，不要硬凑
+  ---
+  duration_ms: 0.1996
+  type: 'test'
+  ...
+# Subtest: 仓位会拦下的参数与过窄过宽的证伪价位
+ok 69 - 仓位会拦下的参数与过窄过宽的证伪价位
+  ---
+  duration_ms: 0.2944
+  type: 'test'
+  ...
+# Subtest: 往返费用、盈亏平衡价与分批计划
+ok 70 - 往返费用、盈亏平衡价与分批计划
+  ---
+  duration_ms: 0.2517
+  type: 'test'
+  ...
+# Subtest: 滚动值与单季拆分
+ok 71 - 滚动值与单季拆分
+  ---
+  duration_ms: 1.2313
+  type: 'test'
+  ...
+# Subtest: A 股财务质量：现金含量、应计、应收存货错配、扣非、商誉、利息保障
+ok 72 - A 股财务质量：现金含量、应计、应收存货错配、扣非、商誉、利息保障
+  ---
+  duration_ms: 1.2857
+  type: 'test'
+  ...
+# Subtest: 滚动十二个月经营现金流为负而账面盈利是硬红旗；通用现金质量检查
+ok 73 - 滚动十二个月经营现金流为负而账面盈利是硬红旗；通用现金质量检查
+  ---
+  duration_ms: 0.3631
+  type: 'test'
+  ...
+# Subtest: SEC 数据整理：年度值取后申报的重述值，时点值取每个期末的最新披露
+ok 74 - SEC 数据整理：年度值取后申报的重述值，时点值取每个期末的最新披露
+  ---
+  duration_ms: 2.0481
+  type: 'test'
+  ...
+# Subtest: SEC 数据整理：滚动值等于上一财年全年加本财年年初至今减上年同期，用的是重述后的值
+ok 75 - SEC 数据整理：滚动值等于上一财年全年加本财年年初至今减上年同期，用的是重述后的值
+  ---
+  duration_ms: 0.4204
+  type: 'test'
+  ...
+# Subtest: SEC 数据整理：只披露年初至今值的科目凑不出四个单季，就不出滚动值
+ok 76 - SEC 数据整理：只披露年初至今值的科目凑不出四个单季，就不出滚动值
+  ---
+  duration_ms: 0.39
+  type: 'test'
+  ...
+# Subtest: SEC 数据整理：没有上一财年全年值时用最近四个单季相加，季末日期漂几天也能对上
+ok 77 - SEC 数据整理：没有上一财年全年值时用最近四个单季相加，季末日期漂几天也能对上
+  ---
+  duration_ms: 0.9996
+  type: 'test'
+  ...
+# Subtest: SEC 数据整理：缺负债合计、每股收益、有息负债时按已有科目推算
+ok 78 - SEC 数据整理：缺负债合计、每股收益、有息负债时按已有科目推算
+  ---
+  duration_ms: 0.7061
+  type: 'test'
+  ...
+# Subtest: 日期挪动跨闰日与月末
+ok 79 - 日期挪动跨闰日与月末
+  ---
+  duration_ms: 0.1857
+  type: 'test'
+  ...
+# Subtest: 复权价为负或零的行在算收益时被剔除
+ok 80 - 复权价为负或零的行在算收益时被剔除
+  ---
+  duration_ms: 0.1026
+  type: 'test'
+  ...
+1..80
+# tests 80
+# suites 0
+# pass 61
+# fail 19
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 311.8676
+

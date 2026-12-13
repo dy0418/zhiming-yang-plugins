@@ -1,0 +1,39 @@
+{
+  "name": "不锈钢保温杯 750ml · 美国站（虚构示例）",
+  "saleCurrency": "USD",
+  "costCurrency": "CNY",
+  "fx": 7.1,
+  "price": 29.99,
+  "promoDiscount": 0,
+  "monthlyUnits": 600,
+  "costs": { "purchase": 28, "packaging": 1.5, "domesticShipping": 1.2 },
+  "firstLeg": { "weightKg": 0.42, "dimsCm": [22, 8, 8], "divisor": 6000, "perKg": 10 },
+  "duty": { "rate": 0.30, "basis": "purchase" },
+  "platform": { "referralRate": 0.15, "fulfillmentFee": 4.75, "storagePerUnit": 0.25, "otherPerUnit": 0, "monthlyFee": 39.99 },
+  "vat": { "mode": "none" },
+  "ads": { "tacos": 0.12 },
+  "returns": { "rate": 0.05, "lossRatio": 0.7, "unsellableRatio": 0.3 },
+  "payment": { "feeRate": 0.01 },
+  "fixedMonthly": 20000,
+  "targetMargin": 0.15,
+  "channels": [
+    { "name": "平台仓（基础方案）", "overrides": {} },
+    {
+      "name": "海外仓自发",
+      "overrides": {
+        "firstLeg": { "perKg": 7.5 },
+        "platform": { "fulfillmentFee": 3.6, "storagePerUnit": 0.35, "monthlyFee": 0 },
+        "ads": { "tacos": 0.14 }
+      }
+    },
+    {
+      "name": "全托管供货",
+      "overrides": {
+        "price": 21.5,
+        "platform": { "referralRate": 0, "fulfillmentFee": 0, "storagePerUnit": 0, "otherPerUnit": 0, "monthlyFee": 0 },
+        "ads": { "tacos": 0 },
+        "returns": { "rate": 0 }
+      }
+    }
+  ]
+}

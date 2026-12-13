@@ -1,0 +1,35 @@
+{
+  "name": "stock-investment-analyst",
+  "version": "0.1.0",
+  "description": "股票投资分析专家：面向 A 股、港股、美股个股的深度研究与投资决策支持。实时取行情、K 线、三大报表、估值历史、券商盈利预测、股东筹码、分红、融资融券、公告与新闻，算出盈利能力、成长性、现金流质量、财务健康、估值分位、趋势与相对强弱、股东与事件风险十个维度的系统初评；按生意类型选估值口径（DCF、DDM、反推 DCF、市盈率与市净率、PB-ROE），做乐观基准悲观三情景推演，给出买入持有回避结论、安全边际、买入区间、证伪条件和按风险预算的仓位方案，落成 Markdown 决策报告与汇报用 PPT。数据来自东方财富公开行情接口与美国证监会 SEC XBRL 接口，不需要密钥。",
+  "description_i18n": {
+    "en": "Stock investment analyst: in-depth research and decision support for A-share, Hong Kong and US stocks. Pulls live quotes, price history, financial statements, valuation history, broker forecasts, shareholder structure, dividends, margin financing, announcements and news; scores ten dimensions (profitability, growth, cash quality, solvency, valuation percentile, trend and relative strength, ownership, event risk); values the business with the lens that fits (DCF, DDM, reverse DCF, PE/PB multiples, PB-ROE); runs bull, base and bear scenarios; and concludes with buy, hold or avoid, margin of safety, entry zones, invalidation conditions and a risk-budgeted position plan, delivered as a Markdown decision report and a presentation deck. Data comes from Eastmoney public quote endpoints and SEC XBRL, no API key required.",
+    "zh-CN": "股票投资分析专家：面向 A 股、港股、美股个股的深度研究与投资决策支持。实时取行情、K 线、三大报表、估值历史、券商盈利预测、股东筹码、分红、融资融券、公告与新闻，算出盈利能力、成长性、现金流质量、财务健康、估值分位、趋势与相对强弱、股东与事件风险十个维度的系统初评；按生意类型选估值口径（DCF、DDM、反推 DCF、市盈率与市净率、PB-ROE），做乐观基准悲观三情景推演，给出买入持有回避结论、安全边际、买入区间、证伪条件和按风险预算的仓位方案，落成 Markdown 决策报告与汇报用 PPT。数据来自东方财富公开行情接口与美国证监会 SEC XBRL 接口，不需要密钥。"
+  },
+  "author": {
+    "name": "Jimmy"
+  },
+  "license": "MIT",
+  "keywords": [
+    "stock",
+    "equity-research",
+    "valuation",
+    "dcf",
+    "股票",
+    "投资分析",
+    "估值",
+    "研报"
+  ],
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "SEC_CONTACT": {
+        "type": "string",
+        "title": "SEC 联系邮箱（分析美股基本面必填）",
+        "description": "美股财务数据取自美国证监会 SEC 的公开 XBRL 接口。SEC 要求请求方在 User-Agent 里写明联系邮箱，请填你自己的邮箱，例如 you@example.com。留空时 A 股、港股照常使用，美股只有行情与价格历史，财务与估值工具会提示先填写。"
+      }
+    }
+  }
+}

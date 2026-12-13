@@ -1,0 +1,14 @@
+{
+  "name": "stock-investment-analyst",
+  "version": "0.1.0",
+  "private": true,
+  "description": "股票投资分析专家：A 股、港股、美股个股深度研究与投资决策支持",
+  "type": "module",
+  "scripts": {
+    "test": "node test/summary.mjs",
+    "smoke": "node test/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

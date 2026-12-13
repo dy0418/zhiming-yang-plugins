@@ -1,0 +1,13 @@
+{
+  "batteryWh": 900,
+  "dod": "80%",
+  "efficiency": "90%",
+  "reserveMin": 15,
+  "shiftH": 8,
+  "loads": [
+    { "name": "计算模组", "power": 60, "duty": 100 },
+    { "name": "传感器", "power": 25, "duty": 100 },
+    { "name": "关节电机（平均）", "power": 180, "duty": 60 },
+    { "name": "通信", "power": 10, "duty": 100 }
+  ]
+}

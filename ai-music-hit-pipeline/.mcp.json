@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "ai_music": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${CURSOR_PLUGIN_ROOT}/mcp/server.mjs"],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "AI_MUSIC_DATA_DIR": "${CURSOR_PLUGIN_ROOT}/.plugin-data",
+        "AI_MUSIC_DEFAULT_PROVIDER": "${DEFAULT_PROVIDER}",
+        "AI_MUSIC_MUREKA_API_KEY": "${MUREKA_API_KEY}",
+        "AI_MUSIC_MUREKA_REGION": "${MUREKA_REGION}",
+        "AI_MUSIC_MUREKA_MODEL": "${MUREKA_MODEL}",
+        "AI_MUSIC_GOOGLE_API_KEY": "${GOOGLE_API_KEY}",
+        "AI_MUSIC_GOOGLE_MODEL": "${GOOGLE_MODEL}",
+        "AI_MUSIC_ELEVENLABS_API_KEY": "${ELEVENLABS_API_KEY}",
+        "AI_MUSIC_ELEVENLABS_MODEL": "${ELEVENLABS_MODEL}"
+      },
+      "timeoutMs": 600000
+    }
+  }
+}

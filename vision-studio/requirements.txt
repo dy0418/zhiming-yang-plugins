@@ -1,0 +1,12 @@
+# 视觉识别工作台的运行时依赖。torch / torchvision 不在这里：vision_setup 会按 CPU 版还是 CUDA 版单独安装。
+# 下面的版本于 2026-12-13 在 Windows + Python 3.12 上整体验证过（识别、OCR、人脸、训练、评估、导出、测速）。
+ultralytics==8.4.235
+onnx==1.23.2
+onnxslim==0.1.99
+onnxruntime==1.32.0
+openvino==2026.5.1
+nncf==3.5.0
+rapidocr==3.10.1
+pypdfium2==5.15.2
+lap==0.5.14
+filterpy==2.0.0

@@ -1,0 +1,24 @@
+{
+  "name": "gaokao-volunteer-advisor",
+  "version": "0.1.0",
+  "description": "高考志愿填报专家：为考生家庭做志愿填报的定位、选校选专业与方案决策。按省份、选科、分数和位次换算历年等效分，依据近年录取位次估算院校专业的录取概率，排布冲稳保梯度并模拟整张志愿表的滑档、退档与调剂风险；对院校平台、学科实力、专业内涵、就业深造、地域与成本做多准则评分，输出志愿表 Excel、分析报告 Markdown 与汇报 PPT。",
+  "description_i18n": {
+    "en": "Gaokao volunteer advisor: positioning, college and major selection, and application-plan decisions for Gaokao candidates and their families. Converts the score and rank into equivalent scores of earlier years, estimates admission probability for each college and major from recent admitted ranks, builds the reach-match-safety ladder and simulates the whole list for sliding, rejection and reassignment risk; scores platform, discipline strength, program content, career and further-study outlook, location and cost with a multi-criteria model, and delivers the plan as an Excel sheet, a Markdown report and a presentation deck.",
+    "zh-CN": "高考志愿填报专家：为考生家庭做志愿填报的定位、选校选专业与方案决策。按省份、选科、分数和位次换算历年等效分，依据近年录取位次估算院校专业的录取概率，排布冲稳保梯度并模拟整张志愿表的滑档、退档与调剂风险；对院校平台、学科实力、专业内涵、就业深造、地域与成本做多准则评分，输出志愿表 Excel、分析报告 Markdown 与汇报 PPT。"
+  },
+  "author": {
+    "name": "Jimmy"
+  },
+  "license": "MIT",
+  "keywords": [
+    "gaokao",
+    "college-application",
+    "major-selection",
+    "高考",
+    "志愿填报",
+    "冲稳保",
+    "录取概率",
+    "生涯规划"
+  ],
+  "skills": "./skills"
+}

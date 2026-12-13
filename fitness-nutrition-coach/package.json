@@ -1,0 +1,13 @@
+{
+  "name": "fitness-nutrition-coach-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-tests for the fitness-nutrition-coach skill scripts: body assessment, nutrition targets and menu checks, training plans, check-in reviews and the Word builder.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}

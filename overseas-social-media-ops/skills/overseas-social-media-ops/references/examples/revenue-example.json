@@ -1,0 +1,20 @@
+{
+  "currency": "USD",
+  "now": { "subs": 860, "watch_hours_12m": 3100, "shorts_views_90d": 0 },
+  "pace": { "months": 3, "subs": 480, "watch_hours_12m": 1900, "shorts_views_90d": 0 },
+  "milestones": [
+    {
+      "name": "YouTube 广告分成",
+      "any": [
+        { "subs": 1000, "watch_hours_12m": 4000 },
+        { "subs": 1000, "shorts_views_90d": 10000000 }
+      ]
+    }
+  ],
+  "streams": [
+    { "name": "联盟带货（摄影配件）", "type": "affiliate", "clicks": 1500, "cvr": 0.02, "order_value": 60, "commission": 0.2 },
+    { "name": "品牌合作", "type": "sponsor", "deals": 1, "views_per_deal": 8000, "cpm": [15, 30] },
+    { "name": "预设包", "type": "product", "units": 25, "price": 12, "cost": 1.5, "fee_rate": 0.03 },
+    { "name": "频道会员", "type": "membership", "members": 20, "price": 3, "platform_fee": 0.3 }
+  ]
+}

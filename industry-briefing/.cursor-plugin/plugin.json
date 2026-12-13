@@ -1,0 +1,142 @@
+{
+  "name": "industry-briefing",
+  "version": "0.1.0",
+  "description": "行业内参：为老板和管理团队做行业深度内参。联网采集公开信息，按政策监管、资本与市场、技术与产品、竞争格局等维度梳理，去重核实后写成日报、周报、专题内参与快讯，落成 Markdown 文件，并推送到钉钉、飞书、企业微信的群机器人或成员账号，以及个人微信（企业微信应用消息、Server酱、PushPlus）；配合定时自动化可以每天定时生成并送达。",
+  "description_i18n": {
+    "en": "Industry briefing: in-depth industry intelligence for executives and management teams. Collects public information online, organises it along policy and regulation, capital and markets, technology and products, and the competitive landscape, verifies and de-duplicates it, then writes daily and weekly briefings, deep dives and flash notes as Markdown files, and pushes them to DingTalk, Feishu and WeCom group robots or member accounts, and to personal WeChat (WeCom app messages, ServerChan, PushPlus); with a scheduled automation it generates and delivers at a set time each day.",
+    "zh-CN": "行业内参：为老板和管理团队做行业深度内参。联网采集公开信息，按政策监管、资本与市场、技术与产品、竞争格局等维度梳理，去重核实后写成日报、周报、专题内参与快讯，落成 Markdown 文件，并推送到钉钉、飞书、企业微信的群机器人或成员账号，以及个人微信（企业微信应用消息、Server酱、PushPlus）；配合定时自动化可以每天定时生成并送达。"
+  },
+  "author": {
+    "name": "Jimmy"
+  },
+  "license": "MIT",
+  "keywords": [
+    "行业情报",
+    "行业内参",
+    "行业日报",
+    "行业周报",
+    "竞品动态",
+    "政策监测",
+    "定时推送",
+    "钉钉",
+    "飞书",
+    "企业微信",
+    "industry-intelligence",
+    "briefing",
+    "competitive-intelligence",
+    "scheduled-report"
+  ],
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "DEFAULT_CHANNELS": {
+        "type": "string",
+        "title": "默认推送通道",
+        "description": "说「发出去」而没指定通道时用哪几个通道，多个用竖线分隔，例如 dingtalk_group|feishu_user。通道名见 README，或让 ZCode 调用 list_channels 查看。不填时发到第一个可用的通道。"
+      },
+      "DINGTALK_WEBHOOK": {
+        "type": "string",
+        "title": "钉钉群机器人 Webhook",
+        "description": "在钉钉群里「设置 → 智能群助手 → 添加机器人 → 自定义机器人」得到的 Webhook 地址，以 https://oapi.dingtalk.com/robot/send?access_token= 开头，整条完整粘贴。发到一个钉钉群时用这个。"
+      },
+      "DINGTALK_SECRET": {
+        "type": "string",
+        "title": "钉钉群机器人加签密钥",
+        "description": "自定义机器人的安全设置勾选「加签」时填写，以 SEC 开头。只用「自定义关键词」时可以不填，但标题里要带上那个关键词。"
+      },
+      "DINGTALK_APP_KEY": {
+        "type": "string",
+        "title": "钉钉应用 AppKey",
+        "description": "要把内参单聊发给某个人（而不是发到群）时填写。在钉钉开放平台「应用开发 → 企业内部应用」里创建一个应用，在它的「凭证与基础信息」页可以看到 AppKey。"
+      },
+      "DINGTALK_APP_SECRET": {
+        "type": "string",
+        "title": "钉钉应用 AppSecret",
+        "description": "同一个钉钉企业内部应用的 AppSecret。"
+      },
+      "DINGTALK_ROBOT_CODE": {
+        "type": "string",
+        "title": "钉钉机器人 RobotCode",
+        "description": "在该应用的「机器人与消息推送」里开启机器人并发布后，页面上会显示机器人编码 RobotCode。"
+      },
+      "DINGTALK_USER_IDS": {
+        "type": "string",
+        "title": "钉钉接收人 UserId",
+        "description": "接收内参的人的 UserId，多个用竖线分隔。在钉钉管理后台「通讯录」里点开这个成员可以看到。应用要发布，接收人要在可见范围内。只能发给企业通讯录里的成员。"
+      },
+      "FEISHU_WEBHOOK": {
+        "type": "string",
+        "title": "飞书群机器人 Webhook",
+        "description": "在飞书群里「设置 → 群机器人 → 添加机器人 → 自定义机器人」得到的 Webhook 地址，以 https://open.feishu.cn/open-apis/bot/v2/hook/ 开头，整条完整粘贴（只粘贴末尾那串令牌也可以）。发到一个飞书群时用这个。"
+      },
+      "FEISHU_SECRET": {
+        "type": "string",
+        "title": "飞书群机器人签名密钥",
+        "description": "自定义机器人开启「签名校验」时填写。只用「自定义关键词」时可以不填，但标题里要带上那个关键词。"
+      },
+      "FEISHU_APP_ID": {
+        "type": "string",
+        "title": "飞书应用 App ID",
+        "description": "要把内参私聊发给某个人（而不是发到群）时填写。在飞书开放平台创建一个企业自建应用，在它的「凭证与基础信息」页可以看到 App ID。"
+      },
+      "FEISHU_APP_SECRET": {
+        "type": "string",
+        "title": "飞书应用 App Secret",
+        "description": "同一个飞书企业自建应用的 App Secret。"
+      },
+      "FEISHU_RECEIVE_ID": {
+        "type": "string",
+        "title": "飞书接收人 ID",
+        "description": "接收内参的人的 ID，类型由下一项决定。该应用要开启机器人能力、开通发消息权限、创建版本并发布，接收人要在可用范围内。只能发给企业通讯录里的成员。"
+      },
+      "FEISHU_RECEIVE_ID_TYPE": {
+        "type": "string",
+        "title": "飞书接收人 ID 类型",
+        "description": "open_id（默认）、user_id、union_id 或 email，要和上一项填的 ID 是同一种。",
+        "default": "open_id"
+      },
+      "WECOM_WEBHOOK": {
+        "type": "string",
+        "title": "企业微信群机器人 Webhook",
+        "description": "在企业微信群里「右键 → 添加群机器人」得到的 Webhook 地址，以 https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key= 开头，整条完整粘贴。发到一个企业微信群时用这个。"
+      },
+      "WECOM_CORP_ID": {
+        "type": "string",
+        "title": "企业微信企业 ID（CorpID）",
+        "description": "要把内参发到个人的微信里时填写：企业微信管理后台「我的企业 → 企业信息」页底部的企业 ID。"
+      },
+      "WECOM_CORP_SECRET": {
+        "type": "string",
+        "title": "企业微信应用 Secret",
+        "description": "在管理后台「应用管理」里创建一个自建应用（或在已有应用里），复制它的 Secret。"
+      },
+      "WECOM_AGENT_ID": {
+        "type": "string",
+        "title": "企业微信应用 AgentId",
+        "description": "同一个应用的详情页里的 AgentId（一串数字）。在应用详情里把运行本插件的电脑的出口 IP 加进「企业可信IP」，否则接口会拒绝调用。"
+      },
+      "WECOM_TO_USER": {
+        "type": "string",
+        "title": "企业微信接收人 UserID",
+        "description": "接收内参的成员的账号（UserID），在管理后台「通讯录」里点开这个成员可以看到，多个用竖线分隔。对方要在「我的企业 → 微信插件」扫码关注后，才能在个人微信里收到；微信里只能显示纯文本。"
+      },
+      "SERVERCHAN_SENDKEY": {
+        "type": "string",
+        "title": "Server酱 SendKey",
+        "description": "在 sct.ftqq.com 微信登录后得到的 SendKey（sct 开头）。内参会经 Server酱 的服务号推到你的个人微信，全文在消息的详情页里看。内容会经过第三方服务器，免费额度有限。"
+      },
+      "PUSHPLUS_TOKEN": {
+        "type": "string",
+        "title": "PushPlus token",
+        "description": "在 pushplus.plus 实名登录并关注「推送加」公众号后，官网「一对一推送」页上的 token。内参会经 PushPlus 推到你的个人微信。内容会经过第三方服务器，微信渠道每天 200 次。"
+      },
+      "EXTRA_CHANNELS": {
+        "type": "string",
+        "title": "额外通道（JSON 数组）",
+        "description": "进阶：再加第二个群或另一位收件人。填一个 JSON 数组，每项形如 [{\"id\":\"boss-group\",\"type\":\"dingtalk_group\",\"webhook\":\"https://…\"}]，type 只能是内置通道名，配置项名与上面各项的英文变量名一致（见 README）。"
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "digital-human-book-studio",
+  "version": "0.1.0",
+  "description": "数字人读书号流水线：把一本书深度拆解，做成数字人出镜解说的系列短视频。依次完成账号定位、数字人角色卡、栏目与视觉规范、节奏与变现规划、书稿导入切块、逐块精读笔记与引文核验、深度拆解、素材库、系列规划、单期口播稿、配音、数字人画面、字幕合成、封面与发布包。每个阶段都落成工作区 book-studio/ 下的文件，可以一次跑完整条链，也可以只做其中一段或断点续跑。",
+  "description_i18n": {
+    "en": "Digital-human book-explainer pipeline: turns one book into a series of short videos presented by a digital host. Steps through account positioning, the host character sheet, formats and visual style, cadence and monetization planning, book import and chunking, chunk-by-chunk reading notes with quote verification, the deep breakdown, a material library, series planning, per-episode scripts, voice-over, host footage, subtitle composition, and the cover and publishing package. Every stage is written to files under book-studio/ in the workspace, so the whole chain can run at once, one stage at a time, or resume after an interruption.",
+    "zh-CN": "数字人读书号流水线：把一本书深度拆解，做成数字人出镜解说的系列短视频。依次完成账号定位、数字人角色卡、栏目与视觉规范、节奏与变现规划、书稿导入切块、逐块精读笔记与引文核验、深度拆解、素材库、系列规划、单期口播稿、配音、数字人画面、字幕合成、封面与发布包。每个阶段都落成工作区 book-studio/ 下的文件，可以一次跑完整条链，也可以只做其中一段或断点续跑。"
+  },
+  "author": {
+    "name": "Jimmy"
+  },
+  "license": "MIT",
+  "keywords": [
+    "digital-human",
+    "book-summary",
+    "book-breakdown",
+    "short-video",
+    "knowledge-creator",
+    "数字人",
+    "读书号",
+    "拆书",
+    "书籍解读",
+    "口播稿",
+    "短视频"
+  ],
+  "skills": "./skills"
+}

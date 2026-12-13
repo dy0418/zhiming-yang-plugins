@@ -1,0 +1,25 @@
+{
+  "snapshotDate": "2026-12-13",
+  "note": "国标检索的基线：按各组关键字检索时看到的全部标准及其状态，含同号的别的部分和已废止的旧版。verify.mjs 用它区分「检索结果里一直有的行」和「真正新出现的标准」；这些标准的状态变了也会报出来。插件里内置的这一份可以由维护者用 verify.mjs --refresh-baseline 重新生成；使用者在工作区刷新的基线优先于这一份。",
+  "groups": {
+    "industrial-robot-safety": {"GB 11291.2-2013":"现行","GB 11291.1-2011":"现行","GB 11291-1997":"废止"},
+    "humanoid-tech-requirements": {"GB/T 48317.2-2026":"即将实施","GB/T 48317.5-2026":"即将实施","GB/T 48317.1-2026":"即将实施","GB/T 48317.4-2026":"即将实施","GB/T 48317.3-2026":"即将实施"},
+    "humanoid-sim-platform": {"GB/T 48316-2026":"即将实施"},
+    "embodied-data": {"GB/Z 220-2026":"现行","GB/Z 218.1-2026":"现行"},
+    "collaborative-robot": {"GB/T 36008-2018":"现行"},
+    "robot-safety-general": {"GB/T 38244-2019":"现行"},
+    "industrial-robot-safety-application": {"GB/T 20867.1-2024":"现行","GB/T 20867-2007":"废止"},
+    "inspection-robot-safety": {"GB/T 44253-2024":"现行"},
+    "household-service-robot-safety": {"GB/T 41527-2022":"现行"},
+    "education-robot-safety": {"GB/T 33265-2025":"现行","GB/T 33265-2016":"废止"},
+    "driverless-industrial-vehicles": {"GB/T 10827.4-2026":"即将实施","GB/T 10827.2-2026":"即将实施","GB/T 10827.5-2023":"现行","GB/T 10827.4-2023":"现行","GB/T 10827.6-2023":"现行","GB/T 10827.3-2022":"现行","GB/T 10827.2-2021":"现行","GB/T 10827.1-2014":"现行","GB/T 10827.5-2013":"废止","GB 10827-1999":"废止"},
+    "service-robot-performance": {"GB/T 38834.3-2023":"现行","GB/T 38834.2-2023":"现行","GB/T 38834.1-2020":"现行"},
+    "service-robot-performance-test": {"GB/T 38124-2019":"现行"},
+    "industrial-robot-performance": {"GB/T 12642-2013":"现行"},
+    "robot-vocabulary": {"GB/T 12643-2025":"现行","GB/T 12643-2013":"废止","GB/T 12643-1997":"废止"},
+    "simulation-env-interface": {"GB/T 33267-2016":"现行"},
+    "service-robot-cybersecurity": {"GB/T 45502-2025":"现行"},
+    "cobot-servo-motor": {"GB/T 39633-2020":"现行"},
+    "rehab-robot": {"GB/T 37704-2019":"现行"}
+  }
+}

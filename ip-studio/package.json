@@ -1,0 +1,13 @@
+{
+  "name": "ip-studio-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal IP pipeline plugin for ZCode: staged workflow with file-based state, plus the IP plan deck builder.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}

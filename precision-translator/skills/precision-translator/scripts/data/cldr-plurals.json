@@ -1,0 +1,5480 @@
+{
+ "_cldrVersion": "49",
+ "_unicodeVersion": "16.0.0",
+ "_source": "cldr-core (npm) supplemental/plurals.json, ordinals.json, pluralRanges.json",
+ "_license": "Unicode License — see LICENSE-CLDR.txt",
+ "cardinal": {
+  "af": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "ak": {
+   "one": "n = 0..1",
+   "other": ""
+  },
+  "am": {
+   "one": "i = 0 or n = 1",
+   "other": ""
+  },
+  "an": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "ar": {
+   "zero": "n = 0",
+   "one": "n = 1",
+   "two": "n = 2",
+   "few": "n % 100 = 3..10",
+   "many": "n % 100 = 11..99",
+   "other": ""
+  },
+  "ars": {
+   "zero": "n = 0",
+   "one": "n = 1",
+   "two": "n = 2",
+   "few": "n % 100 = 3..10",
+   "many": "n % 100 = 11..99",
+   "other": ""
+  },
+  "as": {
+   "one": "i = 0 or n = 1",
+   "other": ""
+  },
+  "asa": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "ast": {
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "az": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "bal": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "be": {
+   "one": "n % 10 = 1 and n % 100 != 11",
+   "few": "n % 10 = 2..4 and n % 100 != 12..14",
+   "many": "n % 10 = 0 or n % 10 = 5..9 or n % 100 = 11..14",
+   "other": ""
+  },
+  "bem": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "bez": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "bg": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "bho": {
+   "one": "n = 0..1",
+   "other": ""
+  },
+  "blo": {
+   "zero": "n = 0",
+   "one": "n = 1",
+   "other": ""
+  },
+  "bm": {
+   "other": ""
+  },
+  "bn": {
+   "one": "i = 0 or n = 1",
+   "other": ""
+  },
+  "bo": {
+   "other": ""
+  },
+  "br": {
+   "one": "n % 10 = 1 and n % 100 != 11,71,91",
+   "two": "n % 10 = 2 and n % 100 != 12,72,92",
+   "few": "n % 10 = 3..4,9 and n % 100 != 10..19,70..79,90..99",
+   "many": "n != 0 and n % 1000000 = 0",
+   "other": ""
+  },
+  "brx": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "bs": {
+   "one": "v = 0 and i % 10 = 1 and i % 100 != 11 or f % 10 = 1 and f % 100 != 11",
+   "few": "v = 0 and i % 10 = 2..4 and i % 100 != 12..14 or f % 10 = 2..4 and f % 100 != 12..14",
+   "other": ""
+  },
+  "ca": {
+   "one": "i = 1 and v = 0",
+   "many": "e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5",
+   "other": ""
+  },
+  "ce": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "ceb": {
+   "one": "v = 0 and i = 1,2,3 or v = 0 and i % 10 != 4,6,9 or v != 0 and f % 10 != 4,6,9",
+   "other": ""
+  },
+  "cgg": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "chr": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "ckb": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "cs": {
+   "one": "i = 1 and v = 0",
+   "few": "i = 2..4 and v = 0",
+   "many": "v != 0",
+   "other": ""
+  },
+  "csw": {
+   "one": "n = 0..1",
+   "other": ""
+  },
+  "cv": {
+   "zero": "n = 0",
+   "one": "n = 1",
+   "other": ""
+  },
+  "cy": {
+   "zero": "n = 0",
+   "one": "n = 1",
+   "two": "n = 2",
+   "few": "n = 3",
+   "many": "n = 6",
+   "other": ""
+  },
+  "da": {
+   "one": "n = 1 or t != 0 and i = 0,1",
+   "other": ""
+  },
+  "de": {
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "doi": {
+   "one": "i = 0 or n = 1",
+   "other": ""
+  },
+  "dsb": {
+   "one": "v = 0 and i % 100 = 1 or f % 100 = 1",
+   "two": "v = 0 and i % 100 = 2 or f % 100 = 2",
+   "few": "v = 0 and i % 100 = 3..4 or f % 100 = 3..4",
+   "other": ""
+  },
+  "dv": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "dz": {
+   "other": ""
+  },
+  "ee": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "el": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "en": {
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "eo": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "es": {
+   "one": "n = 1",
+   "many": "e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5",
+   "other": ""
+  },
+  "et": {
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "eu": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "fa": {
+   "one": "i = 0 or n = 1",
+   "other": ""
+  },
+  "ff": {
+   "one": "i = 0,1",
+   "other": ""
+  },
+  "fi": {
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "fil": {
+   "one": "v = 0 and i = 1,2,3 or v = 0 and i % 10 != 4,6,9 or v != 0 and f % 10 != 4,6,9",
+   "other": ""
+  },
+  "fo": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "fr": {
+   "one": "i = 0..1",
+   "many": "e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5",
+   "other": ""
+  },
+  "fur": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "fy": {
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "ga": {
+   "one": "n = 1",
+   "two": "n = 2",
+   "few": "n = 3..6",
+   "many": "n = 7..10",
+   "other": ""
+  },
+  "gd": {
+   "one": "n = 1,11",
+   "two": "n = 2,12",
+   "few": "n = 3..10,13..19",
+   "other": ""
+  },
+  "gl": {
+   "one": "i = 1 and v = 0",
+   "many": "e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5",
+   "other": ""
+  },
+  "gsw": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "gu": {
+   "one": "i = 0 or n = 1",
+   "other": ""
+  },
+  "guw": {
+   "one": "n = 0..1",
+   "other": ""
+  },
+  "gv": {
+   "one": "v = 0 and i % 10 = 1",
+   "two": "v = 0 and i % 10 = 2",
+   "few": "v = 0 and i % 100 = 0,20,40,60,80",
+   "many": "v != 0",
+   "other": ""
+  },
+  "ha": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "haw": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "he": {
+   "one": "i = 1 and v = 0 or i = 0 and v != 0",
+   "two": "i = 2 and v = 0",
+   "other": ""
+  },
+  "hi": {
+   "one": "i = 0 or n = 1",
+   "other": ""
+  },
+  "hnj": {
+   "other": ""
+  },
+  "hr": {
+   "one": "v = 0 and i % 10 = 1 and i % 100 != 11 or f % 10 = 1 and f % 100 != 11",
+   "few": "v = 0 and i % 10 = 2..4 and i % 100 != 12..14 or f % 10 = 2..4 and f % 100 != 12..14",
+   "other": ""
+  },
+  "hsb": {
+   "one": "v = 0 and i % 100 = 1 or f % 100 = 1",
+   "two": "v = 0 and i % 100 = 2 or f % 100 = 2",
+   "few": "v = 0 and i % 100 = 3..4 or f % 100 = 3..4",
+   "other": ""
+  },
+  "hu": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "hy": {
+   "one": "i = 0,1",
+   "other": ""
+  },
+  "ia": {
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "id": {
+   "other": ""
+  },
+  "ie": {
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "ig": {
+   "other": ""
+  },
+  "ii": {
+   "other": ""
+  },
+  "io": {
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "is": {
+   "one": "t = 0 and i % 10 = 1 and i % 100 != 11 or t % 10 = 1 and t % 100 != 11",
+   "other": ""
+  },
+  "it": {
+   "one": "i = 1 and v = 0",
+   "many": "e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5",
+   "other": ""
+  },
+  "iu": {
+   "one": "n = 1",
+   "two": "n = 2",
+   "other": ""
+  },
+  "ja": {
+   "other": ""
+  },
+  "jbo": {
+   "other": ""
+  },
+  "jgo": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "jmc": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "jv": {
+   "other": ""
+  },
+  "jw": {
+   "other": ""
+  },
+  "ka": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "kab": {
+   "one": "i = 0,1",
+   "other": ""
+  },
+  "kaj": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "kcg": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "kde": {
+   "other": ""
+  },
+  "kea": {
+   "other": ""
+  },
+  "kk": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "kkj": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "kl": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "km": {
+   "other": ""
+  },
+  "kn": {
+   "one": "i = 0 or n = 1",
+   "other": ""
+  },
+  "ko": {
+   "other": ""
+  },
+  "kok": {
+   "one": "i = 0 or n = 1",
+   "other": ""
+  },
+  "kok-Latn": {
+   "one": "i = 0 or n = 1",
+   "other": ""
+  },
+  "ks": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "ksb": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "ksh": {
+   "zero": "n = 0",
+   "one": "n = 1",
+   "other": ""
+  },
+  "ku": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "kw": {
+   "zero": "n = 0",
+   "one": "n = 1",
+   "two": "n % 100 = 2,22,42,62,82 or n % 1000 = 0 and n % 100000 = 1000..20000,40000,60000,80000 or n != 0 and n % 1000000 = 100000",
+   "few": "n % 100 = 3,23,43,63,83",
+   "many": "n != 1 and n % 100 = 1,21,41,61,81",
+   "other": ""
+  },
+  "ky": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "lag": {
+   "zero": "n = 0",
+   "one": "i = 0,1 and n != 0",
+   "other": ""
+  },
+  "lb": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "lg": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "lij": {
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "lkt": {
+   "other": ""
+  },
+  "lld": {
+   "one": "i = 1 and v = 0",
+   "many": "e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5",
+   "other": ""
+  },
+  "ln": {
+   "one": "n = 0..1",
+   "other": ""
+  },
+  "lo": {
+   "other": ""
+  },
+  "lt": {
+   "one": "n % 10 = 1 and n % 100 != 11..19",
+   "few": "n % 10 = 2..9 and n % 100 != 11..19",
+   "many": "f != 0",
+   "other": ""
+  },
+  "lv": {
+   "zero": "n % 10 = 0 or n % 100 = 11..19 or v = 2 and f % 100 = 11..19",
+   "one": "n % 10 = 1 and n % 100 != 11 or v = 2 and f % 10 = 1 and f % 100 != 11 or v != 2 and f % 10 = 1",
+   "other": ""
+  },
+  "mas": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "mg": {
+   "one": "n = 0..1",
+   "other": ""
+  },
+  "mgo": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "mk": {
+   "one": "v = 0 and i % 10 = 1 and i % 100 != 11 or f % 10 = 1 and f % 100 != 11",
+   "other": ""
+  },
+  "ml": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "mn": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "mo": {
+   "one": "i = 1 and v = 0",
+   "few": "v != 0 or n = 0 or n != 1 and n % 100 = 1..19",
+   "other": ""
+  },
+  "mr": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "ms": {
+   "other": ""
+  },
+  "mt": {
+   "one": "n = 1",
+   "two": "n = 2",
+   "few": "n = 0 or n % 100 = 3..10",
+   "many": "n % 100 = 11..19",
+   "other": ""
+  },
+  "my": {
+   "other": ""
+  },
+  "nah": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "naq": {
+   "one": "n = 1",
+   "two": "n = 2",
+   "other": ""
+  },
+  "nb": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "nd": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "ne": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "nl": {
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "nn": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "nnh": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "no": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "nqo": {
+   "other": ""
+  },
+  "nr": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "nso": {
+   "one": "n = 0..1",
+   "other": ""
+  },
+  "ny": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "nyn": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "om": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "or": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "os": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "osa": {
+   "other": ""
+  },
+  "pa": {
+   "one": "n = 0..1",
+   "other": ""
+  },
+  "pap": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "pcm": {
+   "one": "i = 0 or n = 1",
+   "other": ""
+  },
+  "pl": {
+   "one": "i = 1 and v = 0",
+   "few": "v = 0 and i % 10 = 2..4 and i % 100 != 12..14",
+   "many": "v = 0 and i != 1 and i % 10 = 0..1 or v = 0 and i % 10 = 5..9 or v = 0 and i % 100 = 12..14",
+   "other": ""
+  },
+  "prg": {
+   "zero": "n % 10 = 0 or n % 100 = 11..19 or v = 2 and f % 100 = 11..19",
+   "one": "n % 10 = 1 and n % 100 != 11 or v = 2 and f % 10 = 1 and f % 100 != 11 or v != 2 and f % 10 = 1",
+   "other": ""
+  },
+  "ps": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "pt": {
+   "one": "i = 0..1",
+   "many": "e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5",
+   "other": ""
+  },
+  "pt-PT": {
+   "one": "i = 1 and v = 0",
+   "many": "e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5",
+   "other": ""
+  },
+  "rm": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "ro": {
+   "one": "i = 1 and v = 0",
+   "few": "v != 0 or n = 0 or n != 1 and n % 100 = 1..19",
+   "other": ""
+  },
+  "rof": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "ru": {
+   "one": "v = 0 and i % 10 = 1 and i % 100 != 11",
+   "few": "v = 0 and i % 10 = 2..4 and i % 100 != 12..14",
+   "many": "v = 0 and i % 10 = 0 or v = 0 and i % 10 = 5..9 or v = 0 and i % 100 = 11..14",
+   "other": ""
+  },
+  "rwk": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "sah": {
+   "other": ""
+  },
+  "saq": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "sat": {
+   "one": "n = 1",
+   "two": "n = 2",
+   "other": ""
+  },
+  "sc": {
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "scn": {
+   "one": "i = 1 and v = 0",
+   "many": "e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5",
+   "other": ""
+  },
+  "sd": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "sdh": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "se": {
+   "one": "n = 1",
+   "two": "n = 2",
+   "other": ""
+  },
+  "seh": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "ses": {
+   "other": ""
+  },
+  "sg": {
+   "other": ""
+  },
+  "sgs": {
+   "one": "n % 10 = 1 and n % 100 != 11",
+   "two": "n = 2",
+   "few": "n != 2 and n % 10 = 2..9 and n % 100 != 11..19",
+   "many": "f != 0",
+   "other": ""
+  },
+  "sh": {
+   "one": "v = 0 and i % 10 = 1 and i % 100 != 11 or f % 10 = 1 and f % 100 != 11",
+   "few": "v = 0 and i % 10 = 2..4 and i % 100 != 12..14 or f % 10 = 2..4 and f % 100 != 12..14",
+   "other": ""
+  },
+  "shi": {
+   "one": "i = 0 or n = 1",
+   "few": "n = 2..10",
+   "other": ""
+  },
+  "si": {
+   "one": "n = 0,1 or i = 0 and f = 1",
+   "other": ""
+  },
+  "sk": {
+   "one": "i = 1 and v = 0",
+   "few": "i = 2..4 and v = 0",
+   "many": "v != 0",
+   "other": ""
+  },
+  "sl": {
+   "one": "v = 0 and i % 100 = 1",
+   "two": "v = 0 and i % 100 = 2",
+   "few": "v = 0 and i % 100 = 3..4 or v != 0",
+   "other": ""
+  },
+  "sma": {
+   "one": "n = 1",
+   "two": "n = 2",
+   "other": ""
+  },
+  "smi": {
+   "one": "n = 1",
+   "two": "n = 2",
+   "other": ""
+  },
+  "smj": {
+   "one": "n = 1",
+   "two": "n = 2",
+   "other": ""
+  },
+  "smn": {
+   "one": "n = 1",
+   "two": "n = 2",
+   "other": ""
+  },
+  "sms": {
+   "one": "n = 1",
+   "two": "n = 2",
+   "other": ""
+  },
+  "sn": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "so": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "sq": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "sr": {
+   "one": "v = 0 and i % 10 = 1 and i % 100 != 11 or f % 10 = 1 and f % 100 != 11",
+   "few": "v = 0 and i % 10 = 2..4 and i % 100 != 12..14 or f % 10 = 2..4 and f % 100 != 12..14",
+   "other": ""
+  },
+  "ss": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "ssy": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "st": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "su": {
+   "other": ""
+  },
+  "sv": {
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "sw": {
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "syr": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "ta": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "te": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "teo": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "tg": {
+   "one": "i = 0 or n = 1",
+   "other": ""
+  },
+  "th": {
+   "other": ""
+  },
+  "ti": {
+   "one": "n = 0..1",
+   "other": ""
+  },
+  "tig": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "tk": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "tl": {
+   "one": "v = 0 and i = 1,2,3 or v = 0 and i % 10 != 4,6,9 or v != 0 and f % 10 != 4,6,9",
+   "other": ""
+  },
+  "tn": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "to": {
+   "other": ""
+  },
+  "tpi": {
+   "other": ""
+  },
+  "tr": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "ts": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "tzm": {
+   "one": "n = 0..1 or n = 11..99",
+   "other": ""
+  },
+  "ug": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "uk": {
+   "one": "v = 0 and i % 10 = 1 and i % 100 != 11",
+   "few": "v = 0 and i % 10 = 2..4 and i % 100 != 12..14",
+   "many": "v = 0 and i % 10 = 0 or v = 0 and i % 10 = 5..9 or v = 0 and i % 100 = 11..14",
+   "other": ""
+  },
+  "und": {
+   "other": ""
+  },
+  "ur": {
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "uz": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "ve": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "vec": {
+   "one": "i = 1 and v = 0",
+   "many": "e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5",
+   "other": ""
+  },
+  "vi": {
+   "one": "i = 0 or n = 1",
+   "other": ""
+  },
+  "vo": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "vun": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "wa": {
+   "one": "n = 0..1",
+   "other": ""
+  },
+  "wae": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "wo": {
+   "other": ""
+  },
+  "xh": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "xog": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "yi": {
+   "one": "i = 1 and v = 0",
+   "other": ""
+  },
+  "yo": {
+   "other": ""
+  },
+  "yue": {
+   "other": ""
+  },
+  "zh": {
+   "other": ""
+  },
+  "zu": {
+   "one": "i = 0 or n = 1",
+   "other": ""
+  }
+ },
+ "ordinal": {
+  "af": {
+   "few": "i % 100 = 2..19",
+   "other": ""
+  },
+  "am": {
+   "other": ""
+  },
+  "an": {
+   "other": ""
+  },
+  "ar": {
+   "other": ""
+  },
+  "as": {
+   "one": "n = 1,5,7,8,9,10",
+   "two": "n = 2,3",
+   "few": "n = 4",
+   "many": "n = 6",
+   "other": ""
+  },
+  "ast": {
+   "other": ""
+  },
+  "az": {
+   "one": "i % 10 = 1,2,5,7,8 or i % 100 = 20,50,70,80",
+   "few": "i % 10 = 3,4 or i % 1000 = 100,200,300,400,500,600,700,800,900",
+   "many": "i = 0 or i % 10 = 6 or i % 100 = 40,60,90",
+   "other": ""
+  },
+  "bal": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "be": {
+   "few": "n % 10 = 2,3 and n % 100 != 12,13",
+   "other": ""
+  },
+  "bg": {
+   "one": "i % 10 = 1 and i % 100 != 11",
+   "two": "i % 10 = 2 and i % 100 != 12",
+   "few": "i % 10 = 3,4 and i % 100 != 13,14",
+   "other": ""
+  },
+  "blo": {
+   "zero": "i = 0",
+   "one": "i = 1",
+   "few": "i = 2,3,4,5,6",
+   "other": ""
+  },
+  "bn": {
+   "one": "n = 1,5,7,8,9,10",
+   "two": "n = 2,3",
+   "few": "n = 4",
+   "many": "n = 6",
+   "other": ""
+  },
+  "bs": {
+   "other": ""
+  },
+  "ca": {
+   "one": "n = 1,3",
+   "two": "n = 2",
+   "few": "n = 4",
+   "other": ""
+  },
+  "ce": {
+   "other": ""
+  },
+  "cs": {
+   "other": ""
+  },
+  "cv": {
+   "other": ""
+  },
+  "cy": {
+   "zero": "n = 0,7,8,9",
+   "one": "n = 1",
+   "two": "n = 2",
+   "few": "n = 3,4",
+   "many": "n = 5,6",
+   "other": ""
+  },
+  "da": {
+   "other": ""
+  },
+  "de": {
+   "other": ""
+  },
+  "dsb": {
+   "other": ""
+  },
+  "el": {
+   "other": ""
+  },
+  "en": {
+   "one": "n % 10 = 1 and n % 100 != 11",
+   "two": "n % 10 = 2 and n % 100 != 12",
+   "few": "n % 10 = 3 and n % 100 != 13",
+   "other": ""
+  },
+  "es": {
+   "one": "n % 10 = 1,3 and n % 100 != 11",
+   "other": ""
+  },
+  "et": {
+   "other": ""
+  },
+  "eu": {
+   "other": ""
+  },
+  "fa": {
+   "other": ""
+  },
+  "fi": {
+   "other": ""
+  },
+  "fil": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "fr": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "fy": {
+   "other": ""
+  },
+  "ga": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "gd": {
+   "one": "n = 1,11",
+   "two": "n = 2,12",
+   "few": "n = 3,13",
+   "other": ""
+  },
+  "gl": {
+   "other": ""
+  },
+  "gsw": {
+   "other": ""
+  },
+  "gu": {
+   "one": "n = 1",
+   "two": "n = 2,3",
+   "few": "n = 4",
+   "many": "n = 6",
+   "other": ""
+  },
+  "he": {
+   "other": ""
+  },
+  "hi": {
+   "one": "n = 1",
+   "two": "n = 2,3",
+   "few": "n = 4",
+   "many": "n = 6",
+   "other": ""
+  },
+  "hr": {
+   "other": ""
+  },
+  "hsb": {
+   "other": ""
+  },
+  "hu": {
+   "one": "n = 1,5",
+   "other": ""
+  },
+  "hy": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "ia": {
+   "other": ""
+  },
+  "id": {
+   "other": ""
+  },
+  "ie": {
+   "other": ""
+  },
+  "is": {
+   "other": ""
+  },
+  "it": {
+   "many": "n = 11,8,80,800",
+   "other": ""
+  },
+  "ja": {
+   "other": ""
+  },
+  "ka": {
+   "one": "i = 1",
+   "many": "i = 0 or i % 100 = 2..20,40,60,80",
+   "other": ""
+  },
+  "kk": {
+   "many": "n % 10 = 6 or n % 10 = 9 or n % 10 = 0 and n != 0",
+   "other": ""
+  },
+  "km": {
+   "other": ""
+  },
+  "kn": {
+   "other": ""
+  },
+  "ko": {
+   "other": ""
+  },
+  "kok": {
+   "one": "n = 1",
+   "two": "n = 2,3",
+   "few": "n = 4",
+   "other": ""
+  },
+  "kok-Latn": {
+   "one": "n = 1",
+   "two": "n = 2,3",
+   "few": "n = 4",
+   "other": ""
+  },
+  "kw": {
+   "one": "n = 1..4 or n % 100 = 1..4,21..24,41..44,61..64,81..84",
+   "many": "n = 5 or n % 100 = 5",
+   "other": ""
+  },
+  "ky": {
+   "other": ""
+  },
+  "lij": {
+   "many": "n = 11,8,80..89,800..899",
+   "other": ""
+  },
+  "lld": {
+   "many": "n = 11,8,80,800",
+   "other": ""
+  },
+  "lo": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "lt": {
+   "other": ""
+  },
+  "lv": {
+   "other": ""
+  },
+  "mk": {
+   "one": "i % 10 = 1 and i % 100 != 11",
+   "two": "i % 10 = 2 and i % 100 != 12",
+   "many": "i % 10 = 7,8 and i % 100 != 17,18",
+   "other": ""
+  },
+  "ml": {
+   "other": ""
+  },
+  "mn": {
+   "other": ""
+  },
+  "mo": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "mr": {
+   "one": "n = 1",
+   "two": "n = 2,3",
+   "few": "n = 4",
+   "other": ""
+  },
+  "ms": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "my": {
+   "other": ""
+  },
+  "nb": {
+   "other": ""
+  },
+  "ne": {
+   "one": "n = 1..4",
+   "other": ""
+  },
+  "nl": {
+   "other": ""
+  },
+  "no": {
+   "other": ""
+  },
+  "or": {
+   "one": "n = 1,5,7..9",
+   "two": "n = 2,3",
+   "few": "n = 4",
+   "many": "n = 6",
+   "other": ""
+  },
+  "pa": {
+   "other": ""
+  },
+  "pl": {
+   "other": ""
+  },
+  "prg": {
+   "other": ""
+  },
+  "ps": {
+   "other": ""
+  },
+  "pt": {
+   "other": ""
+  },
+  "ro": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "ru": {
+   "other": ""
+  },
+  "sc": {
+   "many": "n = 11,8,80,800",
+   "other": ""
+  },
+  "scn": {
+   "many": "n = 11,8,80..89,800..899",
+   "other": ""
+  },
+  "sd": {
+   "other": ""
+  },
+  "sh": {
+   "other": ""
+  },
+  "si": {
+   "other": ""
+  },
+  "sk": {
+   "other": ""
+  },
+  "sl": {
+   "other": ""
+  },
+  "sq": {
+   "one": "n = 1",
+   "many": "n % 10 = 4 and n % 100 != 14",
+   "other": ""
+  },
+  "sr": {
+   "other": ""
+  },
+  "sv": {
+   "one": "n % 10 = 1,2 and n % 100 != 11,12",
+   "other": ""
+  },
+  "sw": {
+   "other": ""
+  },
+  "ta": {
+   "other": ""
+  },
+  "te": {
+   "other": ""
+  },
+  "tg": {
+   "other": ""
+  },
+  "th": {
+   "other": ""
+  },
+  "tk": {
+   "few": "n % 10 = 6,9 or n = 10",
+   "other": ""
+  },
+  "tl": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "tpi": {
+   "other": ""
+  },
+  "tr": {
+   "other": ""
+  },
+  "uk": {
+   "few": "n % 10 = 3 and n % 100 != 13",
+   "other": ""
+  },
+  "und": {
+   "other": ""
+  },
+  "ur": {
+   "other": ""
+  },
+  "uz": {
+   "other": ""
+  },
+  "vec": {
+   "many": "n = 11,8,80,800",
+   "other": ""
+  },
+  "vi": {
+   "one": "n = 1",
+   "other": ""
+  },
+  "yue": {
+   "other": ""
+  },
+  "zh": {
+   "other": ""
+  },
+  "zu": {
+   "other": ""
+  }
+ },
+ "ranges": {
+  "af": {
+   "one-other": "other",
+   "other-one": "other",
+   "other-other": "other"
+  },
+  "ak": {
+   "one-one": "other",
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "am": {
+   "one-one": "one",
+   "one-other": "other",
+   "other-other": "other"
+  },
+  "an": {
+   "one-other": "other",
+   "other-one": "other",
+   "other-other": "other"
+  },
+  "ar": {
+   "few-few": "few",
+   "few-many": "many",
+   "few-other": "other",
+   "many-few": "few",
+   "many-many": "many",
+   "many-other": "other",
+   "one-few": "few",
+   "one-many": "many",
+   "one-other": "other",
+   "one-two": "other",
+   "other-few": "few",
+   "other-many": "many",
+   "other-one": "other",
+   "other-other": "other",
+   "other-two": "other",
+   "two-few": "few",
+   "two-many": "many",
+   "two-other": "other",
+   "zero-few": "few",
+   "zero-many": "many",
+   "zero-one": "zero",
+   "zero-other": "other",
+   "zero-two": "zero"
+  },
+  "as": {
+   "one-one": "one",
+   "one-other": "other",
+   "other-other": "other"
+  },
+  "az": {
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "be": {
+   "few-few": "few",
+   "few-many": "many",
+   "few-one": "one",
+   "few-other": "other",
+   "many-few": "few",
+   "many-many": "many",
+   "many-one": "one",
+   "many-other": "other",
+   "one-few": "few",
+   "one-many": "many",
+   "one-one": "one",
+   "one-other": "other",
+   "other-few": "few",
+   "other-many": "many",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "bg": {
+   "one-other": "other",
+   "other-one": "other",
+   "other-other": "other"
+  },
+  "bn": {
+   "one-one": "one",
+   "one-other": "other",
+   "other-other": "other"
+  },
+  "bs": {
+   "few-few": "few",
+   "few-one": "one",
+   "few-other": "other",
+   "one-few": "few",
+   "one-one": "one",
+   "one-other": "other",
+   "other-few": "few",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "ca": {
+   "one-other": "other",
+   "other-one": "other",
+   "other-other": "other"
+  },
+  "cs": {
+   "few-few": "few",
+   "few-many": "many",
+   "few-other": "other",
+   "many-few": "few",
+   "many-many": "many",
+   "many-one": "one",
+   "many-other": "other",
+   "one-few": "few",
+   "one-many": "many",
+   "one-other": "other",
+   "other-few": "few",
+   "other-many": "many",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "cy": {
+   "few-many": "many",
+   "few-other": "other",
+   "many-other": "other",
+   "one-few": "few",
+   "one-many": "many",
+   "one-other": "other",
+   "one-two": "two",
+   "other-few": "few",
+   "other-many": "many",
+   "other-one": "one",
+   "other-other": "other",
+   "other-two": "two",
+   "two-few": "few",
+   "two-many": "many",
+   "two-other": "other",
+   "zero-few": "few",
+   "zero-many": "many",
+   "zero-one": "one",
+   "zero-other": "other",
+   "zero-two": "two"
+  },
+  "da": {
+   "one-one": "one",
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "de": {
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "el": {
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "en": {
+   "one-other": "other",
+   "other-one": "other",
+   "other-other": "other"
+  },
+  "es": {
+   "one-other": "other",
+   "other-one": "other",
+   "other-other": "other"
+  },
+  "et": {
+   "one-other": "other",
+   "other-one": "other",
+   "other-other": "other"
+  },
+  "eu": {
+   "one-other": "other",
+   "other-one": "other",
+   "other-other": "other"
+  },
+  "fa": {
+   "one-one": "other",
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "fi": {
+   "one-other": "other",
+   "other-one": "other",
+   "other-other": "other"
+  },
+  "fil": {
+   "one-one": "one",
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "fr": {
+   "one-one": "one",
+   "one-other": "other",
+   "other-other": "other"
+  },
+  "ga": {
+   "few-few": "few",
+   "few-many": "many",
+   "few-other": "other",
+   "many-many": "many",
+   "many-other": "other",
+   "one-few": "few",
+   "one-many": "many",
+   "one-other": "other",
+   "one-two": "two",
+   "other-few": "few",
+   "other-many": "many",
+   "other-one": "one",
+   "other-other": "other",
+   "other-two": "two",
+   "two-few": "few",
+   "two-many": "many",
+   "two-other": "other"
+  },
+  "gl": {
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "gsw": {
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "gu": {
+   "one-one": "one",
+   "one-other": "other",
+   "other-other": "other"
+  },
+  "he": {
+   "one-other": "other",
+   "one-two": "other",
+   "other-one": "other",
+   "other-other": "other",
+   "other-two": "other",
+   "two-other": "other"
+  },
+  "hi": {
+   "one-one": "one",
+   "one-other": "other",
+   "other-other": "other"
+  },
+  "hr": {
+   "few-few": "few",
+   "few-one": "one",
+   "few-other": "other",
+   "one-few": "few",
+   "one-one": "one",
+   "one-other": "other",
+   "other-few": "few",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "hu": {
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "hy": {
+   "one-one": "one",
+   "one-other": "other",
+   "other-other": "other"
+  },
+  "ia": {
+   "one-other": "other",
+   "other-one": "other",
+   "other-other": "other"
+  },
+  "id": {
+   "other-other": "other"
+  },
+  "io": {
+   "one-other": "other",
+   "other-one": "other",
+   "other-other": "other"
+  },
+  "is": {
+   "one-one": "one",
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "it": {
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "ja": {
+   "other-other": "other"
+  },
+  "ka": {
+   "one-other": "one",
+   "other-one": "other",
+   "other-other": "other"
+  },
+  "kk": {
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "km": {
+   "other-other": "other"
+  },
+  "kn": {
+   "one-one": "one",
+   "one-other": "other",
+   "other-other": "other"
+  },
+  "ko": {
+   "other-other": "other"
+  },
+  "ky": {
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "lij": {
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "lo": {
+   "other-other": "other"
+  },
+  "lt": {
+   "few-few": "few",
+   "few-many": "many",
+   "few-one": "one",
+   "few-other": "other",
+   "many-few": "few",
+   "many-many": "many",
+   "many-one": "one",
+   "many-other": "other",
+   "one-few": "few",
+   "one-many": "many",
+   "one-one": "one",
+   "one-other": "other",
+   "other-few": "few",
+   "other-many": "many",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "lv": {
+   "one-one": "one",
+   "one-other": "other",
+   "one-zero": "other",
+   "other-one": "one",
+   "other-other": "other",
+   "other-zero": "other",
+   "zero-one": "one",
+   "zero-other": "other",
+   "zero-zero": "other"
+  },
+  "mk": {
+   "one-one": "other",
+   "one-other": "other",
+   "other-one": "other",
+   "other-other": "other"
+  },
+  "ml": {
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "mn": {
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "mr": {
+   "one-one": "one",
+   "one-other": "other",
+   "other-other": "other"
+  },
+  "ms": {
+   "other-other": "other"
+  },
+  "my": {
+   "other-other": "other"
+  },
+  "nb": {
+   "one-other": "other",
+   "other-one": "other",
+   "other-other": "other"
+  },
+  "ne": {
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "nl": {
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "no": {
+   "one-other": "other",
+   "other-one": "other",
+   "other-other": "other"
+  },
+  "or": {
+   "one-one": "other",
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "pa": {
+   "one-one": "one",
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "pcm": {
+   "one-other": "other",
+   "other-one": "other",
+   "other-other": "other"
+  },
+  "pl": {
+   "few-few": "few",
+   "few-many": "many",
+   "few-other": "other",
+   "many-few": "few",
+   "many-many": "many",
+   "many-one": "one",
+   "many-other": "other",
+   "one-few": "few",
+   "one-many": "many",
+   "one-other": "other",
+   "other-few": "few",
+   "other-many": "many",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "ps": {
+   "one-one": "one",
+   "one-other": "other",
+   "other-other": "other"
+  },
+  "pt": {
+   "one-one": "one",
+   "one-other": "other",
+   "other-other": "other"
+  },
+  "ro": {
+   "few-few": "few",
+   "few-one": "few",
+   "few-other": "other",
+   "one-few": "few",
+   "one-other": "other",
+   "other-few": "few",
+   "other-other": "other"
+  },
+  "ru": {
+   "few-few": "few",
+   "few-many": "many",
+   "few-one": "one",
+   "few-other": "other",
+   "many-few": "few",
+   "many-many": "many",
+   "many-one": "one",
+   "many-other": "other",
+   "one-few": "few",
+   "one-many": "many",
+   "one-one": "one",
+   "one-other": "other",
+   "other-few": "few",
+   "other-many": "many",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "sc": {
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "scn": {
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "sd": {
+   "one-one": "other",
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "si": {
+   "one-one": "one",
+   "one-other": "other",
+   "other-one": "other",
+   "other-other": "other"
+  },
+  "sk": {
+   "few-few": "few",
+   "few-many": "many",
+   "few-other": "other",
+   "many-few": "few",
+   "many-many": "many",
+   "many-one": "one",
+   "many-other": "other",
+   "one-few": "few",
+   "one-many": "many",
+   "one-other": "other",
+   "other-few": "few",
+   "other-many": "many",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "sl": {
+   "few-few": "few",
+   "few-one": "few",
+   "few-other": "other",
+   "few-two": "two",
+   "one-few": "few",
+   "one-one": "few",
+   "one-other": "other",
+   "one-two": "two",
+   "other-few": "few",
+   "other-one": "few",
+   "other-other": "other",
+   "other-two": "two",
+   "two-few": "few",
+   "two-one": "few",
+   "two-other": "other",
+   "two-two": "two"
+  },
+  "sq": {
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "sr": {
+   "few-few": "few",
+   "few-one": "one",
+   "few-other": "other",
+   "one-few": "few",
+   "one-one": "one",
+   "one-other": "other",
+   "other-few": "few",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "sv": {
+   "one-other": "other",
+   "other-one": "other",
+   "other-other": "other"
+  },
+  "sw": {
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "ta": {
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "te": {
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "tg": {
+   "one-one": "other",
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "th": {
+   "other-other": "other"
+  },
+  "tk": {
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "tr": {
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "ug": {
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "uk": {
+   "few-few": "few",
+   "few-many": "many",
+   "few-one": "one",
+   "few-other": "other",
+   "many-few": "few",
+   "many-many": "many",
+   "many-one": "one",
+   "many-other": "other",
+   "one-few": "few",
+   "one-many": "many",
+   "one-one": "one",
+   "one-other": "other",
+   "other-few": "few",
+   "other-many": "many",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "ur": {
+   "one-other": "other",
+   "other-one": "other",
+   "other-other": "other"
+  },
+  "uz": {
+   "one-other": "other",
+   "other-one": "one",
+   "other-other": "other"
+  },
+  "vi": {
+   "one-other": "other",
+   "other-one": "other",
+   "other-other": "other"
+  },
+  "yue": {
+   "other-other": "other"
+  },
+  "zh": {
+   "other-other": "other"
+  },
+  "zu": {
+   "one-one": "one",
+   "one-other": "other",
+   "other-other": "other"
+  }
+ },
+ "samples": {
+  "cardinal": {
+   "af": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ak": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0, 1.0, 0.00, 1.00, 0.000, 1.000, 0.0000, 1.0000"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.1~0.9, 1.1~1.7, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "am": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0~1.0, 0.00~0.04"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "1.1~2.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "an": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ar": {
+    "zero": {
+     "integer": "0",
+     "decimal": "0.0, 0.00, 0.000, 0.0000"
+    },
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "two": {
+     "integer": "2",
+     "decimal": "2.0, 2.00, 2.000, 2.0000"
+    },
+    "few": {
+     "integer": "3~10, 103~110, 1003, …",
+     "decimal": "3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 103.0, 1003.0, …"
+    },
+    "many": {
+     "integer": "11~26, 111, 1011, …",
+     "decimal": "11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 111.0, 1011.0, …"
+    },
+    "other": {
+     "integer": "100~102, 200~202, 300~302, 400~402, 500~502, 600, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.1~0.9, 1.1~1.7, 10.1, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ars": {
+    "zero": {
+     "integer": "0",
+     "decimal": "0.0, 0.00, 0.000, 0.0000"
+    },
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "two": {
+     "integer": "2",
+     "decimal": "2.0, 2.00, 2.000, 2.0000"
+    },
+    "few": {
+     "integer": "3~10, 103~110, 1003, …",
+     "decimal": "3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 103.0, 1003.0, …"
+    },
+    "many": {
+     "integer": "11~26, 111, 1011, …",
+     "decimal": "11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 111.0, 1011.0, …"
+    },
+    "other": {
+     "integer": "100~102, 200~202, 300~302, 400~402, 500~502, 600, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.1~0.9, 1.1~1.7, 10.1, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "as": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0~1.0, 0.00~0.04"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "1.1~2.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "asa": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ast": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "az": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "bal": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "be": {
+    "one": {
+     "integer": "1, 21, 31, 41, 51, 61, 71, 81, 101, 1001, …",
+     "decimal": "1.0, 21.0, 31.0, 41.0, 51.0, 61.0, 71.0, 81.0, 101.0, 1001.0, …"
+    },
+    "few": {
+     "integer": "2~4, 22~24, 32~34, 42~44, 52~54, 62, 102, 1002, …",
+     "decimal": "2.0, 3.0, 4.0, 22.0, 23.0, 24.0, 32.0, 33.0, 102.0, 1002.0, …"
+    },
+    "many": {
+     "integer": "0, 5~19, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    },
+    "other": {
+     "integer": "",
+     "decimal": "0.1~0.9, 1.1~1.7, 10.1, 100.1, 1000.1, …"
+    }
+   },
+   "bem": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "bez": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "bg": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "bho": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0, 1.0, 0.00, 1.00, 0.000, 1.000, 0.0000, 1.0000"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.1~0.9, 1.1~1.7, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "blo": {
+    "zero": {
+     "integer": "0",
+     "decimal": "0.0, 0.00, 0.000, 0.0000"
+    },
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.1~0.9, 1.1~1.7, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "bm": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "bn": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0~1.0, 0.00~0.04"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "1.1~2.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "bo": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "br": {
+    "one": {
+     "integer": "1, 21, 31, 41, 51, 61, 81, 101, 1001, …",
+     "decimal": "1.0, 21.0, 31.0, 41.0, 51.0, 61.0, 81.0, 101.0, 1001.0, …"
+    },
+    "two": {
+     "integer": "2, 22, 32, 42, 52, 62, 82, 102, 1002, …",
+     "decimal": "2.0, 22.0, 32.0, 42.0, 52.0, 62.0, 82.0, 102.0, 1002.0, …"
+    },
+    "few": {
+     "integer": "3, 4, 9, 23, 24, 29, 33, 34, 39, 43, 44, 49, 103, 1003, …",
+     "decimal": "3.0, 4.0, 9.0, 23.0, 24.0, 29.0, 33.0, 34.0, 103.0, 1003.0, …"
+    },
+    "many": {
+     "integer": "1000000, …",
+     "decimal": "1000000.0, 1000000.00, 1000000.000, 1000000.0000, …"
+    },
+    "other": {
+     "integer": "0, 5~8, 10~20, 100, 1000, 10000, 100000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, …"
+    }
+   },
+   "brx": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "bs": {
+    "one": {
+     "integer": "1, 21, 31, 41, 51, 61, 71, 81, 101, 1001, …",
+     "decimal": "0.1, 1.1, 2.1, 3.1, 4.1, 5.1, 6.1, 7.1, 10.1, 100.1, 1000.1, …"
+    },
+    "few": {
+     "integer": "2~4, 22~24, 32~34, 42~44, 52~54, 62, 102, 1002, …",
+     "decimal": "0.2~0.4, 1.2~1.4, 2.2~2.4, 3.2~3.4, 4.2~4.4, 5.2, 10.2, 100.2, 1000.2, …"
+    },
+    "other": {
+     "integer": "0, 5~19, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0, 0.5~1.0, 1.5~2.0, 2.5~2.7, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ca": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "many": {
+     "integer": "1000000, 1c6, 2c6, 3c6, 4c6, 5c6, 6c6, …",
+     "decimal": "1.0000001c6, 1.1c6, 2.0000001c6, 2.1c6, 3.0000001c6, 3.1c6, …"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1c3, 2c3, 3c3, 4c3, 5c3, 6c3, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, 1.0001c3, 1.1c3, 2.0001c3, 2.1c3, 3.0001c3, 3.1c3, …"
+    }
+   },
+   "ce": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ceb": {
+    "one": {
+     "integer": "0~3, 5, 7, 8, 10~13, 15, 17, 18, 20, 21, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.3, 0.5, 0.7, 0.8, 1.0~1.3, 1.5, 1.7, 1.8, 2.0, 2.1, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    },
+    "other": {
+     "integer": "4, 6, 9, 14, 16, 19, 24, 26, 104, 1004, …",
+     "decimal": "0.4, 0.6, 0.9, 1.4, 1.6, 1.9, 2.4, 2.6, 10.4, 100.4, 1000.4, …"
+    }
+   },
+   "cgg": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "chr": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ckb": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "cs": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "few": {
+     "integer": "2~4",
+     "decimal": ""
+    },
+    "many": {
+     "integer": "",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    },
+    "other": {
+     "integer": "0, 5~19, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "csw": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0, 1.0, 0.00, 1.00, 0.000, 1.000, 0.0000, 1.0000"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.1~0.9, 1.1~1.7, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "cv": {
+    "zero": {
+     "integer": "0",
+     "decimal": "0.0, 0.00, 0.000, 0.0000"
+    },
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.1~0.9, 1.1~1.7, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "cy": {
+    "zero": {
+     "integer": "0",
+     "decimal": "0.0, 0.00, 0.000, 0.0000"
+    },
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "two": {
+     "integer": "2",
+     "decimal": "2.0, 2.00, 2.000, 2.0000"
+    },
+    "few": {
+     "integer": "3",
+     "decimal": "3.0, 3.00, 3.000, 3.0000"
+    },
+    "many": {
+     "integer": "6",
+     "decimal": "6.0, 6.00, 6.000, 6.0000"
+    },
+    "other": {
+     "integer": "4, 5, 7~20, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.1~0.9, 1.1~1.7, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "da": {
+    "one": {
+     "integer": "1",
+     "decimal": "0.1~1.6"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0, 2.0~3.4, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "de": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "doi": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0~1.0, 0.00~0.04"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "1.1~2.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "dsb": {
+    "one": {
+     "integer": "1, 101, 201, 301, 401, 501, 601, 701, 1001, …",
+     "decimal": "0.1, 1.1, 2.1, 3.1, 4.1, 5.1, 6.1, 7.1, 10.1, 100.1, 1000.1, …"
+    },
+    "two": {
+     "integer": "2, 102, 202, 302, 402, 502, 602, 702, 1002, …",
+     "decimal": "0.2, 1.2, 2.2, 3.2, 4.2, 5.2, 6.2, 7.2, 10.2, 100.2, 1000.2, …"
+    },
+    "few": {
+     "integer": "3, 4, 103, 104, 203, 204, 303, 304, 403, 404, 503, 504, 603, 604, 703, 704, 1003, …",
+     "decimal": "0.3, 0.4, 1.3, 1.4, 2.3, 2.4, 3.3, 3.4, 4.3, 4.4, 5.3, 5.4, 6.3, 6.4, 7.3, 7.4, 10.3, 100.3, 1000.3, …"
+    },
+    "other": {
+     "integer": "0, 5~19, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0, 0.5~1.0, 1.5~2.0, 2.5~2.7, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "dv": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "dz": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ee": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "el": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "en": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "eo": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "es": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "many": {
+     "integer": "1000000, 1c6, 2c6, 3c6, 4c6, 5c6, 6c6, …",
+     "decimal": "1.0000001c6, 1.1c6, 2.0000001c6, 2.1c6, 3.0000001c6, 3.1c6, …"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1c3, 2c3, 3c3, 4c3, 5c3, 6c3, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, 1.0001c3, 1.1c3, 2.0001c3, 2.1c3, 3.0001c3, 3.1c3, …"
+    }
+   },
+   "et": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "eu": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "fa": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0~1.0, 0.00~0.04"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "1.1~2.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ff": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0~1.5"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "2.0~3.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "fi": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "fil": {
+    "one": {
+     "integer": "0~3, 5, 7, 8, 10~13, 15, 17, 18, 20, 21, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.3, 0.5, 0.7, 0.8, 1.0~1.3, 1.5, 1.7, 1.8, 2.0, 2.1, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    },
+    "other": {
+     "integer": "4, 6, 9, 14, 16, 19, 24, 26, 104, 1004, …",
+     "decimal": "0.4, 0.6, 0.9, 1.4, 1.6, 1.9, 2.4, 2.6, 10.4, 100.4, 1000.4, …"
+    }
+   },
+   "fo": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "fr": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0~1.5"
+    },
+    "many": {
+     "integer": "1000000, 1c6, 2c6, 3c6, 4c6, 5c6, 6c6, …",
+     "decimal": "1.0000001c6, 1.1c6, 2.0000001c6, 2.1c6, 3.0000001c6, 3.1c6, …"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1c3, 2c3, 3c3, 4c3, 5c3, 6c3, …",
+     "decimal": "2.0~3.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, 1.0001c3, 1.1c3, 2.0001c3, 2.1c3, 3.0001c3, 3.1c3, …"
+    }
+   },
+   "fur": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "fy": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ga": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "two": {
+     "integer": "2",
+     "decimal": "2.0, 2.00, 2.000, 2.0000"
+    },
+    "few": {
+     "integer": "3~6",
+     "decimal": "3.0, 4.0, 5.0, 6.0, 3.00, 4.00, 5.00, 6.00, 3.000, 4.000, 5.000, 6.000, 3.0000, 4.0000, 5.0000, 6.0000"
+    },
+    "many": {
+     "integer": "7~10",
+     "decimal": "7.0, 8.0, 9.0, 10.0, 7.00, 8.00, 9.00, 10.00, 7.000, 8.000, 9.000, 10.000, 7.0000, 8.0000, 9.0000, 10.0000"
+    },
+    "other": {
+     "integer": "0, 11~25, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.1, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "gd": {
+    "one": {
+     "integer": "1, 11",
+     "decimal": "1.0, 11.0, 1.00, 11.00, 1.000, 11.000, 1.0000"
+    },
+    "two": {
+     "integer": "2, 12",
+     "decimal": "2.0, 12.0, 2.00, 12.00, 2.000, 12.000, 2.0000"
+    },
+    "few": {
+     "integer": "3~10, 13~19",
+     "decimal": "3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 3.00"
+    },
+    "other": {
+     "integer": "0, 20~34, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.1, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "gl": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "many": {
+     "integer": "1000000, 1c6, 2c6, 3c6, 4c6, 5c6, 6c6, …",
+     "decimal": "1.0000001c6, 1.1c6, 2.0000001c6, 2.1c6, 3.0000001c6, 3.1c6, …"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1c3, 2c3, 3c3, 4c3, 5c3, 6c3, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, 1.0001c3, 1.1c3, 2.0001c3, 2.1c3, 3.0001c3, 3.1c3, …"
+    }
+   },
+   "gsw": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "gu": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0~1.0, 0.00~0.04"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "1.1~2.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "guw": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0, 1.0, 0.00, 1.00, 0.000, 1.000, 0.0000, 1.0000"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.1~0.9, 1.1~1.7, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "gv": {
+    "one": {
+     "integer": "1, 11, 21, 31, 41, 51, 61, 71, 101, 1001, …",
+     "decimal": ""
+    },
+    "two": {
+     "integer": "2, 12, 22, 32, 42, 52, 62, 72, 102, 1002, …",
+     "decimal": ""
+    },
+    "few": {
+     "integer": "0, 20, 40, 60, 80, 100, 120, 140, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    },
+    "many": {
+     "integer": "",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    },
+    "other": {
+     "integer": "3~10, 13~19, 23, 103, 1003, …",
+     "decimal": ""
+    }
+   },
+   "ha": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "haw": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "he": {
+    "one": {
+     "integer": "1",
+     "decimal": "0.0~0.9, 0.00~0.05"
+    },
+    "two": {
+     "integer": "2",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 3~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "1.0~2.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "hi": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0~1.0, 0.00~0.04"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "1.1~2.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "hnj": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "hr": {
+    "one": {
+     "integer": "1, 21, 31, 41, 51, 61, 71, 81, 101, 1001, …",
+     "decimal": "0.1, 1.1, 2.1, 3.1, 4.1, 5.1, 6.1, 7.1, 10.1, 100.1, 1000.1, …"
+    },
+    "few": {
+     "integer": "2~4, 22~24, 32~34, 42~44, 52~54, 62, 102, 1002, …",
+     "decimal": "0.2~0.4, 1.2~1.4, 2.2~2.4, 3.2~3.4, 4.2~4.4, 5.2, 10.2, 100.2, 1000.2, …"
+    },
+    "other": {
+     "integer": "0, 5~19, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0, 0.5~1.0, 1.5~2.0, 2.5~2.7, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "hsb": {
+    "one": {
+     "integer": "1, 101, 201, 301, 401, 501, 601, 701, 1001, …",
+     "decimal": "0.1, 1.1, 2.1, 3.1, 4.1, 5.1, 6.1, 7.1, 10.1, 100.1, 1000.1, …"
+    },
+    "two": {
+     "integer": "2, 102, 202, 302, 402, 502, 602, 702, 1002, …",
+     "decimal": "0.2, 1.2, 2.2, 3.2, 4.2, 5.2, 6.2, 7.2, 10.2, 100.2, 1000.2, …"
+    },
+    "few": {
+     "integer": "3, 4, 103, 104, 203, 204, 303, 304, 403, 404, 503, 504, 603, 604, 703, 704, 1003, …",
+     "decimal": "0.3, 0.4, 1.3, 1.4, 2.3, 2.4, 3.3, 3.4, 4.3, 4.4, 5.3, 5.4, 6.3, 6.4, 7.3, 7.4, 10.3, 100.3, 1000.3, …"
+    },
+    "other": {
+     "integer": "0, 5~19, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0, 0.5~1.0, 1.5~2.0, 2.5~2.7, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "hu": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "hy": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0~1.5"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "2.0~3.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ia": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "id": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ie": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ig": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ii": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "io": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "is": {
+    "one": {
+     "integer": "1, 21, 31, 41, 51, 61, 71, 81, 101, 1001, …",
+     "decimal": "0.1, 1.0, 1.1, 2.1, 3.1, 4.1, 5.1, 6.1, 7.1, 10.1, 100.1, 1000.1, …"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0, 0.2~0.9, 1.2~1.8, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "it": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "many": {
+     "integer": "1000000, 1c6, 2c6, 3c6, 4c6, 5c6, 6c6, …",
+     "decimal": "1.0000001c6, 1.1c6, 2.0000001c6, 2.1c6, 3.0000001c6, 3.1c6, …"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1c3, 2c3, 3c3, 4c3, 5c3, 6c3, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, 1.0001c3, 1.1c3, 2.0001c3, 2.1c3, 3.0001c3, 3.1c3, …"
+    }
+   },
+   "iu": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "two": {
+     "integer": "2",
+     "decimal": "2.0, 2.00, 2.000, 2.0000"
+    },
+    "other": {
+     "integer": "0, 3~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ja": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "jbo": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "jgo": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "jmc": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "jv": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "jw": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ka": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "kab": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0~1.5"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "2.0~3.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "kaj": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "kcg": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "kde": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "kea": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "kk": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "kkj": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "kl": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "km": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "kn": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0~1.0, 0.00~0.04"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "1.1~2.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ko": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "kok": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0~1.0, 0.00~0.04"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "1.1~2.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "kok-Latn": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0~1.0, 0.00~0.04"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "1.1~2.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ks": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ksb": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ksh": {
+    "zero": {
+     "integer": "0",
+     "decimal": "0.0, 0.00, 0.000, 0.0000"
+    },
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.1~0.9, 1.1~1.7, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ku": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "kw": {
+    "zero": {
+     "integer": "0",
+     "decimal": "0.0, 0.00, 0.000, 0.0000"
+    },
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "two": {
+     "integer": "2, 22, 42, 62, 82, 102, 122, 142, 1000, 10000, 100000, …",
+     "decimal": "2.0, 22.0, 42.0, 62.0, 82.0, 102.0, 122.0, 142.0, 1000.0, 10000.0, 100000.0, …"
+    },
+    "few": {
+     "integer": "3, 23, 43, 63, 83, 103, 123, 143, 1003, …",
+     "decimal": "3.0, 23.0, 43.0, 63.0, 83.0, 103.0, 123.0, 143.0, 1003.0, …"
+    },
+    "many": {
+     "integer": "21, 41, 61, 81, 101, 121, 141, 161, 1001, …",
+     "decimal": "21.0, 41.0, 61.0, 81.0, 101.0, 121.0, 141.0, 161.0, 1001.0, …"
+    },
+    "other": {
+     "integer": "4~19, 100, 1004, 1000000, …",
+     "decimal": "0.1~0.9, 1.1~1.7, 10.0, 100.0, 1000.1, 1000000.0, …"
+    }
+   },
+   "ky": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "lag": {
+    "zero": {
+     "integer": "0",
+     "decimal": "0.0, 0.00, 0.000, 0.0000"
+    },
+    "one": {
+     "integer": "1",
+     "decimal": "0.1~1.6"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "2.0~3.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "lb": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "lg": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "lij": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "lkt": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "lld": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "many": {
+     "integer": "1000000, 1c6, 2c6, 3c6, 4c6, 5c6, 6c6, …",
+     "decimal": "1.0000001c6, 1.1c6, 2.0000001c6, 2.1c6, 3.0000001c6, 3.1c6, …"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1c3, 2c3, 3c3, 4c3, 5c3, 6c3, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, 1.0001c3, 1.1c3, 2.0001c3, 2.1c3, 3.0001c3, 3.1c3, …"
+    }
+   },
+   "ln": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0, 1.0, 0.00, 1.00, 0.000, 1.000, 0.0000, 1.0000"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.1~0.9, 1.1~1.7, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "lo": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "lt": {
+    "one": {
+     "integer": "1, 21, 31, 41, 51, 61, 71, 81, 101, 1001, …",
+     "decimal": "1.0, 21.0, 31.0, 41.0, 51.0, 61.0, 71.0, 81.0, 101.0, 1001.0, …"
+    },
+    "few": {
+     "integer": "2~9, 22~29, 102, 1002, …",
+     "decimal": "2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 22.0, 102.0, 1002.0, …"
+    },
+    "many": {
+     "integer": "",
+     "decimal": "0.1~0.9, 1.1~1.7, 10.1, 100.1, 1000.1, …"
+    },
+    "other": {
+     "integer": "0, 10~20, 30, 40, 50, 60, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "lv": {
+    "zero": {
+     "integer": "0, 10~20, 30, 40, 50, 60, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    },
+    "one": {
+     "integer": "1, 21, 31, 41, 51, 61, 71, 81, 101, 1001, …",
+     "decimal": "0.1, 1.0, 1.1, 2.1, 3.1, 4.1, 5.1, 6.1, 7.1, 10.1, 100.1, 1000.1, …"
+    },
+    "other": {
+     "integer": "2~9, 22~29, 102, 1002, …",
+     "decimal": "0.2~0.9, 1.2~1.9, 10.2, 100.2, 1000.2, …"
+    }
+   },
+   "mas": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "mg": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0, 1.0, 0.00, 1.00, 0.000, 1.000, 0.0000, 1.0000"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.1~0.9, 1.1~1.7, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "mgo": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "mk": {
+    "one": {
+     "integer": "1, 21, 31, 41, 51, 61, 71, 81, 101, 1001, …",
+     "decimal": "0.1, 1.1, 2.1, 3.1, 4.1, 5.1, 6.1, 7.1, 10.1, 100.1, 1000.1, …"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0, 0.2~1.0, 1.2~1.7, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ml": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "mn": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "mo": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "few": {
+     "integer": "0, 2~16, 101, 1001, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    },
+    "other": {
+     "integer": "20~35, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "mr": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ms": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "mt": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "two": {
+     "integer": "2",
+     "decimal": "2.0, 2.00, 2.000, 2.0000"
+    },
+    "few": {
+     "integer": "0, 3~10, 103~109, 1003, …",
+     "decimal": "0.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 103.0, 1003.0, …"
+    },
+    "many": {
+     "integer": "11~19, 111~117, 1011, …",
+     "decimal": "11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 111.0, 1011.0, …"
+    },
+    "other": {
+     "integer": "20~35, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.1~0.9, 1.1~1.7, 10.1, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "my": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "nah": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "naq": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "two": {
+     "integer": "2",
+     "decimal": "2.0, 2.00, 2.000, 2.0000"
+    },
+    "other": {
+     "integer": "0, 3~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "nb": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "nd": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ne": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "nl": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "nn": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "nnh": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "no": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "nqo": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "nr": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "nso": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0, 1.0, 0.00, 1.00, 0.000, 1.000, 0.0000, 1.0000"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.1~0.9, 1.1~1.7, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ny": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "nyn": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "om": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "or": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "os": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "osa": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "pa": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0, 1.0, 0.00, 1.00, 0.000, 1.000, 0.0000, 1.0000"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.1~0.9, 1.1~1.7, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "pap": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "pcm": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0~1.0, 0.00~0.04"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "1.1~2.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "pl": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "few": {
+     "integer": "2~4, 22~24, 32~34, 42~44, 52~54, 62, 102, 1002, …",
+     "decimal": ""
+    },
+    "many": {
+     "integer": "0, 5~19, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "prg": {
+    "zero": {
+     "integer": "0, 10~20, 30, 40, 50, 60, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    },
+    "one": {
+     "integer": "1, 21, 31, 41, 51, 61, 71, 81, 101, 1001, …",
+     "decimal": "0.1, 1.0, 1.1, 2.1, 3.1, 4.1, 5.1, 6.1, 7.1, 10.1, 100.1, 1000.1, …"
+    },
+    "other": {
+     "integer": "2~9, 22~29, 102, 1002, …",
+     "decimal": "0.2~0.9, 1.2~1.9, 10.2, 100.2, 1000.2, …"
+    }
+   },
+   "ps": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "pt": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0~1.5"
+    },
+    "many": {
+     "integer": "1000000, 1c6, 2c6, 3c6, 4c6, 5c6, 6c6, …",
+     "decimal": "1.0000001c6, 1.1c6, 2.0000001c6, 2.1c6, 3.0000001c6, 3.1c6, …"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1c3, 2c3, 3c3, 4c3, 5c3, 6c3, …",
+     "decimal": "2.0~3.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, 1.0001c3, 1.1c3, 2.0001c3, 2.1c3, 3.0001c3, 3.1c3, …"
+    }
+   },
+   "pt-PT": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "many": {
+     "integer": "1000000, 1c6, 2c6, 3c6, 4c6, 5c6, 6c6, …",
+     "decimal": "1.0000001c6, 1.1c6, 2.0000001c6, 2.1c6, 3.0000001c6, 3.1c6, …"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1c3, 2c3, 3c3, 4c3, 5c3, 6c3, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, 1.0001c3, 1.1c3, 2.0001c3, 2.1c3, 3.0001c3, 3.1c3, …"
+    }
+   },
+   "rm": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ro": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "few": {
+     "integer": "0, 2~16, 101, 1001, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    },
+    "other": {
+     "integer": "20~35, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "rof": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ru": {
+    "one": {
+     "integer": "1, 21, 31, 41, 51, 61, 71, 81, 101, 1001, …",
+     "decimal": ""
+    },
+    "few": {
+     "integer": "2~4, 22~24, 32~34, 42~44, 52~54, 62, 102, 1002, …",
+     "decimal": ""
+    },
+    "many": {
+     "integer": "0, 5~19, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "rwk": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "sah": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "saq": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "sat": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "two": {
+     "integer": "2",
+     "decimal": "2.0, 2.00, 2.000, 2.0000"
+    },
+    "other": {
+     "integer": "0, 3~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "sc": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "scn": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "many": {
+     "integer": "1000000, 1c6, 2c6, 3c6, 4c6, 5c6, 6c6, …",
+     "decimal": "1.0000001c6, 1.1c6, 2.0000001c6, 2.1c6, 3.0000001c6, 3.1c6, …"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1c3, 2c3, 3c3, 4c3, 5c3, 6c3, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, 1.0001c3, 1.1c3, 2.0001c3, 2.1c3, 3.0001c3, 3.1c3, …"
+    }
+   },
+   "sd": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "sdh": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "se": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "two": {
+     "integer": "2",
+     "decimal": "2.0, 2.00, 2.000, 2.0000"
+    },
+    "other": {
+     "integer": "0, 3~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "seh": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ses": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "sg": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "sgs": {
+    "one": {
+     "integer": "1, 21, 31, 41, 51, 61, 71, 81, 101, 1001, …",
+     "decimal": "1.0, 21.0, 31.0, 41.0, 51.0, 61.0, 71.0, 81.0, 101.0, 1001.0, …"
+    },
+    "two": {
+     "integer": "2",
+     "decimal": "2.0, 2.00, 2.000, 2.0000"
+    },
+    "few": {
+     "integer": "3~9, 22~29, 32, 102, 1002, …",
+     "decimal": "3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 22.0, 102.0, 1002.0, …"
+    },
+    "many": {
+     "integer": "",
+     "decimal": "0.1~0.9, 1.1~1.7, 10.1, 100.1, 1000.1, …"
+    },
+    "other": {
+     "integer": "0, 10~20, 30, 40, 50, 60, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "sh": {
+    "one": {
+     "integer": "1, 21, 31, 41, 51, 61, 71, 81, 101, 1001, …",
+     "decimal": "0.1, 1.1, 2.1, 3.1, 4.1, 5.1, 6.1, 7.1, 10.1, 100.1, 1000.1, …"
+    },
+    "few": {
+     "integer": "2~4, 22~24, 32~34, 42~44, 52~54, 62, 102, 1002, …",
+     "decimal": "0.2~0.4, 1.2~1.4, 2.2~2.4, 3.2~3.4, 4.2~4.4, 5.2, 10.2, 100.2, 1000.2, …"
+    },
+    "other": {
+     "integer": "0, 5~19, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0, 0.5~1.0, 1.5~2.0, 2.5~2.7, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "shi": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0~1.0, 0.00~0.04"
+    },
+    "few": {
+     "integer": "2~10",
+     "decimal": "2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 2.00, 3.00, 4.00, 5.00, 6.00, 7.00, 8.00"
+    },
+    "other": {
+     "integer": "11~26, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "1.1~1.9, 2.1~2.7, 10.1, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "si": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0, 0.1, 1.0, 0.00, 0.01, 1.00, 0.000, 0.001, 1.000, 0.0000, 0.0001, 1.0000"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.2~0.9, 1.1~1.8, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "sk": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "few": {
+     "integer": "2~4",
+     "decimal": ""
+    },
+    "many": {
+     "integer": "",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    },
+    "other": {
+     "integer": "0, 5~19, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "sl": {
+    "one": {
+     "integer": "1, 101, 201, 301, 401, 501, 601, 701, 1001, …",
+     "decimal": ""
+    },
+    "two": {
+     "integer": "2, 102, 202, 302, 402, 502, 602, 702, 1002, …",
+     "decimal": ""
+    },
+    "few": {
+     "integer": "3, 4, 103, 104, 203, 204, 303, 304, 403, 404, 503, 504, 603, 604, 703, 704, 1003, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    },
+    "other": {
+     "integer": "0, 5~19, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "sma": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "two": {
+     "integer": "2",
+     "decimal": "2.0, 2.00, 2.000, 2.0000"
+    },
+    "other": {
+     "integer": "0, 3~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "smi": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "two": {
+     "integer": "2",
+     "decimal": "2.0, 2.00, 2.000, 2.0000"
+    },
+    "other": {
+     "integer": "0, 3~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "smj": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "two": {
+     "integer": "2",
+     "decimal": "2.0, 2.00, 2.000, 2.0000"
+    },
+    "other": {
+     "integer": "0, 3~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "smn": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "two": {
+     "integer": "2",
+     "decimal": "2.0, 2.00, 2.000, 2.0000"
+    },
+    "other": {
+     "integer": "0, 3~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "sms": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "two": {
+     "integer": "2",
+     "decimal": "2.0, 2.00, 2.000, 2.0000"
+    },
+    "other": {
+     "integer": "0, 3~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "sn": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "so": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "sq": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "sr": {
+    "one": {
+     "integer": "1, 21, 31, 41, 51, 61, 71, 81, 101, 1001, …",
+     "decimal": "0.1, 1.1, 2.1, 3.1, 4.1, 5.1, 6.1, 7.1, 10.1, 100.1, 1000.1, …"
+    },
+    "few": {
+     "integer": "2~4, 22~24, 32~34, 42~44, 52~54, 62, 102, 1002, …",
+     "decimal": "0.2~0.4, 1.2~1.4, 2.2~2.4, 3.2~3.4, 4.2~4.4, 5.2, 10.2, 100.2, 1000.2, …"
+    },
+    "other": {
+     "integer": "0, 5~19, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0, 0.5~1.0, 1.5~2.0, 2.5~2.7, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ss": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ssy": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "st": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "su": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "sv": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "sw": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "syr": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ta": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "te": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "teo": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "tg": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0~1.0, 0.00~0.04"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "1.1~2.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "th": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ti": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0, 1.0, 0.00, 1.00, 0.000, 1.000, 0.0000, 1.0000"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.1~0.9, 1.1~1.7, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "tig": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "tk": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "tl": {
+    "one": {
+     "integer": "0~3, 5, 7, 8, 10~13, 15, 17, 18, 20, 21, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.3, 0.5, 0.7, 0.8, 1.0~1.3, 1.5, 1.7, 1.8, 2.0, 2.1, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    },
+    "other": {
+     "integer": "4, 6, 9, 14, 16, 19, 24, 26, 104, 1004, …",
+     "decimal": "0.4, 0.6, 0.9, 1.4, 1.6, 1.9, 2.4, 2.6, 10.4, 100.4, 1000.4, …"
+    }
+   },
+   "tn": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "to": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "tpi": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "tr": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ts": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "tzm": {
+    "one": {
+     "integer": "0, 1, 11~24",
+     "decimal": "0.0, 1.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0, 21.0, 22.0, 23.0, 24.0"
+    },
+    "other": {
+     "integer": "2~10, 100~106, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.1~0.9, 1.1~1.7, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ug": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "uk": {
+    "one": {
+     "integer": "1, 21, 31, 41, 51, 61, 71, 81, 101, 1001, …",
+     "decimal": ""
+    },
+    "few": {
+     "integer": "2~4, 22~24, 32~34, 42~44, 52~54, 62, 102, 1002, …",
+     "decimal": ""
+    },
+    "many": {
+     "integer": "0, 5~19, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "und": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ur": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "uz": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "ve": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "vec": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "many": {
+     "integer": "1000000, 1c6, 2c6, 3c6, 4c6, 5c6, 6c6, …",
+     "decimal": "1.0000001c6, 1.1c6, 2.0000001c6, 2.1c6, 3.0000001c6, 3.1c6, …"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1c3, 2c3, 3c3, 4c3, 5c3, 6c3, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, 1.0001c3, 1.1c3, 2.0001c3, 2.1c3, 3.0001c3, 3.1c3, …"
+    }
+   },
+   "vi": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0~1.0, 0.00~0.04"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "1.1~2.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "vo": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "vun": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "wa": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0, 1.0, 0.00, 1.00, 0.000, 1.000, 0.0000, 1.0000"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.1~0.9, 1.1~1.7, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "wae": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "wo": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "xh": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "xog": {
+    "one": {
+     "integer": "1",
+     "decimal": "1.0, 1.00, 1.000, 1.0000"
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~0.9, 1.1~1.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "yi": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "yo": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "yue": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "zh": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "0.0~1.5, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   },
+   "zu": {
+    "one": {
+     "integer": "0, 1",
+     "decimal": "0.0~1.0, 0.00~0.04"
+    },
+    "other": {
+     "integer": "2~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": "1.1~2.6, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, …"
+    }
+   }
+  },
+  "ordinal": {
+   "af": {
+    "few": {
+     "integer": "2~17, 102, 1002, …",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 1, 20~33, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "am": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "an": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "ar": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "as": {
+    "one": {
+     "integer": "1, 5, 7~10",
+     "decimal": ""
+    },
+    "two": {
+     "integer": "2, 3",
+     "decimal": ""
+    },
+    "few": {
+     "integer": "4",
+     "decimal": ""
+    },
+    "many": {
+     "integer": "6",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 11~25, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "ast": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "az": {
+    "one": {
+     "integer": "1, 2, 5, 7, 8, 11, 12, 15, 17, 18, 20~22, 25, 101, 1001, …",
+     "decimal": ""
+    },
+    "few": {
+     "integer": "3, 4, 13, 14, 23, 24, 33, 34, 43, 44, 53, 54, 63, 64, 73, 74, 100, 1003, …",
+     "decimal": ""
+    },
+    "many": {
+     "integer": "0, 6, 16, 26, 36, 40, 46, 56, 106, 1006, …",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "9, 10, 19, 29, 30, 39, 49, 59, 69, 79, 109, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "bal": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "be": {
+    "few": {
+     "integer": "2, 3, 22, 23, 32, 33, 42, 43, 52, 53, 62, 63, 72, 73, 82, 83, 102, 1002, …",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 1, 4~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "bg": {
+    "one": {
+     "integer": "1, 21, 31, 41, 51, 61, 71, 81, 101, 1001, …",
+     "decimal": ""
+    },
+    "two": {
+     "integer": "2, 22, 32, 42, 52, 62, 72, 82, 102, 1002, …",
+     "decimal": ""
+    },
+    "few": {
+     "integer": "3, 4, 23, 24, 33, 34, 43, 44, 53, 54, 63, 64, 73, 74, 83, 84, 103, 1003, …",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 5~19, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "blo": {
+    "zero": {
+     "integer": "0",
+     "decimal": ""
+    },
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "few": {
+     "integer": "2~6",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "7~22, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "bn": {
+    "one": {
+     "integer": "1, 5, 7~10",
+     "decimal": ""
+    },
+    "two": {
+     "integer": "2, 3",
+     "decimal": ""
+    },
+    "few": {
+     "integer": "4",
+     "decimal": ""
+    },
+    "many": {
+     "integer": "6",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 11~25, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "bs": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "ca": {
+    "one": {
+     "integer": "1, 3",
+     "decimal": ""
+    },
+    "two": {
+     "integer": "2",
+     "decimal": ""
+    },
+    "few": {
+     "integer": "4",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 5~19, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "ce": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "cs": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "cv": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "cy": {
+    "zero": {
+     "integer": "0, 7~9",
+     "decimal": ""
+    },
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "two": {
+     "integer": "2",
+     "decimal": ""
+    },
+    "few": {
+     "integer": "3, 4",
+     "decimal": ""
+    },
+    "many": {
+     "integer": "5, 6",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "10~25, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "da": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "de": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "dsb": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "el": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "en": {
+    "one": {
+     "integer": "1, 21, 31, 41, 51, 61, 71, 81, 101, 1001, …",
+     "decimal": ""
+    },
+    "two": {
+     "integer": "2, 22, 32, 42, 52, 62, 72, 82, 102, 1002, …",
+     "decimal": ""
+    },
+    "few": {
+     "integer": "3, 23, 33, 43, 53, 63, 73, 83, 103, 1003, …",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 4~18, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "es": {
+    "one": {
+     "integer": "1, 3, 13, 21, 23, 31, 33, 41, 101, 1001, …",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 2, 4~12, 14~18, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "et": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "eu": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "fa": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "fi": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "fil": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "fr": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "fy": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "ga": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "gd": {
+    "one": {
+     "integer": "1, 11",
+     "decimal": ""
+    },
+    "two": {
+     "integer": "2, 12",
+     "decimal": ""
+    },
+    "few": {
+     "integer": "3, 13",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 4~10, 14~21, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "gl": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "gsw": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "gu": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "two": {
+     "integer": "2, 3",
+     "decimal": ""
+    },
+    "few": {
+     "integer": "4",
+     "decimal": ""
+    },
+    "many": {
+     "integer": "6",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 5, 7~20, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "he": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "hi": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "two": {
+     "integer": "2, 3",
+     "decimal": ""
+    },
+    "few": {
+     "integer": "4",
+     "decimal": ""
+    },
+    "many": {
+     "integer": "6",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 5, 7~20, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "hr": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "hsb": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "hu": {
+    "one": {
+     "integer": "1, 5",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 2~4, 6~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "hy": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "ia": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "id": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "ie": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "is": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "it": {
+    "many": {
+     "integer": "8, 11, 80, 800",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0~7, 9, 10, 12~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "ja": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "ka": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "many": {
+     "integer": "0, 2~16, 102, 1002, …",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "21~36, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "kk": {
+    "many": {
+     "integer": "6, 9, 10, 16, 19, 20, 26, 29, 30, 36, 39, 40, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0~5, 7, 8, 11~15, 17, 18, 21, 101, 1001, …",
+     "decimal": ""
+    }
+   },
+   "km": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "kn": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "ko": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "kok": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "two": {
+     "integer": "2, 3",
+     "decimal": ""
+    },
+    "few": {
+     "integer": "4",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 5~19, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "kok-Latn": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "two": {
+     "integer": "2, 3",
+     "decimal": ""
+    },
+    "few": {
+     "integer": "4",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 5~19, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "kw": {
+    "one": {
+     "integer": "1~4, 21~24, 41~44, 61~64, 101, 1001, …",
+     "decimal": ""
+    },
+    "many": {
+     "integer": "5, 105, 205, 305, 405, 505, 605, 705, 1005, …",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 6~20, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "ky": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "lij": {
+    "many": {
+     "integer": "8, 11, 80~89, 800~803",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0~7, 9, 10, 12~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "lld": {
+    "many": {
+     "integer": "8, 11, 80, 800",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0~7, 9, 10, 12~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "lo": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "lt": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "lv": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "mk": {
+    "one": {
+     "integer": "1, 21, 31, 41, 51, 61, 71, 81, 101, 1001, …",
+     "decimal": ""
+    },
+    "two": {
+     "integer": "2, 22, 32, 42, 52, 62, 72, 82, 102, 1002, …",
+     "decimal": ""
+    },
+    "many": {
+     "integer": "7, 8, 27, 28, 37, 38, 47, 48, 57, 58, 67, 68, 77, 78, 87, 88, 107, 1007, …",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 3~6, 9~19, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "ml": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "mn": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "mo": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "mr": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "two": {
+     "integer": "2, 3",
+     "decimal": ""
+    },
+    "few": {
+     "integer": "4",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 5~19, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "ms": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "my": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "nb": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "ne": {
+    "one": {
+     "integer": "1~4",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 5~19, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "nl": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "no": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "or": {
+    "one": {
+     "integer": "1, 5, 7~9",
+     "decimal": ""
+    },
+    "two": {
+     "integer": "2, 3",
+     "decimal": ""
+    },
+    "few": {
+     "integer": "4",
+     "decimal": ""
+    },
+    "many": {
+     "integer": "6",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 10~24, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "pa": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "pl": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "prg": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "ps": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "pt": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "ro": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "ru": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "sc": {
+    "many": {
+     "integer": "8, 11, 80, 800",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0~7, 9, 10, 12~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "scn": {
+    "many": {
+     "integer": "8, 11, 80~89, 800~803",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0~7, 9, 10, 12~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "sd": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "sh": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "si": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "sk": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "sl": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "sq": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "many": {
+     "integer": "4, 24, 34, 44, 54, 64, 74, 84, 104, 1004, …",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 2, 3, 5~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "sr": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "sv": {
+    "one": {
+     "integer": "1, 2, 21, 22, 31, 32, 41, 42, 51, 52, 61, 62, 71, 72, 81, 82, 101, 1001, …",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 3~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "sw": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "ta": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "te": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "tg": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "th": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "tk": {
+    "few": {
+     "integer": "6, 9, 10, 16, 19, 26, 29, 36, 39, 106, 1006, …",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0~5, 7, 8, 11~15, 17, 18, 20, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "tl": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "tpi": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "tr": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "uk": {
+    "few": {
+     "integer": "3, 23, 33, 43, 53, 63, 73, 83, 103, 1003, …",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0~2, 4~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "und": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "ur": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "uz": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "vec": {
+    "many": {
+     "integer": "8, 11, 80, 800",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0~7, 9, 10, 12~17, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "vi": {
+    "one": {
+     "integer": "1",
+     "decimal": ""
+    },
+    "other": {
+     "integer": "0, 2~16, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "yue": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "zh": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   },
+   "zu": {
+    "other": {
+     "integer": "0~15, 100, 1000, 10000, 100000, 1000000, …",
+     "decimal": ""
+    }
+   }
+  }
+ }
+}

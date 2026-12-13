@@ -1,0 +1,13 @@
+{
+  "name": "gongkao-coach-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-tests for the gongkao-coach skill scripts: aptitude-test diagnosis, study plans, essay grading, interview scoring and the Word builder.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}

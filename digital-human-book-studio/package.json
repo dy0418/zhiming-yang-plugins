@@ -1,0 +1,13 @@
+{
+  "name": "digital-human-book-studio-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Digital-human book-explainer account pipeline for ZCode: book import and breakdown, episode script, voice, host footage, subtitle and composition.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}

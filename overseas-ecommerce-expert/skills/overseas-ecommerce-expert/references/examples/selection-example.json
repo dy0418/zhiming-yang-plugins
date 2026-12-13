@@ -1,0 +1,37 @@
+{
+  "name": "厨房饮具类 候选产品（虚构示例）",
+  "profile": "balanced",
+  "passLine": 7,
+  "watchLine": 5.5,
+  "candidates": [
+    {
+      "name": "便携式榨汁杯",
+      "scores": { "demand": 8, "competition": 4, "profit": 8, "supply": 9, "logistics": 7, "compliance": 5, "differentiation": 5, "seasonality": 7 },
+      "vetoes": ["带锂电池，运输与认证成本未核实"],
+      "note": "带电产品，头程和认证要先问清楚",
+      "margin": 0.18
+    },
+    {
+      "name": "不锈钢保温杯 750ml",
+      "scores": { "demand": 7, "competition": 3, "profit": 6, "supply": 9, "logistics": 8, "compliance": 8, "differentiation": 5, "seasonality": 6 },
+      "note": "红海类目，头部评论数上万",
+      "margin": 0.153
+    },
+    {
+      "name": "折叠电热水壶",
+      "scores": { "demand": 7, "competition": 6, "profit": 8, "supply": 8, "logistics": 7, "compliance": 4, "differentiation": 6 },
+      "estimated": [],
+      "note": "季节性没有数据"
+    },
+    {
+      "name": "宠物慢食碗",
+      "scores": { "demand": 6, "competition": 7, "profit": 7, "supply": 8, "logistics": 9, "compliance": 9, "differentiation": 7, "seasonality": 9 },
+      "note": "食品接触材质的检测报告已拿到"
+    },
+    {
+      "name": "玻璃密封罐三件套",
+      "scores": { "demand": 5, "competition": 6, "profit": 4, "supply": 9, "logistics": 3, "compliance": 9, "differentiation": 3, "seasonality": 7 },
+      "note": "易碎重货，运费吃掉利润"
+    }
+  ]
+}

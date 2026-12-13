@@ -1,0 +1,14 @@
+{
+  "name": "保温杯 美国站 12 月补货（虚构示例）",
+  "currency": "CNY",
+  "serviceLevel": 0.95,
+  "reviewDays": 14,
+  "items": [
+    { "name": "黑色 750ml", "avgDaily": 18, "dailyStdDev": 6, "leadTimeDays": 45, "leadTimeStdDev": 7, "onHand": 620, "inbound": [{ "qty": 400, "etaDays": 12 }, { "qty": 500, "etaDays": 38 }], "unitCost": 28, "serviceLevel": 0.98, "casePack": 50, "moq": 300 },
+    { "name": "白色 750ml", "avgDaily": 12, "dailyStdDev": 4, "leadTimeDays": 45, "leadTimeStdDev": 7, "onHand": 380, "inbound": [{ "qty": 300, "etaDays": 20 }], "unitCost": 28, "casePack": 50, "moq": 300 },
+    { "name": "蓝色 500ml", "avgDaily": 9, "dailyStdDev": 3, "leadTimeDays": 50, "leadTimeStdDev": 10, "onHand": 1250, "inbound": [], "unitCost": 24, "casePack": 60, "moq": 300 },
+    { "name": "红色 750ml 新款", "avgDaily": 5, "leadTimeDays": 60, "onHand": 210, "inbound": [{ "qty": 600, "etaDays": 30 }], "unitCost": 27, "casePack": 60, "moq": 600 },
+    { "name": "绿色 1L 大促备货", "avgDaily": 10, "dailyStdDev": 4, "leadTimeDays": 45, "leadTimeStdDev": 7, "onHand": 300, "inbound": [], "unitCost": 32, "casePack": 24, "moq": 240, "demandFactor": 1.5 },
+    { "name": "黄色 350ml 停售款", "avgDaily": 0, "leadTimeDays": 45, "onHand": 140, "unitCost": 20 }
+  ]
+}

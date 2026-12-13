@@ -1,0 +1,19 @@
+{
+  "name": "不锈钢保温杯 750ml · 德国站（虚构示例）",
+  "saleCurrency": "EUR",
+  "costCurrency": "CNY",
+  "fx": 8.0,
+  "price": 34.99,
+  "promoDiscount": 0.10,
+  "monthlyUnits": 400,
+  "costs": { "purchase": 28, "packaging": 1.5, "domesticShipping": 1.2 },
+  "firstLeg": { "weightKg": 0.42, "dimsCm": [22, 8, 8], "divisor": 6000, "perKg": 11 },
+  "duty": { "rate": 0.08, "basis": "purchase" },
+  "platform": { "referralRate": 0.15, "fulfillmentFee": 4.10, "storagePerUnit": 0.30, "otherPerUnit": 0, "monthlyFee": 39.99 },
+  "vat": { "mode": "inclusive", "rate": 0.19 },
+  "ads": { "acos": 0.25, "adOrderShare": 0.6 },
+  "returns": { "rate": 0.06, "lossRatio": 0.8, "unsellableRatio": 0.3 },
+  "payment": { "feeRate": 0.012 },
+  "fixedMonthly": 16000,
+  "targetMargin": 0.12
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>本地预览：__GAME_NAME__</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0f1226; overflow: hidden; }
+    canvas { display: block; width: 100vw; height: 100vh; touch-action: none; }
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <script src="/web-shim.js"></script>
+  <script src="/__mg__/boot.js"></script>
+  <script>
+    // 页面脚本报错时记下来，并画在页面上，免得只看到一片背景色
+    window.__mgErrors = [];
+    window.addEventListener("error", function (event) {
+      window.__mgErrors.push(event.message);
+      var box = document.createElement("pre");
+      box.textContent = "脚本出错：" + event.message + "\n" + (event.error && event.error.stack ? event.error.stack : "");
+      box.style.cssText = "position:fixed;left:0;right:0;bottom:0;margin:0;padding:12px;background:#7a1f1f;color:#fff;font-size:12px;white-space:pre-wrap;z-index:99";
+      document.body.appendChild(box);
+    });
+  </script>
+  <!--MODULES-->
+  <script>__mg.require("main.js");</script>
+</body>
+</html>

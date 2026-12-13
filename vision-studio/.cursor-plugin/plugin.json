@@ -1,0 +1,66 @@
+{
+  "name": "vision-studio",
+  "version": "0.1.0",
+  "description": "视觉识别工作台：在本机完成目标物识别、文字识别（OCR）和人脸识别，并用自己标注的数据训练自定义目标检测模型、导出到端侧设备。目标识别用 YOLO26 / YOLO11 / YOLOv8，支持图片、文件夹、视频（含跟踪计数）；OCR 识别中英日及拉丁语系文字，支持图片和 PDF；人脸可检测、1:1 比对、用本地人脸库辨识。训练链路含数据集整理校验、后台训练与进度、mAP 评估，可导出 ONNX / OpenVINO / TorchScript 等格式并生成不依赖 Ultralytics 的部署包，附 Jetson、瑞芯微、昇腾、安卓、iOS 等平台的部署步骤。全程本地运行，图片不上传。",
+  "description_i18n": {
+    "en": "Vision Studio: on-device object detection, OCR and face recognition, plus training custom detection models on your own labelled data and exporting them for edge devices. Detection uses YOLO26 / YOLO11 / YOLOv8 on images, folders and video (with tracking and counting); OCR covers Chinese, English, Japanese and Latin-script text in images and PDFs; faces can be detected, verified 1:1 and identified against a local gallery. The training pipeline validates and splits datasets, trains in the background with progress, evaluates mAP, and exports to ONNX / OpenVINO / TorchScript and more with a standalone deployment kit and steps for Jetson, Rockchip, Ascend, Android and iOS. Everything runs locally; images are never uploaded.",
+    "zh-CN": "视觉识别工作台：在本机完成目标物识别、文字识别（OCR）和人脸识别，并用自己标注的数据训练自定义目标检测模型、导出到端侧设备。目标识别用 YOLO26 / YOLO11 / YOLOv8，支持图片、文件夹、视频（含跟踪计数）；OCR 识别中英日及拉丁语系文字，支持图片和 PDF；人脸可检测、1:1 比对、用本地人脸库辨识。训练链路含数据集整理校验、后台训练与进度、mAP 评估，可导出 ONNX / OpenVINO / TorchScript 等格式并生成不依赖 Ultralytics 的部署包，附 Jetson、瑞芯微、昇腾、安卓、iOS 等平台的部署步骤。全程本地运行，图片不上传。"
+  },
+  "author": {
+    "name": "Jimmy"
+  },
+  "license": "MIT",
+  "keywords": [
+    "object-detection",
+    "ocr",
+    "face-recognition",
+    "yolo",
+    "model-training",
+    "edge-deployment",
+    "目标识别",
+    "文字识别",
+    "人脸识别",
+    "模型训练",
+    "端侧部署"
+  ],
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "PYTHON_PATH": {
+        "type": "string",
+        "title": "Python 路径",
+        "description": "留空则自动查找（优先用 ZCode 自带的 Python），并给插件建一个独立环境。填一个已有环境的 python.exe 路径可以直接复用它。"
+      },
+      "MANAGE_ENV": {
+        "type": "string",
+        "title": "插件自管环境",
+        "description": "true（默认）：插件在自己的数据目录里创建独立的 Python 环境并安装依赖，不改动系统 Python。false：直接使用上面填的环境，缺依赖时只提示、不安装。填 true 或 false。",
+        "default": "true"
+      },
+      "USE_GPU": {
+        "type": "string",
+        "title": "默认用 GPU",
+        "description": "true 时 vision_setup 默认安装 CUDA 版 PyTorch（需要 NVIDIA 显卡，下载约 3 GB）。填 true 或 false。",
+        "default": "false"
+      },
+      "PIP_INDEX": {
+        "type": "string",
+        "title": "pip 软件源",
+        "description": "留空自动选择（中文界面默认清华镜像）。也可以填 pypi、tsinghua、aliyun 或一个完整的软件源地址。"
+      },
+      "TORCH_INDEX": {
+        "type": "string",
+        "title": "CPU 版 PyTorch 的下载源",
+        "description": "留空用 pip 软件源。CPU 版 torch 下载很慢时可以填 https://download.pytorch.org/whl/cpu。不影响 GPU 版。"
+      },
+      "MIRROR_PREFIXES": {
+        "type": "string",
+        "title": "模型下载镜像",
+        "description": "预训练权重和人脸模型托管在 GitHub，连不上时自动加这个前缀重试，逗号分隔可写多个；下载后一律校验 SHA-256。填 none 关闭镜像。",
+        "default": "https://gh-proxy.com/, https://ghproxy.net/"
+      }
+    }
+  }
+}

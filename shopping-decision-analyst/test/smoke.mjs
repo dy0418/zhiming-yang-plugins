@@ -1067,6 +1067,158 @@ test("决策卡片：buyLinks 必须恰好 3 条 https，缺了会提醒", () =>
   includes(html, "没有可用的 http(s) 链接");
 });
 
+test("决策卡片：必采平台有商品页却标 missed、或更低价没进 buyLinks 会提醒", () => {
+  const missed = minimalCard();
+  missed.buyLinks = [
+    { role: "首选", channel: "京东", amount: 16999, url: "https://item.jd.com/1.html" },
+    { role: "备选", channel: "天猫", amount: 17499, url: "https://example.com/tmall" },
+    { role: "稳妥", channel: "官网", amount: 18999, url: "https://www.apple.com.cn/a" },
+  ];
+  missed.platformCoverage = [
+    { platform: "京东", status: "quoted", net: 16999, url: "https://item.jd.com/1.html" },
+    { platform: "天猫", status: "quoted", net: 17499, url: "https://example.com/tmall" },
+    { platform: "淘宝", status: "n/a", reason: "与天猫同一页" },
+    { platform: "拼多多", status: "missed", reason: "价格被遮挡", url: "https://mobile.yangkeduo.com/goods.html?goods_id=1027499885809" },
+    { platform: "品牌官网", status: "quoted", net: 18999, url: "https://www.apple.com.cn/a" },
+    { platform: "苏宁", status: "n/a", reason: "无同规格" },
+    { platform: "抖音电商", status: "n/a", reason: "无商品页" },
+    { platform: "快手电商", status: "n/a", reason: "不常驻" },
+    { platform: "唯品会", status: "n/a", reason: "不常驻" },
+  ];
+  const m = run("build-decision-card.mjs", [write("in.json", missed), "--out", join(work, "pdd-missed.html")]);
+  codeIs(m, 0);
+  includes(m.out, "拼多多 已经有商品页却标 missed");
+  const cheaper = JSON.parse(JSON.stringify(missed));
+  cheaper.platformCoverage[3] = { platform: "拼多多", status: "quoted", net: 16499, url: "https://mobile.yangkeduo.com/goods.html?goods_id=1027499885809" };
+  const c = run("build-decision-card.mjs", [write("in.json", cheaper), "--out", join(work, "pdd-cheaper.html")]);
+  codeIs(c, 0);
+  includes(c.out, "「拼多多」净支出比首选便宜超过阈值，却没有进入 buyLinks");
+  cheaper.buyLinks[1] = { role: "备选", channel: "拼多多百亿补贴", amount: 16499, url: "https://yangkeduo.com/goods.html?goods_id=1027499885809" };
+  cheaper.platformCoverage[3].url = "https://yangkeduo.com/goods.html?goods_id=1027499885809";
+  const ok = run("build-decision-card.mjs", [write("in.json", cheaper), "--out", join(work, "pdd-ok.html")]);
+  codeIs(ok, 0);
+  excludes(ok.out, "已经有商品页却标 missed");
+  excludes(ok.out, "却没有进入 buyLinks");
+  excludes(ok.out, "手机站域名");
+});
+
+test("决策卡片：首选/备选用搜索 URL 但覆盖表已有商品页会提醒", () => {
+  const input = minimalCard();
+  input.buyLinks = [
+    { role: "首选", channel: "京东", amount: 16999, url: "https://search.jd.com/Search?keyword=macbook" },
+    { role: "备选", channel: "拼多多", amount: 16499, url: "https://mobile.yangkeduo.com/goods.html?goods_id=1" },
+    { role: "稳妥", channel: "官网", amount: 18999, url: "https://www.apple.com.cn/shop/product/x" },
+  ];
+  input.platformCoverage = [
+    { platform: "京东", status: "quoted", net: 16999, url: "https://item.jd.com/100440682248.html" },
+    { platform: "天猫", status: "n/a", reason: "同旗舰" },
+    { platform: "淘宝", status: "n/a", reason: "同旗舰" },
+    { platform: "拼多多", status: "quoted", net: 16499, url: "https://mobile.yangkeduo.com/goods.html?goods_id=1" },
+    { platform: "品牌官网", status: "quoted", net: 18999, url: "https://www.apple.com.cn/shop/product/x" },
+    { platform: "苏宁", status: "n/a", reason: "无规格" },
+    { platform: "抖音电商", status: "n/a", reason: "无页" },
+    { platform: "快手电商", status: "n/a", reason: "无页" },
+    { platform: "唯品会", status: "n/a", reason: "无页" },
+  ];
+  const r = run("build-decision-card.mjs", [write("in.json", input), "--out", join(work, "search-link.html")]);
+  codeIs(r, 0);
+  includes(r.out, "首选 使用了搜索入口 URL");
+  includes(r.out, "已有商品页");
+});
+
+test("决策卡片：拼多多手机站链接会提醒并改成电脑网页版", () => {
+  const input = minimalCard();
+  input.buyLinks = [
+    { role: "首选", channel: "京东", amount: 16999, url: "https://item.jd.com/100440682248.html" },
+    { role: "备选", channel: "拼多多", amount: 16499, url: "https://mobile.yangkeduo.com/goods.html?goods_id=1026303295635" },
+    { role: "稳妥", channel: "官网", amount: 18999, url: "https://www.apple.com.cn/shop/buy-mac/macbook-pro" },
+  ];
+  input.platformCoverage = [
+    { platform: "京东", status: "quoted", net: 16999, url: "https://item.jd.com/100440682248.html" },
+    { platform: "天猫", status: "n/a", reason: "同旗舰" },
+    { platform: "淘宝", status: "n/a", reason: "同旗舰" },
+    { platform: "拼多多", status: "quoted", net: 16499, url: "https://m.pinduoduo.com/m_goods-detail?goods_id=1026303295635" },
+    { platform: "品牌官网", status: "quoted", net: 18999, url: "https://www.apple.com.cn/shop/buy-mac/macbook-pro" },
+    { platform: "苏宁", status: "n/a", reason: "无规格" },
+    { platform: "抖音电商", status: "n/a", reason: "无页" },
+    { platform: "快手电商", status: "n/a", reason: "无页" },
+    { platform: "唯品会", status: "n/a", reason: "无页" },
+  ];
+  const r = run("build-decision-card.mjs", [write("in.json", input), "--out", join(work, "pdd-pc.html")]);
+  codeIs(r, 0);
+  includes(r.out, "手机站域名");
+  includes(r.out, "yangkeduo.com/goods.html?goods_id=");
+  const html = readFileSync(join(work, "pdd-pc.html"), "utf8");
+  includes(html, "https://yangkeduo.com/goods.html?goods_id=1026303295635");
+  excludes(html, 'href="https://mobile.yangkeduo.com');
+  excludes(html, 'href="https://m.pinduoduo.com');
+});
+
+test("决策卡片：已下架/无货不能进 buyLinks，搜索页也不能当推荐", () => {
+  const dead = minimalCard();
+  dead.buyLinks = [
+    { role: "首选", channel: "京东", amount: 16999, url: "https://item.jd.com/100440682248.html" },
+    {
+      role: "备选",
+      channel: "拼多多",
+      amount: 16499,
+      url: "https://yangkeduo.com/goods.html?goods_id=1026303295635",
+      note: "goods_id=1026303295635 已下架",
+    },
+    { role: "稳妥", channel: "官网", amount: 18999, url: "https://www.apple.com.cn/shop/buy-mac/macbook-pro" },
+  ];
+  dead.platformCoverage = [
+    { platform: "京东", status: "quoted", net: 16999, url: "https://item.jd.com/100440682248.html" },
+    { platform: "天猫", status: "n/a", reason: "同旗舰" },
+    { platform: "淘宝", status: "n/a", reason: "同旗舰" },
+    { platform: "拼多多", status: "quoted", net: 16499, reason: "指定商品已下架", url: "https://yangkeduo.com/goods.html?goods_id=1026303295635" },
+    { platform: "品牌官网", status: "quoted", net: 18999, url: "https://www.apple.com.cn/shop/buy-mac/macbook-pro" },
+    { platform: "苏宁", status: "n/a", reason: "无规格" },
+    { platform: "抖音电商", status: "n/a", reason: "无页" },
+    { platform: "快手电商", status: "n/a", reason: "无页" },
+    { platform: "唯品会", status: "n/a", reason: "无页" },
+  ];
+  const d = run("build-decision-card.mjs", [write("in.json", dead), "--out", join(work, "pdd-dead.html")]);
+  codeIs(d, 0);
+  includes(d.out, "标注了下架/售罄/无货，却仍用商品详情链接");
+  includes(d.out, "已下架却仍用商品详情 URL 标 quoted");
+  const search = JSON.parse(JSON.stringify(dead));
+  search.buyLinks[1] = {
+    role: "备选",
+    channel: "拼多多",
+    amount: 16499,
+    url: "https://yangkeduo.com/search_result.html?search_key=MacBook%20Pro",
+    note: "此前商品已下架，这是搜索入口",
+  };
+  search.platformCoverage[3] = {
+    platform: "拼多多",
+    status: "quoted",
+    net: 16499,
+    reason: "指定商品已下架",
+    url: "https://yangkeduo.com/search_result.html?search_key=MacBook%20Pro",
+  };
+  const s = run("build-decision-card.mjs", [write("in.json", search), "--out", join(work, "pdd-search.html")]);
+  codeIs(s, 0);
+  includes(s.out, "有货才推荐");
+  includes(s.out, "不能用搜索页凑数");
+  excludes(s.out, "却没有进入 buyLinks");
+  const ok = JSON.parse(JSON.stringify(search));
+  ok.buyLinks[0].note = "登录后确认有货；无货改官网";
+  ok.buyLinks[1] = {
+    role: "备选",
+    channel: "苹果教育商店",
+    amount: 18199,
+    url: "https://www.apple.com.cn/cn-edu/shop/buy-mac/macbook-pro",
+    note: "有现货，须学生或教师身份",
+  };
+  const r = run("build-decision-card.mjs", [write("in.json", ok), "--out", join(work, "pdd-instock.html")]);
+  codeIs(r, 0);
+  excludes(r.out, "标注了下架/售罄/无货，却仍用商品详情链接");
+  excludes(r.out, "已下架却仍用商品详情 URL 标 quoted");
+  excludes(r.out, "却没有进入 buyLinks");
+  excludes(r.out, "不能用搜索页凑数");
+});
+
 test("决策卡片：platformCoverage 缺主流平台、状态不对会提醒", () => {
   const input = minimalCard();
   input.buyLinks = [

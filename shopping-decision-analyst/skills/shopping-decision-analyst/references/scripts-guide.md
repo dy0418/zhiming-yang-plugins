@@ -247,8 +247,8 @@ node "<技能目录>/scripts/build-decision-card.mjs" "<决策数据.json>" --ou
 | `title` | 是 | 标题 |
 | `verdict` | 是 | `{ pick, amount, channel, when, confidence, oneLine, why, switchIf, runnerUp }`：买哪个、多少钱、在哪买、何时买、把握、一句话结论、理由、改选条件、备选 |
 | `candidates` | 是 | 每个候选 `{ id, name, status, price, listPrice, total, winRate, scores, pros, cons, constraints, note }`。`status` 写推荐、备选、否决、待确认之一（也可以写 `pick`、`backup`、`excluded`、`pending`） |
-| `buyLinks` | 是（结论类任务） | 恰好 3 条下单链接，每条 `{ role, channel, amount, url, spec, note }`。`role` 写首选、备选、稳妥（也可以写 `pick`、`backup`、`safe`）。`url` 必须是 http 或 https。`spec` 是规格核对一句。不是 3 条、或没有可点击 URL，会在「需要回头检查」里提示 |
-| `platformCoverage` | 是（结论类任务） | 主流平台覆盖表，每行 `{ platform, status, net, reason, url, checkedAt, grade }`。`status` 只能是 `quoted`、`missed` 或 `n/a`。`net` 是该平台最低净支出，`reason` 是 missed / n/a 的原因。京东、天猫、淘宝、拼多多、品牌官网、苏宁、抖音电商、快手电商、唯品会缺一行就会提示 |
+| `buyLinks` | 是（结论类任务） | 恰好 3 条下单链接，每条 `{ role, channel, amount, url, spec, note }`。`role` 写首选、备选、稳妥（也可以写 `pick`、`backup`、`safe`）。`url` 必须是电脑端、**当前有货能下单**的 http(s)。已下架、售罄、无货的详情页和搜索页都不能当推荐链接；更便宜但无货的写覆盖表和改选。不是 3 条、手机站、下架/无货详情、或首选/备选用搜索页，会在「需要回头检查」里提示 |
+| `platformCoverage` | 是（结论类任务） | 主流平台覆盖表，每行 `{ platform, status, net, reason, url, checkedAt, grade }`。`status` 只能是 `quoted`、`missed` 或 `n/a`。`net` 是该平台最低净支出，`reason` 是 missed / n/a 的原因。京东、天猫、淘宝、拼多多、品牌官网、苏宁、抖音电商、快手电商、唯品会缺一行就会提示。已有 `item.jd.com` / `goods_id` / `detail.tmall` 却标 `missed`，或某平台净支出比首选便宜超过 50 元或 2% 却没进 `buyLinks`，卡片脚本会在「需要回头检查」里提示 |
 | `weights`、`names` | | 和决策矩阵一样，画成权重条 |
 | `priceTable` | | 到手价表，每行 `{ candidate, channel, price, discounts, subsidy, tradeIn, fees, paid, net, installment, source, checkedAt, grade }` |
 | `ownCost` | | `{ years, usageUnit, rows }`，每行 `{ name, purchase, energyTotal, recurringTotal, residualValue, total, annualized, costPerUse }` |

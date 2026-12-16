@@ -107,6 +107,52 @@ const safeUrl = (value) => {
   }
 };
 
+const hostnameOf = (value) => {
+  try {
+    return new URL(value).hostname.replace(/^www\./, "").toLowerCase();
+  } catch {
+    return "";
+  }
+};
+
+const isMobileCommerceHost = (value) => {
+  const host = hostnameOf(value);
+  if (!host) return false;
+  return host.startsWith("m.") || host.startsWith("mobile.") || host.includes(".m.");
+};
+
+const pddGoodsId = (value) => {
+  try {
+    const u = new URL(value);
+    const id = u.searchParams.get("goods_id") || u.searchParams.get("goodsId");
+    return id && /^\d{6,}$/.test(id) ? id : null;
+  } catch {
+    return null;
+  }
+};
+
+/** 拼多多电脑网页版；手机站、H5 有 goods_id 时改写成这条。 */
+const canonicalizeShopUrl = (value) => {
+  if (!value) return value;
+  const id = pddGoodsId(value);
+  if (id) return `https://yangkeduo.com/goods.html?goods_id=${id}`;
+  try {
+    const u = new URL(value);
+    const host = u.hostname.replace(/^www\./, "").toLowerCase();
+    if (host === "mobile.yangkeduo.com" || host === "m.pinduoduo.com" || host === "mobile.pinduoduo.com") {
+      const key = u.searchParams.get("search_key") || u.searchParams.get("keyword");
+      if (key) return `https://yangkeduo.com/search_result.html?search_key=${encodeURIComponent(key)}`;
+    }
+    if (host === "item.m.jd.com") {
+      const sku = (u.pathname.match(/\/(\d+)\.html$/u) || [])[1] || u.searchParams.get("sku");
+      if (sku) return `https://item.jd.com/${sku}.html`;
+    }
+  } catch {
+    return value;
+  }
+  return value;
+};
+
 function safeLinks(value) {
   return String(value)
     .replace(/\|/gu, "／")
@@ -293,6 +339,15 @@ function analyze(input) {
       note: text(raw.note, `${w}的 note`, { optional: true }) ?? "",
     };
   });
+  for (const link of buyLinks) {
+    if (!link.url) continue;
+    if (isMobileCommerceHost(link.url)) {
+      notes.push(
+        `${link.role} 用了手机站域名（${hostnameOf(link.url)}）。三条下单链接必须给电脑浏览器可打开的商品页：京东 item.jd.com/{sku}.html，天猫 detail.tmall.com/item.htm?id=，拼多多 https://yangkeduo.com/goods.html?goods_id=；卡片已改成电脑网页版`,
+      );
+    }
+    link.url = canonicalizeShopUrl(link.url);
+  }
 
   const coverRaw = listOf(input.platformCoverage, "platformCoverage");
   if (coverRaw.length === 0) notes.push("没写 platformCoverage：京东、天猫、淘宝、拼多多、品牌官网、苏宁、抖音电商、快手电商、唯品会都要有 quoted / missed / n/a");
@@ -324,9 +379,75 @@ function analyze(input) {
       grade: text(raw.grade, `${w}的 grade`, { optional: true }) ?? "",
     };
   });
+  for (const row of platformCoverage) {
+    if (row.url) row.url = canonicalizeShopUrl(row.url);
+  }
+  for (const source of sources) {
+    if (source.url) source.url = canonicalizeShopUrl(source.url);
+  }
   const seen = new Set(platformCoverage.map((row) => row.platform));
   const missing = REQUIRED_PLATFORMS.filter((name) => !seen.has(name));
   if (missing.length > 0) notes.push(`platformCoverage 缺少这些主流平台：${missing.join("、")}`);
+
+  const CORE_PLATFORMS = ["京东", "天猫", "淘宝", "拼多多", "品牌官网"];
+  const PRODUCT_PAGE =
+    /item\.jd\.com|detail\.tmall\.com|item\.taobao\.com|yangkeduo\.com\/goods|m\.pinduoduo\.com\/m_goods-detail|pinduoduo\.com\/.+goods|goods\.html\?goods_id|apple\.com\.cn\/shop\/(buy|product)/i;
+  const SEARCH_ONLY =
+    /search\.jd\.com|s\.taobao\.com\/search|search_result\.html|search_key=|suning\.com\/search|douyin\.com\/search|kuaishou\.com\/search|category\.vip\.com\/suggest/i;
+  const DEAD_PAGE = /下架|找不到该商品|商品不存在|已失效/;
+  const UNAVAILABLE = /下架|找不到该商品|商品不存在|已失效|售罄|脱销|缺货|(?<!改)无货(?!改)/;
+  for (const row of platformCoverage) {
+    if (!CORE_PLATFORMS.includes(row.platform)) continue;
+    if (row.status === "missed" && PRODUCT_PAGE.test(row.rawUrl || "") && !UNAVAILABLE.test(row.reason || "")) {
+      notes.push(`${row.platform} 已经有商品页却标 missed：价格遮挡时用爆料或搜索摘要抽出 C 级报价，不能把更便宜的渠道从三条下单链接里拿掉`);
+    }
+    if (row.status === "quoted" && DEAD_PAGE.test(row.reason || "") && PRODUCT_PAGE.test(row.rawUrl || "") && !SEARCH_ONLY.test(row.rawUrl || "")) {
+      notes.push(`${row.platform} 已下架却仍用商品详情 URL 标 quoted：搜索引擎会继续收录失效页。覆盖表改成搜索页或在售 SKU，三条链接不要用这条`);
+    }
+  }
+  for (const link of buyLinks) {
+    const blob = `${link.note || ""}${link.spec || ""}${link.channel || ""}`;
+    if (!UNAVAILABLE.test(blob)) continue;
+    if (!link.url || SEARCH_ONLY.test(link.url) || !PRODUCT_PAGE.test(link.url)) continue;
+    notes.push(`${link.role} 标注了下架/售罄/无货，却仍用商品详情链接：有货才推荐，无货的页不能当三条下单链接`);
+  }
+  const pickLink = buyLinks.find((item) => item.role === "首选");
+  if (pickLink && pickLink.amount !== undefined && pickLink.amount !== null) {
+    const cheaperThreshold = Math.max(50, pickLink.amount * 0.02);
+    for (const row of platformCoverage) {
+      if (!CORE_PLATFORMS.includes(row.platform)) continue;
+      if (row.net === undefined || row.net === null) continue;
+      if (row.net >= pickLink.amount - cheaperThreshold) continue;
+      if (UNAVAILABLE.test(row.reason || "")) continue;
+      const inBuy = buyLinks.some((item) => {
+        const blob = `${item.channel || ""}${item.note || ""}${item.spec || ""}`;
+        const urlHit = Boolean(item.url && row.url && item.url === row.url);
+        return urlHit || blob.includes(row.platform);
+      });
+      if (!inBuy) {
+        notes.push(`platformCoverage 里「${row.platform}」净支出比首选便宜超过阈值，却没有进入 buyLinks`);
+      }
+    }
+  }
+  for (const link of buyLinks) {
+    const href = link.url || "";
+    if (!href || !SEARCH_ONLY.test(href)) continue;
+    if (link.role === "稳妥") continue;
+    notes.push(`${link.role} 的 url 是搜索入口：有货才推荐，三条链接必须是当前能下单的商品页，不能用搜索页凑数`);
+    const platformHint =
+      href.includes("jd.com") ? "京东" : href.includes("taobao") ? "天猫" : href.includes("yangkeduo") || href.includes("pinduoduo") ? "拼多多" : "";
+    const quoted = platformCoverage.find(
+      (row) =>
+        row.status === "quoted" &&
+        row.url &&
+        PRODUCT_PAGE.test(row.rawUrl || "") &&
+        !UNAVAILABLE.test(row.reason || "") &&
+        (!platformHint || row.platform === platformHint),
+    );
+    if (quoted) {
+      notes.push(`${link.role} 使用了搜索入口 URL，但 platformCoverage 里「${quoted.platform}」已有商品页：三条链接应优先给可直达 SKU/goods_id 的链接`);
+    }
+  }
 
   return {
     title,

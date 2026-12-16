@@ -147,6 +147,43 @@
     "补贴单要求申领人、付款人、收货人是同一个人，发票抬头要对应",
     "页面上的分期是每期 0.6% 手续费，真实年化约 13%，不是 7.2%"
   ],
+  "buyLinks": [
+    {
+      "role": "首选",
+      "channel": "京东自营",
+      "amount": 4599,
+      "url": "https://example.com/item/001",
+      "spec": "甲机 12GB+256GB 国行全新 黑色",
+      "note": "叠平台券和购新补贴后的净支出"
+    },
+    {
+      "role": "备选",
+      "channel": "拼多多百亿补贴",
+      "amount": 4679,
+      "url": "https://example.com/item/002",
+      "spec": "甲机 12GB+256GB 国行全新",
+      "note": "比首选贵 80 元，第三方店铺，保修须核对"
+    },
+    {
+      "role": "稳妥",
+      "channel": "品牌官网",
+      "amount": 5499,
+      "url": "https://example.com/official/001",
+      "spec": "甲机 12GB+256GB 国行全新",
+      "note": "比首选多约 900 元，换发票和店取更稳"
+    }
+  ],
+  "platformCoverage": [
+    { "platform": "京东", "status": "quoted", "net": 4599, "url": "https://example.com/item/001", "checkedAt": "2026-12-13", "grade": "B" },
+    { "platform": "天猫", "status": "quoted", "net": 4799, "url": "https://example.com/item/tmall", "checkedAt": "2026-12-13", "grade": "C" },
+    { "platform": "淘宝", "status": "n/a", "reason": "与天猫旗舰为同一商品页", "checkedAt": "2026-12-13" },
+    { "platform": "拼多多", "status": "quoted", "net": 4679, "url": "https://example.com/item/002", "checkedAt": "2026-12-13", "grade": "A" },
+    { "platform": "品牌官网", "status": "quoted", "net": 5499, "url": "https://example.com/official/001", "checkedAt": "2026-12-13", "grade": "B" },
+    { "platform": "苏宁", "status": "missed", "reason": "搜索到同型号但商品页打不开", "url": "https://search.suning.com/", "checkedAt": "2026-12-13", "grade": "C" },
+    { "platform": "抖音电商", "status": "missed", "reason": "只有口播价，没有可核验商品页", "checkedAt": "2026-12-13" },
+    { "platform": "快手电商", "status": "n/a", "reason": "该型号不在快手常驻", "checkedAt": "2026-12-13" },
+    { "platform": "唯品会", "status": "n/a", "reason": "新品数码非常驻", "checkedAt": "2026-12-13" }
+  ],
   "checklist": [
     "核对型号：12GB + 256GB，国行全新，不是官翻或后封",
     "确认购新补贴资格还没用过，收货地址在支持范围内",

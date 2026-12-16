@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 决策卡片：把一份决策数据（JSON）排成一张能在手机和电脑上打开的网页。
-// 结论卡、候选打分、到手价对比、持有成本、时机与风险、可勾选的下单前清单、来源，都在一页里。
+// 结论卡、3 条下单链接、平台覆盖、候选打分、到手价对比、持有成本、时机与风险、可勾选的下单前清单、来源，都在一页里。
 // 输出是单个 HTML 文件：样式和脚本都写在里面，离线可用，可以直接打印或另存为 PDF。
 // 零依赖，需要 Node.js 18 及以上。
 //
@@ -40,7 +40,7 @@ const HELP = `决策卡片：把决策数据排成一张网页。
 别的名字 → <名字>-card.html。
 字段说明见 references/scripts-guide.md。`;
 
-const TOP_KEYS = ["title", "subtitle", "date", "asOf", "budget", "currency", "scaleMax", "verdict", "weights", "names", "candidates", "priceTable", "ownCost", "timing", "risks", "checklist", "sources"];
+const TOP_KEYS = ["title", "subtitle", "date", "asOf", "budget", "currency", "scaleMax", "verdict", "weights", "names", "candidates", "priceTable", "ownCost", "timing", "risks", "checklist", "sources", "buyLinks", "platformCoverage"];
 const VERDICT_KEYS = ["pick", "amount", "channel", "when", "confidence", "oneLine", "why", "switchIf", "runnerUp"];
 const CANDIDATE_KEYS = ["id", "name", "status", "price", "listPrice", "total", "winRate", "scores", "pros", "cons", "constraints", "note"];
 const CONSTRAINT_KEYS = ["name", "status", "note"];
@@ -48,6 +48,27 @@ const PRICE_KEYS = ["candidate", "channel", "price", "discounts", "subsidy", "tr
 const OWN_KEYS = ["years", "usageUnit", "rows"];
 const OWN_ROW_KEYS = ["name", "purchase", "energyTotal", "recurringTotal", "residualValue", "total", "annualized", "costPerUse"];
 const SOURCE_KEYS = ["label", "url", "at", "grade"];
+const BUY_LINK_KEYS = ["role", "channel", "amount", "url", "spec", "note"];
+const COVERAGE_KEYS = ["platform", "status", "net", "reason", "url", "checkedAt", "grade"];
+const REQUIRED_PLATFORMS = ["京东", "天猫", "淘宝", "拼多多", "品牌官网", "苏宁", "抖音电商", "快手电商", "唯品会"];
+const BUY_ROLES = {
+  "首选": "首选",
+  pick: "首选",
+  "备选": "备选",
+  backup: "备选",
+  "稳妥": "稳妥",
+  safe: "稳妥",
+  official: "稳妥",
+};
+const COVERAGE_STATUS = {
+  quoted: ["quoted", "已报价"],
+  missed: ["missed", "未拿到"],
+  "n/a": ["n/a", "不适用"],
+  na: ["n/a", "不适用"],
+  "已报价": ["quoted", "已报价"],
+  "未拿到": ["missed", "未拿到"],
+  "不适用": ["n/a", "不适用"],
+};
 const STATUS = {
   "推荐": ["pick", "推荐"],
   pick: ["pick", "推荐"],
@@ -249,6 +270,64 @@ function analyze(input) {
   });
   if (priceTable.length > 0 && sources.length === 0) notes.push("有到手价表但没有 sources：报告和卡片都要能回溯到价格来源");
 
+  const buyRaw = listOf(input.buyLinks, "buyLinks");
+  if (buyRaw.length === 0) notes.push("没写 buyLinks：结论必须给出 3 条可点击的下单链接");
+  else if (buyRaw.length !== 3) notes.push(`buyLinks 应恰好 3 条（首选、备选、稳妥），实际 ${buyRaw.length} 条`);
+  const buyLinks = buyRaw.map((raw, i) => {
+    const w = `buyLinks 的第 ${i + 1} 条`;
+    if (!isObject(raw)) fail(`${w}需要是对象 { role, channel, amount, url, spec, note }`);
+    checkKeys(raw, BUY_LINK_KEYS, w, notes);
+    const roleRaw = text(raw.role, `${w}的 role`);
+    const role = BUY_ROLES[roleRaw] ?? roleRaw;
+    if (BUY_ROLES[roleRaw] === undefined) notes.push(`${w}的 role「${roleRaw}」应是 首选、备选 或 稳妥`);
+    const urlText = text(raw.url, `${w}的 url`, { optional: true });
+    const url = urlText === undefined || urlText === "" ? null : safeUrl(urlText);
+    if (urlText === undefined || urlText === "") notes.push(`${w}没有 url：下单链接必须是 http 或 https`);
+    else if (url === null) notes.push(`${w}的 url 不是 http 或 https 链接，卡片上不做成可点击链接`);
+    return {
+      role,
+      channel: text(raw.channel, `${w}的 channel`, { optional: true }) ?? "",
+      amount: num(raw.amount, `${w}的 amount`, { min: 0, optional: true }),
+      url,
+      spec: text(raw.spec, `${w}的 spec`, { optional: true }) ?? "",
+      note: text(raw.note, `${w}的 note`, { optional: true }) ?? "",
+    };
+  });
+
+  const coverRaw = listOf(input.platformCoverage, "platformCoverage");
+  if (coverRaw.length === 0) notes.push("没写 platformCoverage：京东、天猫、淘宝、拼多多、品牌官网、苏宁、抖音电商、快手电商、唯品会都要有 quoted / missed / n/a");
+  const platformCoverage = coverRaw.map((raw, i) => {
+    const w = `platformCoverage 的第 ${i + 1} 行`;
+    if (!isObject(raw)) fail(`${w}需要是对象 { platform, status, net, reason, url, checkedAt, grade }`);
+    checkKeys(raw, COVERAGE_KEYS, w, notes);
+    const statusRaw = text(raw.status, `${w}的 status`);
+    const mapped = COVERAGE_STATUS[statusRaw];
+    if (!mapped) notes.push(`${w}的 status「${statusRaw}」只能是 quoted、missed 或 n/a`);
+    const urlText = text(raw.url, `${w}的 url`, { optional: true });
+    const url = urlText === undefined || urlText === "" ? null : safeUrl(urlText);
+    if (urlText && url === null) notes.push(`${w}的 url 不是 http 或 https 链接，卡片上只显示文字`);
+    const net = num(raw.net, `${w}的 net`, { min: 0, optional: true });
+    const reason = text(raw.reason, `${w}的 reason`, { optional: true, allowEmpty: true }) ?? "";
+    const status = mapped ? mapped[0] : statusRaw;
+    if (status === "quoted" && net === undefined && reason === "") notes.push(`${w}已报价但没有 net 或 reason`);
+    if ((status === "missed" || status === "n/a") && reason === "") notes.push(`${w}状态是 ${status} 但没有写 reason`);
+    return {
+      platform: text(raw.platform, `${w}的 platform`),
+      status,
+      statusLabel: mapped ? mapped[1] : statusRaw,
+      statusClass: status === "n/a" ? "na" : status,
+      net,
+      reason,
+      url,
+      rawUrl: urlText ?? "",
+      checkedAt: text(raw.checkedAt, `${w}的 checkedAt`, { optional: true }) ?? "",
+      grade: text(raw.grade, `${w}的 grade`, { optional: true }) ?? "",
+    };
+  });
+  const seen = new Set(platformCoverage.map((row) => row.platform));
+  const missing = REQUIRED_PLATFORMS.filter((name) => !seen.has(name));
+  if (missing.length > 0) notes.push(`platformCoverage 缺少这些主流平台：${missing.join("、")}`);
+
   return {
     title,
     subtitle,
@@ -261,6 +340,8 @@ function analyze(input) {
     weightRows,
     names,
     candidates,
+    buyLinks,
+    platformCoverage,
     priceTable,
     ownCost,
     timing,
@@ -313,6 +394,50 @@ function render(data) {
     if (v.runnerUp) o(`<p class="runner"><b>备选</b>${esc(v.runnerUp)}</p>`);
   }
   o("</section>");
+
+  if (data.buyLinks.length > 0) {
+    o('<section class="card buy">');
+    o("<h2>照着下单（3 个链接）</h2>");
+    o('<ol class="buylinks">');
+    for (const link of data.buyLinks) {
+      const href = link.url
+        ? `<a href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">${esc(link.url)}</a>`
+        : '<span class="dim">没有可用的 http(s) 链接</span>';
+      o("<li>");
+      o(`<div class="buy-head"><span class="tag">${esc(link.role)}</span>${link.channel ? `<b>${esc(link.channel)}</b>` : ""}${link.amount !== undefined ? `<span class="amount">${money(link.amount)} <small>${esc(cur)}</small></span>` : ""}</div>`);
+      o(`<p class="buy-url">${href}</p>`);
+      if (link.spec) o(`<p class="spec">${esc(link.spec)}</p>`);
+      if (link.note) o(`<p class="dim">${esc(link.note)}</p>`);
+      o("</li>");
+    }
+    o("</ol>");
+    o('<p class="fine">链接是采集时点的商品页。促销、库存和补贴随时会变，下单前按结算页核对规格和净支出。</p>');
+    o("</section>");
+  }
+
+  if (data.platformCoverage.length > 0) {
+    o('<section class="card table-card">');
+    o("<h2>平台覆盖</h2>");
+    o('<div class="table-wrap"><table class="cover">');
+    o("<thead><tr><th>平台</th><th>状态</th><th>最低净支出或原因</th><th>链接</th><th>采集时间</th><th>可信度</th></tr></thead><tbody>");
+    for (const row of data.platformCoverage) {
+      const detail = [
+        row.net !== undefined ? money(row.net) : "",
+        row.reason,
+      ]
+        .filter(Boolean)
+        .join(" · ");
+      const href = row.url
+        ? `<a href="${esc(row.url)}" target="_blank" rel="noopener noreferrer">${esc(row.url)}</a>`
+        : row.rawUrl
+          ? esc(row.rawUrl)
+          : "";
+      o(`<tr><td>${esc(row.platform)}</td><td><span class="cov ${esc(row.statusClass)}">${esc(row.statusLabel)}</span></td><td class="wrap">${esc(detail)}</td><td class="wrap">${href}</td><td class="nowrap">${esc(row.checkedAt)}</td><td>${row.grade ? `<span class="grade">${esc(row.grade)}</span>` : ""}</td></tr>`);
+    }
+    o("</tbody></table></div>");
+    o('<p class="fine">quoted 已报价，missed 搜过但没拿到可核验商品页，n/a 本任务不适用。没搜过不能标 n/a。</p>');
+    o("</section>");
+  }
 
   if (data.weightRows.length > 0) {
     o('<section class="card">');
@@ -491,6 +616,19 @@ header .sub{margin:0 0 10px;color:var(--muted)}
 .card h3{margin:12px 0 4px;font-size:14px;color:var(--muted);font-weight:600}
 .card ul,.card ol{margin:0;padding-left:20px}
 .card li{margin:3px 0}
+.buylinks{list-style:none;padding:0;margin:0}
+.buylinks li{padding:12px 0;border-bottom:1px solid var(--line)}
+.buylinks li:last-child{border-bottom:0}
+.buy-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:4px}
+.buy-head .tag{background:#dcf3ea;color:var(--accent)}
+.buy-head .amount{margin-left:auto;font-weight:700}
+.buy-url{margin:0;word-break:break-all}
+.spec{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.cov{display:inline-block;padding:0 6px;border-radius:4px;font-size:12px;font-weight:600}
+.cov.quoted{background:#dcf3ea;color:var(--accent)}
+.cov.missed{background:#fdf1df;color:var(--warn)}
+.cov.na{background:#eef1f5;color:var(--muted)}
+table.cover{min-width:720px}
 .verdict{border-left:5px solid var(--accent)}
 .verdict-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
 .verdict-head .lead{color:var(--accent);font-weight:700}

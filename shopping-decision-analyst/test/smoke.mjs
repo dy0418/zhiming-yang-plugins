@@ -111,6 +111,12 @@ function localToday() {
   const pad = (n) => String(n).padStart(2, "0");
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
+function localDaysAgo(days) {
+  const d = new Date();
+  d.setDate(d.getDate() - days);
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
 
 // ---------- 到手价 ----------
 
@@ -701,11 +707,11 @@ test("价格史：等一等能省多少（纯算术）", () => {
 test("价格史：当前价高于中位时是高位，日期不写按今天", () => {
   const j = jsonRun("price-history.mjs", {
     history: history([
-      ["2026-09-01", 3999],
-      ["2026-09-15", 3999],
-      ["2026-10-01", 3999],
-      ["2026-10-15", 4099],
-      ["2026-11-01", 3999],
+      [localDaysAgo(80), 3999],
+      [localDaysAgo(60), 3999],
+      [localDaysAgo(45), 3999],
+      [localDaysAgo(30), 4099],
+      [localDaysAgo(15), 3999],
     ]),
     current: { price: 4299 },
   });
@@ -1008,6 +1014,15 @@ test("决策卡片：状态标签、权重条、持有成本表、链接", () =>
   includes(html, "怎么比：各维度的权重");
   includes(html, "持有 3 年一共花多少");
   includes(html, 'href="https://example.com/item/001" target="_blank" rel="noopener noreferrer"');
+  includes(html, "照着下单（3 个链接）");
+  includes(html, '<span class="tag">首选</span>');
+  includes(html, '<span class="tag">稳妥</span>');
+  includes(html, 'href="https://example.com/item/002"');
+  includes(html, 'href="https://example.com/official/001"');
+  includes(html, "平台覆盖");
+  includes(html, '<span class="cov quoted">已报价</span>');
+  includes(html, '<span class="cov missed">未拿到</span>');
+  includes(html, '<span class="cov na">不适用</span>');
   includes(html, "1,199.67");
   includes(html, "下单前核对");
   excludes(html, "undefined");
@@ -1023,6 +1038,56 @@ test("决策卡片：状态标签、权重条、持有成本表、链接", () =>
   includes(html, "table.fixed col{width:auto !important}");
   includes(html, 'class="card table-card"');
   includes(html, ".table-card{break-inside:auto}");
+});
+
+test("决策卡片：buyLinks 必须恰好 3 条 https，缺了会提醒", () => {
+  const none = run("build-decision-card.mjs", [write("in.json", minimalCard()), "--out", join(work, "nobuy.html")]);
+  codeIs(none, 0);
+  includes(none.out, "没写 buyLinks：结论必须给出 3 条可点击的下单链接");
+  includes(none.out, "没写 platformCoverage");
+  const two = minimalCard();
+  two.buyLinks = [
+    { role: "首选", channel: "京东", amount: 100, url: "https://example.com/a" },
+    { role: "备选", channel: "天猫", amount: 110, url: "https://example.com/b" },
+  ];
+  const r = run("build-decision-card.mjs", [write("in.json", two), "--out", join(work, "twobuy.html")]);
+  codeIs(r, 0);
+  includes(r.out, "buyLinks 应恰好 3 条");
+  const bad = minimalCard();
+  bad.buyLinks = [
+    { role: "首选", channel: "京东", amount: 100, url: "https://example.com/a" },
+    { role: "备选", channel: "天猫", amount: 110, url: "javascript:alert(1)" },
+    { role: "稳妥", channel: "官网", amount: 120, url: "https://example.com/c" },
+  ];
+  const b = run("build-decision-card.mjs", [write("in.json", bad), "--out", join(work, "badbuy.html")]);
+  codeIs(b, 0);
+  includes(b.out, "不是 http 或 https 链接");
+  const html = readFileSync(join(work, "badbuy.html"), "utf8");
+  excludes(html, 'href="javascript:');
+  includes(html, "没有可用的 http(s) 链接");
+});
+
+test("决策卡片：platformCoverage 缺主流平台、状态不对会提醒", () => {
+  const input = minimalCard();
+  input.buyLinks = [
+    { role: "pick", channel: "京东", amount: 100, url: "https://example.com/a", spec: "甲 12GB" },
+    { role: "backup", channel: "天猫", amount: 110, url: "https://example.com/b" },
+    { role: "safe", channel: "官网", amount: 120, url: "https://example.com/c" },
+  ];
+  input.platformCoverage = [
+    { platform: "京东", status: "quoted" },
+    { platform: "天猫", status: "maybe" },
+  ];
+  const r = run("build-decision-card.mjs", [write("in.json", input), "--out", join(work, "cover.html")]);
+  codeIs(r, 0);
+  includes(r.out, "status「maybe」只能是 quoted、missed 或 n/a");
+  includes(r.out, "platformCoverage 缺少这些主流平台：淘宝、拼多多、品牌官网、苏宁、抖音电商、快手电商、唯品会");
+  includes(r.out, "已报价但没有 net 或 reason");
+  const html = readFileSync(join(work, "cover.html"), "utf8");
+  includes(html, "照着下单（3 个链接）");
+  includes(html, '<span class="tag">首选</span>');
+  includes(html, '<span class="tag">备选</span>');
+  includes(html, '<span class="tag">稳妥</span>');
 });
 
 test("决策卡片：输入有误时报错", () => {

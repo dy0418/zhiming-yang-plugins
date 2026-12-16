@@ -234,7 +234,7 @@ node "<技能目录>/scripts/build-decision-card.mjs" "<技能目录>/references
 
 ## 五、build-decision-card.mjs：决策卡片
 
-把决策数据排成一张网页：结论卡、候选打分、到手价表、持有成本、时机与风险、可以勾选的下单前清单、来源。输出是单个 HTML 文件，样式和脚本都在里面，离线可用，手机和电脑都能打开，可以打印。
+把决策数据排成一张网页：结论卡、**3 条下单链接**、平台覆盖表、候选打分、到手价表、持有成本、时机与风险、可以勾选的下单前清单、来源。输出是单个 HTML 文件，样式和脚本都在里面，离线可用，手机和电脑都能打开，可以打印。
 
 ```bash
 node "<技能目录>/scripts/build-decision-card.mjs" "<决策数据.json>" --out "<输出.html>"
@@ -247,6 +247,8 @@ node "<技能目录>/scripts/build-decision-card.mjs" "<决策数据.json>" --ou
 | `title` | 是 | 标题 |
 | `verdict` | 是 | `{ pick, amount, channel, when, confidence, oneLine, why, switchIf, runnerUp }`：买哪个、多少钱、在哪买、何时买、把握、一句话结论、理由、改选条件、备选 |
 | `candidates` | 是 | 每个候选 `{ id, name, status, price, listPrice, total, winRate, scores, pros, cons, constraints, note }`。`status` 写推荐、备选、否决、待确认之一（也可以写 `pick`、`backup`、`excluded`、`pending`） |
+| `buyLinks` | 是（结论类任务） | 恰好 3 条下单链接，每条 `{ role, channel, amount, url, spec, note }`。`role` 写首选、备选、稳妥（也可以写 `pick`、`backup`、`safe`）。`url` 必须是 http 或 https。`spec` 是规格核对一句。不是 3 条、或没有可点击 URL，会在「需要回头检查」里提示 |
+| `platformCoverage` | 是（结论类任务） | 主流平台覆盖表，每行 `{ platform, status, net, reason, url, checkedAt, grade }`。`status` 只能是 `quoted`、`missed` 或 `n/a`。`net` 是该平台最低净支出，`reason` 是 missed / n/a 的原因。京东、天猫、淘宝、拼多多、品牌官网、苏宁、抖音电商、快手电商、唯品会缺一行就会提示 |
 | `weights`、`names` | | 和决策矩阵一样，画成权重条 |
 | `priceTable` | | 到手价表，每行 `{ candidate, channel, price, discounts, subsidy, tradeIn, fees, paid, net, installment, source, checkedAt, grade }` |
 | `ownCost` | | `{ years, usageUnit, rows }`，每行 `{ name, purchase, energyTotal, recurringTotal, residualValue, total, annualized, costPerUse }` |
@@ -261,12 +263,28 @@ node "<技能目录>/scripts/build-decision-card.mjs" "<决策数据.json>" --ou
   "asOf": "2026-12-13 21:00",
   "verdict": { "pick": "甲机", "amount": 4599, "channel": "京东自营", "when": "现在买", "confidence": "中", "why": ["到手价最低"] },
   "candidates": [{ "id": "a", "name": "甲机", "status": "推荐", "price": 4599, "total": 8.13 }],
+  "buyLinks": [
+    { "role": "首选", "channel": "京东自营", "amount": 4599, "url": "https://example.com/item/001", "spec": "甲机 12GB+256GB 国行全新" },
+    { "role": "备选", "channel": "拼多多百亿补贴", "amount": 4679, "url": "https://example.com/item/002", "note": "第三方店" },
+    { "role": "稳妥", "channel": "品牌官网", "amount": 5499, "url": "https://example.com/official/001" }
+  ],
+  "platformCoverage": [
+    { "platform": "京东", "status": "quoted", "net": 4599, "url": "https://example.com/item/001", "checkedAt": "2026-12-13", "grade": "B" },
+    { "platform": "天猫", "status": "quoted", "net": 4799, "url": "https://example.com/item/tmall", "checkedAt": "2026-12-13", "grade": "C" },
+    { "platform": "淘宝", "status": "n/a", "reason": "与天猫同一商品页" },
+    { "platform": "拼多多", "status": "quoted", "net": 4679, "url": "https://example.com/item/002", "grade": "A" },
+    { "platform": "品牌官网", "status": "quoted", "net": 5499, "url": "https://example.com/official/001", "grade": "B" },
+    { "platform": "苏宁", "status": "missed", "reason": "商品页打不开", "url": "https://search.suning.com/" },
+    { "platform": "抖音电商", "status": "missed", "reason": "只有口播没有商品页" },
+    { "platform": "快手电商", "status": "n/a", "reason": "该型号不在快手卖" },
+    { "platform": "唯品会", "status": "n/a", "reason": "新品数码非常驻" }
+  ],
   "checklist": ["核对型号"],
   "sources": [{ "label": "商品页", "url": "https://example.com/item/001", "at": "2026-12-13", "grade": "B" }]
 }
 ```
 
-所有文字都会转义，数据里夹带的网页代码不会被执行。链接只放 http 和 https。有到手价表却没有 `sources`、某一行没有 `source`、结论没有 `why`，都会在末尾提醒。清单的勾选状态只保存在打开这张卡片的设备浏览器里。
+所有文字都会转义，数据里夹带的网页代码不会被执行。链接只放 http 和 https。有到手价表却没有 `sources`、某一行没有 `source`、结论没有 `why`、`buyLinks` 不是 3 条、某条没有 https、`platformCoverage` 缺主流平台，都会在末尾提醒。清单的勾选状态只保存在打开这张卡片的设备浏览器里。
 
 ## 六、测试
 

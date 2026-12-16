@@ -174,6 +174,9 @@ export function selectCategory(rules, ops) {
   return "other";
 }
 
+/** 某个类型下没有专门规则的语言（多数语言没有序数词规则），按只有 other 处理。 */
+const ONLY_OTHER = { categories: ["other"], rules: { other: "" }, samples: {}, ranges: null, generic: true };
+
 /** BCP-47 子标签规范成 CLDR 的写法：语言小写、文字首字母大写（Latn）、地区大写（PT）。 */
 function canonical(tag) {
   return String(tag ?? "")
@@ -203,11 +206,12 @@ export function resolveLang(tag) {
   return null;
 }
 
-/** 某语言的分支、规则和官方样例。type 取 cardinal（复数）或 ordinal（序数词）。找不到返回 null。 */
+/** 某语言的分支、规则和官方样例。type 取 cardinal（复数）或 ordinal（序数词）。找不到语言返回 null。 */
 export function pluralInfo(tag, type = "cardinal") {
   const id = resolveLang(tag);
   if (!id) return null;
   const rules = DATA[type][id];
+  if (!rules) return { ...ONLY_OTHER, id, tag: String(tag) };
   return {
     id,
     tag: String(tag),
@@ -222,7 +226,7 @@ export function pluralInfo(tag, type = "cardinal") {
 export function categoryOf(tag, value, type = "cardinal") {
   const id = resolveLang(tag);
   if (!id) return null;
-  return selectCategory(DATA[type][id], operands(value));
+  return selectCategory(DATA[type][id] ?? ONLY_OTHER.rules, operands(value));
 }
 
 /** "3–5 天"这类区间的名词该用哪个分支：按 CLDR plural ranges，由起点和终点共同决定。 */
@@ -404,6 +408,9 @@ export function languageName(tag) {
   const suffix = variant && variant !== known ? ` · ${variant.split("/")[0]}` : "";
   return `${chinese} (${english})${suffix}`;
 }
+
+/** 只要中文名："俄语"。用来说一句话的时候比 "俄语 (Russian)" 顺。 */
+export const chineseName = (tag) => languageName(tag).split(" (")[0];
 
 export function allLanguages(type = "cardinal") {
   return Object.keys(DATA[type])

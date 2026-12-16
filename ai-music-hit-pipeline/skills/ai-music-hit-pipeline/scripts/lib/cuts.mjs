@@ -37,8 +37,8 @@ export function normalizeSections(raw) {
   });
 }
 
-/** 时间戳里重复最多的那句，当作钩子句。 */
-function dominantHook(sections) {
+/** 时间戳里重复最多的那句，当作钩子句。只出现一次的不算。 */
+export function dominantHook(sections) {
   const counts = new Map();
   for (const section of sections) {
     for (const line of section.lines) {
@@ -46,7 +46,7 @@ function dominantHook(sections) {
       if (plain) counts.set(plain, (counts.get(plain) ?? 0) + 1);
     }
   }
-  return [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
+  return [...counts.entries()].filter(([, count]) => count >= 2).sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
 }
 
 export function buildLrc(sections) {
@@ -130,7 +130,7 @@ export function planCuts(take, { lengths = DEFAULT_LENGTHS, leadInSeconds = 1 } 
       const overlap = Math.max(0, Math.min(end, section.end) - Math.max(start, section.start));
       const score = inside.length + (hasHook ? 3 : 0) + overlap / (section.end - section.start);
       if (!best || score > best.score) {
-        best = { length, startMs: start, endMs: end, blind: false, section, linesInside: inside.length, hasHook, score };
+        best = { length, startMs: start, endMs: end, blind: false, section, linesInside: inside.length, hasHook, score: Math.round(score * 100) / 100 };
       }
     }
     best.includesTailWatermark = best.endMs > duration - tailMs;

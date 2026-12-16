@@ -1,7 +1,7 @@
 {
   "name": "vision-studio",
-  "version": "0.1.0",
   "description": "视觉识别工作台：在本机完成目标物识别、文字识别（OCR）和人脸识别，并用自己标注的数据训练自定义目标检测模型、导出到端侧设备。目标识别用 YOLO26 / YOLO11 / YOLOv8，支持图片、文件夹、视频（含跟踪计数）；OCR 识别中英日及拉丁语系文字，支持图片和 PDF；人脸可检测、1:1 比对、用本地人脸库辨识。训练链路含数据集整理校验、后台训练与进度、mAP 评估，可导出 ONNX / OpenVINO / TorchScript 等格式并生成不依赖 Ultralytics 的部署包，附 Jetson、瑞芯微、昇腾、安卓、iOS 等平台的部署步骤。全程本地运行，图片不上传。",
+  "version": "0.1.0",
   "author": {
     "name": "Jimmy"
   },
@@ -58,6 +58,5 @@
         "description": "预训练权重和人脸模型托管在 GitHub，连不上时自动加这个前缀重试，逗号分隔可写多个；下载后一律校验 SHA-256。填 none 关闭镜像。"
       }
     }
-  },
-  "displayName": "视觉识别工作台"
+  }
 }

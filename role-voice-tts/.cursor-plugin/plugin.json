@@ -1,7 +1,7 @@
 {
   "name": "role-voice-tts",
-  "version": "0.1.0",
   "description": "角色配音：用指定角色的原声把文字合成成语音。给一段参考音频即可克隆音色并登记成角色名，之后按名字调用；也可按角色名搜索 Fish Audio 公共音色库，或直接绑定服务商已有的音色。支持情绪、语速、音高控制，多角色对白逐句生成，音频保存到工作区。接入智谱 GLM-TTS、MiniMax 和 Fish Audio。",
+  "version": "0.1.0",
   "author": {
     "name": "Jimmy"
   },
@@ -54,6 +54,5 @@
         "description": "默认 s3-pro；s3-pro-free 免费但有用量限制。"
       }
     }
-  },
-  "displayName": "角色配音"
+  }
 }

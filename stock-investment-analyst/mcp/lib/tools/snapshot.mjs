@@ -157,6 +157,7 @@ export async function buildSnapshot(ctx, target, { withNews = false, historyYear
           peTtm: briefMetric(val.peTtm),
           pb: briefMetric(val.pb),
           ...(val.ps ? { ps: briefMetric(val.ps) } : {}),
+          ...(val.source ? { source: val.source } : {}),
           notes: val.notes,
         }
       : valuation,

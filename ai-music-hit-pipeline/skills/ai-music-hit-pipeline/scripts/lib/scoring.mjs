@@ -137,7 +137,7 @@ export function parseMetrics(text) {
   if (!source) return { rows: [], errors: ["数据文件是空的。"] };
   let records;
   let errors = [];
-  if (source.startsWith("[")) {
+  if (/^\s*[[{]/.test(source)) {
     try {
       records = JSON.parse(source);
     } catch (error) {

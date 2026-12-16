@@ -1,0 +1,35 @@
+{
+  "note": "Agent 产品分类。选型时先定产品形态（这个 agent 以什么方式出现在用户面前），再定品类（去哪类产品里找），最后在品类内比具体产品。每类的详细选型方法在 references/products.md。",
+  "forms": [
+    { "id": "copilot", "group": "人机协作", "name": "副驾驶", "aliases": ["copilot", "辅助", "助手"], "when": "人主导任务、agent 提建议和草稿，人逐条采纳；错误可即时纠正、责任在人。", "avoid": "希望无人值守跑完整个任务；人力成本已经高到必须自动化的场景。" },
+    { "id": "task-autonomous", "group": "人机协作", "name": "任务自主", "aliases": ["autonomous", "端到端", "派任务"], "when": "任务有明确的完成判据、失败可发现可回滚，人只派任务和验收。", "avoid": "完成与否说不清、错了没法撤回的任务；没有验收人的场景。" },
+    { "id": "background-flow", "group": "无人值守", "name": "后台流程", "aliases": ["事件驱动", "定时任务", "无人值守"], "when": "由事件或定时触发、步骤相对固定、偶发分支靠模型判断的长流程。", "avoid": "每一步都需要人确认的任务；触发频率低到不值得自动化的场景。" },
+    { "id": "voice-agent", "group": "无人值守", "name": "语音坐席", "aliases": ["电话机器人", "语音助手", "voice"], "when": "电话或语音实时交互：呼入接待、外呼通知、语音质检。", "avoid": "强隐私场景未经告知录音；对话节奏需要人实时介入的场景。" },
+    { "id": "embedded-agent", "group": "能力嵌入", "name": "嵌入式能力", "aliases": ["嵌入应用", "功能点", "embedded"], "when": "在既有应用里加一个智能功能点：自动摘要、自动填单、智能推荐下一步。", "avoid": "要做完整的对话式产品；功能点复杂到值得独立成产品。" },
+    { "id": "multi-agent", "group": "能力嵌入", "name": "多智能体协作", "aliases": ["multi-agent", "团队", "分工"], "when": "任务天然分角色（调研、写作、审校），且角色间需要协商裁决。", "avoid": "单循环能解决的任务——多智能体是成本和调试复杂度的放大器，不是默认选项。" },
+    { "id": "deep-research", "group": "专项形态", "name": "深度研究", "aliases": ["研究", "调研", "deep-research"], "when": "给定问题做检索、综合、成报告，允许分钟级耗时换深度。", "avoid": "要求秒级响应的问答；结论要负法律或财务责任的报告。" },
+    { "id": "agent-platform", "group": "专项形态", "name": "平台与基础设施", "aliases": ["平台", "运行时", "platform"], "when": "做给别人用的 agent 能力：运行时、沙箱、评测平台、集成市场。", "avoid": "只解决自己一家业务问题的场景。" }
+  ],
+  "categories": {
+    "coding-agent": "编码智能体：终端或 IDE 里的开发 Agent（Claude Code、Codex CLI、Cursor 等）",
+    "assistant": "通用助手与深度研究：对话式通用产品",
+    "computer-use": "浏览器与计算机使用：操作 GUI 的 Agent 及其基础设施",
+    "voice": "语音智能体：实时语音管线与平台",
+    "framework": "开发框架与 SDK：编排 agent 的代码框架",
+    "model": "模型与 API：给 agent 用的基础模型",
+    "protocol": "协议与标准：MCP、A2A、AGENTS.md 等",
+    "memory": "记忆服务：长期记忆与有状态 agent",
+    "retrieval": "检索与向量库：RAG 的存储与检索层",
+    "observability": "评测与可观测：追踪、评测、实验平台",
+    "guardrails": "护栏与安全：输入输出防护、安全模型",
+    "runtime": "运行时与沙箱：代码执行、隔离环境",
+    "platform": "低代码与平台：可视化编排与应用平台"
+  },
+  "statusNames": {
+    "active": "现役",
+    "beta": "测试",
+    "preview": "预览",
+    "archived": "已归档",
+    "deprecated": "弃用"
+  }
+}

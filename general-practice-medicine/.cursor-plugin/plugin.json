@@ -1,0 +1,27 @@
+{
+  "name": "general-practice-medicine",
+  "description": "全科医学知识专家助手：面向普通人、家属、基层医生与医学生，解答身体不适、体检和化验解读、高血压糖尿病等慢病自我管理、疫苗与癌症筛查、用药常识、抑郁焦虑失眠饮酒筛查等问题。每次先排查危险信号，再给出立即、尽快、常规三档就医建议；用脚本计算体质指数、eGFR、孕周、血压分级并给 PHQ-9 等六个量表计分，写进答复的每条指南和文献都对 PubMed、Europe PMC、Crossref 核验，数值和依据标明核对状态。产物落成健康答复、体检解读、自我管理计划、患者教育材料、知识笔记与筛查计划（Markdown 与 Word）。",
+  "version": "0.1.0",
+  "author": {
+    "name": "Jimmy"
+  },
+  "license": "MIT",
+  "keywords": [
+    "全科医学",
+    "家庭医生",
+    "健康咨询",
+    "体检解读",
+    "化验解读",
+    "慢病管理",
+    "症状鉴别",
+    "患者教育",
+    "疾病筛查",
+    "general-practice",
+    "family-medicine",
+    "health",
+    "triage",
+    "checkup",
+    "patient-education"
+  ],
+  "skills": "./skills"
+}

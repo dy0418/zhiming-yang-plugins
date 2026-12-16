@@ -1,0 +1,12 @@
+{
+  "areaMu": 2000,
+  "doseLPerMu": 2,
+  "tankL": 50,
+  "swathM": 7,
+  "speedMs": 7,
+  "workHoursDay": 6,
+  "fillMin": 4,
+  "sortieMin": 8,
+  "costPerDay": 600,
+  "pricePerMu": 8
+}

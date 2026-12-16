@@ -1,0 +1,13 @@
+{
+  "name": "novel-hit-studio-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AI web-novel hit pipeline plugin for ZCode: staged workflow with file-based state, outline and chapter health checks, story bible and update schedule.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "intelligent-driving-expert",
+  "description": "Intelligent driving full-chain technical expert: covers requirement definition, system architecture, perception and localization, prediction planning and control, data closed loop and simulation, functional safety and SOTIF, cybersecurity and data compliance, test validation and market approval, mass production and OTA, fleet operations, incident response and commercialization for passenger-car L2/L2+/L3, Robotaxi, autonomous trucks, unmanned delivery and other scenarios, plus chips, sensors, domain controllers, operating systems, toolchains and roadside products. Designs, HARA, ODD, metrics, requirement traceability and business models are computed by scripts and delivered as Markdown files; cited national standards, ministry policies and local regulations carry verification dates and can be re-checked online against the national standards platform, gov.cn and the national law database with bundled scripts.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Jimmy"
+  },
+  "license": "MIT",
+  "keywords": [
+    "智驾",
+    "智能驾驶",
+    "自动驾驶",
+    "辅助驾驶",
+    "领航辅助",
+    "NOA",
+    "Robotaxi",
+    "端到端",
+    "功能安全",
+    "ASIL",
+    "SOTIF",
+    "ODD",
+    "数据闭环",
+    "仿真",
+    "汽车数据合规",
+    "智能网联汽车",
+    "autonomous-driving",
+    "adas",
+    "iso26262",
+    "motion-planning"
+  ],
+  "skills": "./skills"
+}

@@ -69,10 +69,10 @@ export async function probeAudio(file) {
     result.truePeakDb = lastNumber(stderr, /True peak:\s*Peak:\s*(-?[\d.]+)\s*dBFS/g);
     const starts = [...stderr.matchAll(/silence_start:\s*(-?[\d.]+)/g)].map((match) => Number(match[1]));
     const ends = [...stderr.matchAll(/silence_end:\s*(-?[\d.]+)/g)].map((match) => Number(match[1]));
-    if (starts.length && starts[0] <= 0.05 && ends.length) result.leadingSilenceSec = Math.round(ends[0] * 100) / 100;
-    if (ends.length && result.durationMs && ends.at(-1) >= durationSec - 0.05 && starts.length) {
-      result.trailingSilenceSec = Math.round((durationSec - starts.at(-1)) * 100) / 100;
-    }
+    // 分析跑完了就是确定值：没检测到静音记 0，「未知」只留给没跑分析的情况
+    result.leadingSilenceSec = starts.length && starts[0] <= 0.05 && ends.length ? Math.round(ends[0] * 100) / 100 : 0;
+    result.trailingSilenceSec =
+      ends.length && result.durationMs && ends.at(-1) >= durationSec - 0.05 && starts.length ? Math.round((durationSec - starts.at(-1)) * 100) / 100 : 0;
   } catch (error) {
     throw new CliError(`ffmpeg 分析失败：${String(error?.stderr ?? error?.message).slice(0, 200)}`);
   }

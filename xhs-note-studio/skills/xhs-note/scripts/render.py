@@ -13,6 +13,7 @@
 import argparse
 import glob
 import html
+import importlib.util
 import json
 import os
 import re
@@ -27,28 +28,12 @@ HERE = Path(__file__).resolve().parent
 ASSETS = HERE.parent / "assets"
 W, H = 1242, 1660                      # 小红书 3:4 的推荐尺寸
 TYPE_LABEL = {"cover": "封面", "content": "内页", "end": "结尾"}
-LAYOUTS = {
-    "cover": ("big-title", "photo", "split", "grid"),
-    "content": ("points", "cards", "steps", "compare", "quote", "photo-text", "text"),
-    "end": ("end",),
-}
-# 发布前建议自查的词。只是提醒，是否保留由作者判断。
-BANNED = [
-    ("极限词", "最佳"), ("极限词", "最好用"), ("极限词", "最强"), ("极限词", "最高级"), ("极限词", "最低价"),
-    ("极限词", "最全"), ("极限词", "最优"), ("极限词", "最先进"), ("极限词", "最专业"), ("极限词", "最权威"),
-    ("极限词", "最有效"), ("极限词", "第一品牌"), ("极限词", "行业第一"), ("极限词", "全网第一"),
-    ("极限词", "销量第一"), ("极限词", "排名第一"), ("极限词", "遥遥领先"), ("极限词", "No.1"), ("极限词", "TOP1"),
-    ("绝对化", "国家级"), ("绝对化", "世界级"), ("绝对化", "顶级"), ("绝对化", "顶尖"), ("绝对化", "极品"),
-    ("绝对化", "王牌"), ("绝对化", "首选"), ("绝对化", "唯一"), ("绝对化", "绝无仅有"), ("绝对化", "史无前例"),
-    ("绝对化", "万能"), ("绝对化", "永久"), ("绝对化", "绝对"), ("绝对化", "独家"), ("绝对化", "100%"),
-    ("绝对化", "百分百"), ("绝对化", "零风险"),
-    ("功效承诺", "根治"), ("功效承诺", "治愈"), ("功效承诺", "特效"), ("功效承诺", "祖传"),
-    ("功效承诺", "一次见效"), ("功效承诺", "立竿见影"), ("功效承诺", "包过"), ("功效承诺", "保过"),
-    ("功效承诺", "稳赚不赔"), ("功效承诺", "躺赚"), ("功效承诺", "日入过万"), ("功效承诺", "月入十万"),
-    ("诱导催促", "秒杀"), ("诱导催促", "抢购"), ("诱导催促", "万人疯抢"), ("诱导催促", "错过再等一年"),
-    ("站外引流", "加微信"), ("站外引流", "微信号"), ("站外引流", "加V"), ("站外引流", "VX"), ("站外引流", "转账"),
-    ("站外引流", "点击链接"), ("站外引流", "代购"), ("站外引流", "高仿"), ("站外引流", "复刻"), ("站外引流", "原单"),
-]
+# 每种页面能用的版式，和 plan、lint 共用 assets/layouts.json 这一份。封面和内页的新版式换的是骨架（大字报、备忘录、对话……），不只是配色。
+LAYOUTS = {"cover": (), "content": (), "end": ()}
+SPARSE_LAYOUTS = ()
+# 用到可选字体的字体族：缺字体时提醒一次
+OPTIONAL_FONT_FAMILIES = {"hand": "xiaolai", "kai": "wenkai", "display": "smiley"}
+# 发布前建议自查的词在 assets/lint-rules.json 的 banned 里（和 lint 共用），见 load_banned()。只是提醒，是否保留由作者判断。
 
 
 class DeckError(Exception):
@@ -72,6 +57,54 @@ def load_assets():
         return {name: (ASSETS / name).read_text(encoding="utf-8") for name in ("template.html", "card.css", "card.js")}
     except OSError as exc:
         raise DeckError("模板文件缺失：%s" % exc)
+
+
+def load_layouts():
+    """版式清单（assets/layouts.json）。读不了就用内置的一份，保证渲染器自己也能跑。"""
+    fallback = {
+        "cover": ["big-title", "photo", "split", "grid", "poster", "number", "headline", "split-title", "sticky", "note", "chat"],
+        "content": ["points", "cards", "steps", "compare", "quote", "photo-text", "text",
+                    "table", "stats", "checklist", "clip", "timeline", "callout", "note", "chat"],
+        "end": ["end", "end-note"],
+        "sparse": ["quote", "photo-text", "callout", "stats", "chat", "clip", "timeline"],
+    }
+    try:
+        data = load_json(ASSETS / "layouts.json", "layouts.json")
+        out = {k: tuple(data[k]) for k in ("cover", "content", "end")}
+        if not all(out.values()):
+            raise ValueError("版式清单不能为空")
+        return out, tuple(data.get("sparse", fallback["sparse"]))
+    except (DeckError, KeyError, TypeError, ValueError):
+        return {k: tuple(v) for k, v in fallback.items() if k != "sparse"}, tuple(fallback["sparse"])
+
+
+LAYOUTS, SPARSE_LAYOUTS = load_layouts()
+
+
+def load_banned():
+    """合规自查词，和 lint 共用 assets/lint-rules.json 里的 banned（[类别, 词]）。"""
+    data = load_json(ASSETS / "lint-rules.json", "lint-rules.json")
+    rows = data.get("banned") if isinstance(data, dict) else None
+    if not isinstance(rows, list) or not rows:
+        raise DeckError("lint-rules.json 里的 banned 不能为空")
+    out = []
+    for row in rows:
+        if isinstance(row, list) and len(row) == 2 and all(isinstance(x, str) and x.strip() for x in row):
+            out.append((row[0], row[1]))
+    if not out:
+        raise DeckError("lint-rules.json 里的 banned 格式不对，每项应是 [类别, 词]")
+    return out
+
+
+def load_fonts():
+    """可选字体的 @font-face（fonts.py 负责下载）。fonts.py 不在或读不了时当作没装，不影响渲染。"""
+    try:
+        spec = importlib.util.spec_from_file_location("xhs_fonts", HERE / "fonts.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod.font_css(mod.default_dir())
+    except Exception:
+        return "", sorted(OPTIONAL_FONT_FAMILIES.values())
 
 
 # ---------------------------------------------------------------- 风格
@@ -113,9 +146,11 @@ def page_type(page, i):
             raise DeckError("第 %d 页：版式 %r 不能用于%s页，可用：%s"
                             % (i + 1, layout, TYPE_LABEL[t], "、".join(LAYOUTS[t])))
         return t, layout or ("big-title" if t == "cover" else "end" if t == "end" else "points")
-    for t, names in LAYOUTS.items():
-        if layout in names:
-            return t, layout
+    hits = [t for t, names in LAYOUTS.items() if layout in names]
+    if len(hits) == 1:
+        return hits[0], layout
+    if len(hits) > 1:
+        raise DeckError("第 %d 页：版式 %r 既能做封面也能做内页，请写明 type（cover 或 content）" % (i + 1, layout))
     raise DeckError("第 %d 页缺少 type（cover / content / end），或 layout %r 无效" % (i + 1, layout))
 
 
@@ -166,7 +201,7 @@ def all_text(value):
                 yield s
 
 
-def scan_banned(deck, nums=None):
+def scan_banned(deck, banned, nums=None):
     hits, seen = [], set()
     nums = nums or list(range(1, len(deck["pages"]) + 1))
     copy = deck.get("copy") or {}
@@ -177,7 +212,7 @@ def scan_banned(deck, nums=None):
               for n, p in zip(nums, deck["pages"])]
     for where, value in zones:
         text = "\n".join(all_text(value)).lower()
-        for kind, word in BANNED:
+        for kind, word in banned:
             if word.lower() in text and (where, word) not in seen:
                 seen.add((where, word))
                 hits.append({"kind": kind, "word": word, "where": where})
@@ -268,9 +303,9 @@ def sweep_profiles():
             pass
 
 
-def build_html(assets, payload):
+def build_html(assets, payload, font_css=""):
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    return (assets["template.html"].replace("/*__CARD_CSS__*/", assets["card.css"])
+    return (assets["template.html"].replace("/*__CARD_CSS__*/", (font_css + "\n" if font_css else "") + assets["card.css"])
             .replace("/*__CARD_JS__*/", assets["card.js"])
             .replace("/*__PAGE_DATA__*/", data))
 
@@ -406,6 +441,7 @@ def run(args):
 
     missing = normalize_images(deck, deck_path.parent, nums)
     assets = load_assets()
+    font_css, missing_fonts = load_fonts()
     browser = find_browser(args.browser)
     sweep_profiles()
     profile = tempfile.mkdtemp(prefix="xhs-note-chrome-")
@@ -427,17 +463,17 @@ def run(args):
             html_path, png = build_dir / ("p%02d.html" % (i + 1)), out_dir / rel
             payload = {"deck": {"meta": deck.get("meta") or {}}, "style": styles[i], "page": page,
                        "index": (num - 1) if not alts[i] else 0, "total": main_total, "order": order}
-            html_path.write_text(build_html(assets, payload), encoding="utf-8")
+            html_path.write_text(build_html(assets, payload, font_css), encoding="utf-8")
             fit, err = render_page(browser, html_path.resolve().as_uri(), png, profile, args.scale, 60)
             entry = {"n": num, "file": rel, "type": page["_type"], "layout": page["_layout"],
-                     "k": None, "fill": None, "title": None, "overflow": False, "hx": [], "broken": []}
+                     "k": None, "fill": None, "title": None, "overflow": False, "hx": [], "orphans": [], "broken": []}
             if alts[i]:
                 entry["alt"] = True
             if err or not png.is_file():
                 failed.append(num)
                 entry["error"] = err or "没有生成图片"
             else:
-                entry.update({k: fit.get(k) for k in ("k", "fill", "title", "overflow", "hx", "broken")})
+                entry.update({k: fit.get(k) for k in ("k", "fill", "title", "overflow", "hx", "orphans", "broken")})
             entries.append(entry)
     finally:
         remove_dir(profile)
@@ -465,15 +501,23 @@ def run(args):
             warnings.append("%s字号缩到 %d%%，建议删减文字" % (at, round(k * 100)))
         if e["hx"]:
             warnings.append("%s有文字超出宽度（%s），请缩短标题或加换行" % (at, "、".join(e["hx"])))
+        if e.get("orphans"):
+            suggestions.append("%s有孤字行（%s）：自动换行把词切开了，最后一行只剩一两个字。在词与词之间加 \\n 手动断行"
+                               % (at, "、".join(e["orphans"])))
         if e["broken"]:
             warnings.append("%s有 %d 张图片加载失败，检查路径" % (at, len(e["broken"])))
-        if "error" not in e and e["type"] == "content" and e["layout"] not in ("quote", "photo-text") and (e["fill"] or 0) < 0.55:
+        if "error" not in e and e["type"] == "content" and e["layout"] not in SPARSE_LAYOUTS and (e["fill"] or 0) < 0.55:
             suggestions.append("%s内容偏少（只占版心 %d%%），可补充要点或与相邻页合并" % (at, round(e["fill"] * 100)))
-    compliance = scan_banned(deck, nums)
+    compliance = scan_banned(deck, load_banned(), nums)
     if compliance:
         suggestions.append("发布前建议自查这些词：" + "、".join(
             "%s（%s，%s）" % (h["word"], h["kind"], h["where"]) for h in compliance))
     suggestions += copy_notes
+    used_fams = {v for s in styles for v in ((s.get("font") or {}).get("title"), (s.get("font") or {}).get("body")) if v}
+    lack = sorted({OPTIONAL_FONT_FAMILIES[f] for f in used_fams if f in OPTIONAL_FONT_FAMILIES and OPTIONAL_FONT_FAMILIES[f] in missing_fonts})
+    if lack:
+        suggestions.append("这套笔记用到了手写体或展示体，但本机没装可选字体（缺：%s），现在显示的是系统回退字体。"
+                           "运行 zcode-python scripts/fonts.py install 装上后重新渲染，手写感才出得来" % "、".join(lack))
     report = {
         "ok": not failed, "clean": not failed and not warnings and not suggestions,
         "deck": str(deck_path), "out": str(out_dir), "images": str(images_dir), "browser": str(browser),
@@ -481,6 +525,7 @@ def run(args):
         "rendered": [e["n"] for e in entries],
         "failed": failed, "pages": entries,
         "warnings": warnings, "suggestions": suggestions, "compliance": compliance,
+        "fonts": {"missing": missing_fonts},
         "copy": "文案.md" if has_copy else None, "preview": "preview.html",
     }
     (out_dir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

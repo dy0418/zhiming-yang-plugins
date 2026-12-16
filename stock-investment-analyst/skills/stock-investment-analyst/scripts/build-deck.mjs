@@ -90,7 +90,9 @@ const blockHeight = (text, boxW, fontSize) => (countLines(text, boxW, fontSize) 
 function fitSize(text, boxW, boxH, sizes, where) {
   for (const fontSize of sizes) if (blockHeight(text, boxW, fontSize) <= boxH) return fontSize;
   const min = sizes[sizes.length - 1];
-  const room = Math.floor(((boxH - 0.06) * 72) / (min * LINE)) * Math.floor((boxW * 72) / min);
+  // 最小字号下能排几行、每行几个字；估出来不足一行时按一行报，免得出现「压到 0 字以内」
+  const lines = Math.max(1, Math.floor(((boxH - 0.06) * 72) / (min * LINE)));
+  const room = lines * Math.floor(((boxW * 72) / min) * (1 / 1.05));
   warnings.push(`${where}：文字放不下，已用最小字号 ${min}pt，建议压到 ${room} 字以内`);
   return min;
 }
@@ -267,6 +269,9 @@ function groupRows(s, items, { x, y, w, h, labelW, where, sizes = [16, 15, 14, 1
   s.addText("个股投资决策报告", text({ x: M, y: 0.8, w: lw, h: 0.35, fontSize: 16, color: C.onDarkMuted, charSpacing: 3 }));
   const headline = str(meta.headline) || str(S.verdict.thesis) || "投资决策报告";
   const size = fitSizeLabel(headline, lw, 2.5, [38, 36, 32, 30, 28, 26, 24, 22], "封面标题");
+  const wrapped = headline.split("\n").findIndex((line) => countLines(line, lw, size) > 1);
+  // 兜底到最小字号仍要折行时 fitSizeLabel 已经提示过，这里只管「字号没问题但某一行太长」
+  if (wrapped !== -1 && countLines(headline.split("\n")[wrapped], lw, size) > 1 && size > 22) warnings.push(`封面标题第 ${wrapped + 1} 行会自动折行：建议用换行在合适的位置断开，或把这一行压到 ${Math.floor(((lw * 72) / size) * (1 / 1.05))} 字以内`);
   s.addText(headline, text({ x: M, y: 1.4, w: lw, h: blockHeight(headline, lw, size), fontSize: size, bold: true, color: C.onDark, valign: "top" }));
   const title = `${str(meta.name)}（${str(meta.code)}）`;
   s.addText(title, text({ x: M, y: 4.25, w: lw, h: 0.7, fontSize: fitSizeLines(title, lw, 0.7, [36, 32, 28, 24], "封面公司名"), bold: true, color: C.onDark }));
@@ -313,23 +318,35 @@ function groupRows(s, items, { x, y, w, h, labelW, where, sizes = [16, 15, 14, 1
     hair(s, y - 0.06, lx, lw);
   }
   if (invalidation) listBlock(s, [invalidation], lx, y + 0.02, lw, BOTTOM - y - 0.02, "证伪条件", C.neg, "结论左栏");
-  const rowH = (BOTTOM - top) / items.length;
-  items.forEach((item, i) => {
-    const ry = top + i * rowH;
-    if (i > 0) hair(s, ry, rx, rw);
-    s.addText(String(i + 1).padStart(2, "0"), text({ x: rx, y: ry + 0.12, w: 0.6, h: 0.5, fontSize: 22, bold: true, color: C.faint }));
+  // 每条要点先按平均行高选一组字号（导语加正文放得下的最大的一组），行高再按各自的实际高度分配：
+  // 正文需要两行时整条变高，不会压到下一条上；多出来的空白平均分给各行
+  const pad = 0.08, gap = 0.03, tw = rw - 0.75;
+  const POINT_SIZES = [[22, 17], [20, 16], [19, 15], [18, 14], [17, 14], [17, 13], [16, 13], [16, 12], [15, 12], [15, 11], [14, 10]];
+  const fitted = items.map((item, i) => {
     const lead = str(item.lead), body = str(item.text);
-    let cy = ry + 0.14;
-    if (lead) {
-      const size = fitSizeLabel(lead, rw - 0.75, rowH - 0.34, [22, 20, 19, 18, 17, 16, 15], `结论 ${i + 1} 的导语`);
-      s.addText(lead, text({ x: rx + 0.75, y: cy, w: rw - 0.75, h: blockHeight(lead, rw - 0.75, size), fontSize: size, bold: true, color: C.ink }));
-      cy += blockHeight(lead, rw - 0.75, size) + 0.03;
+    const fair = (BOTTOM - top) / items.length - 2 * pad;
+    let choice = null;
+    for (const [leadSize, bodySize] of POINT_SIZES) {
+      const lines = body ? countLines(body, tw, bodySize) : 0;
+      const height = ((lead ? leadSize : 0) * LINE + lines * bodySize * LINE) / 72 + (lead && body ? gap : 0);
+      choice = { lead, body, leadSize, bodySize, height, lines };
+      if (height <= fair) break;
     }
-    if (body) {
-      const avail = Math.max(0.3, ry + rowH - 0.1 - cy);
-      const size = fitSize(body, rw - 0.75, avail, [17, 16, 15, 14, 13, 12], `结论 ${i + 1} 的正文`);
-      s.addText(body, text({ x: rx + 0.75, y: cy, w: rw - 0.75, h: blockHeight(body, rw - 0.75, size), fontSize: size, color: C.text }));
+    if (choice.height > fair) warnings.push(`结论 ${i + 1} 的正文：文字放不下，已用最小字号，建议压到 ${2 * Math.floor(((tw * 72) / 12) * (1 / 1.05))} 字以内`);
+    return choice;
+  });
+  const spare = Math.max(0, BOTTOM - top - fitted.reduce((sum, item) => sum + item.height + 2 * pad, 0)) / items.length;
+  let ry = top;
+  fitted.forEach((item, i) => {
+    if (i > 0) hair(s, ry, rx, rw);
+    s.addText(String(i + 1).padStart(2, "0"), text({ x: rx, y: ry + pad, w: 0.6, h: 0.5, fontSize: 22, bold: true, color: C.faint }));
+    let cy = ry + pad;
+    if (item.lead) {
+      s.addText(item.lead, text({ x: rx + 0.75, y: cy, w: tw, h: (item.leadSize * LINE) / 72, fontSize: item.leadSize, bold: true, color: C.ink }));
+      cy += (item.leadSize * LINE) / 72 + gap;
     }
+    if (item.body) s.addText(item.body, text({ x: rx + 0.75, y: cy, w: tw, h: (item.lines * item.bodySize * LINE) / 72, fontSize: item.bodySize, color: C.text }));
+    ry += item.height + 2 * pad + spare;
   });
 }
 
@@ -413,15 +430,26 @@ if (annual.length || quarters.length) {
       const notesH = notes.length ? 0.78 + notes.length * 0.44 : 0;
       let y = top + 0.38;
       const room = Math.min(0.8, (BOTTOM - y - notesH) / metrics.length);
-      metrics.forEach((item, i) => {
+      const nameW = 1.9, remarkH = 0.21, valueW = lw - 1.9;
+      const VALUE_SIZES = [24, 22, 20, 18, 16, 15, 14];
+      const lineH = (fontSize) => (fontSize * LINE) / 72;
+      // 所有数值用同一个字号：取每个数值在自己的格子里都放得下的最大字号。带说明小字的数值上方还要给小字留一行，
+      // 所以它的高度比别的小，字号按它来定，整列才整齐
+      const cells = metrics.map((item) => ({ ...item, remark: str(item.note), valueH: room - (str(item.note) ? remarkH : 0) }));
+      let valueSize = VALUE_SIZES[0];
+      for (const cell of cells) {
+        const fit = VALUE_SIZES.find((fontSize) => lineH(fontSize) <= cell.valueH && countLines(str(cell.value), valueW, fontSize) === 1);
+        if (!fit) warnings.push(`指标「${str(cell.label)}」的数值：文字放不下，已用最小字号 ${VALUE_SIZES[VALUE_SIZES.length - 1]}pt，建议压到 ${Math.floor(((valueW * 72) / 14) * (1 / 1.05))} 字以内`);
+        valueSize = Math.min(valueSize, fit ?? VALUE_SIZES[VALUE_SIZES.length - 1]);
+      }
+      cells.forEach((cell, i) => {
         if (i > 0) hair(s, y, M, lw);
-        const value = str(item.value), name = str(item.label), remark = str(item.note);
+        const name = str(cell.label), value = str(cell.value), remark = cell.remark;
         const color = /命中|超过|为负|不足/.test(remark) && !/正常|没有/.test(remark) ? C.amber : C.ink;
-        s.addText(name, text({ x: M, y, w: 2.1, h: room, fontSize: fitSizeLabel(name, 2.1, room - 0.1, [16, 15, 14, 13], `指标「${name}」`), color: C.text, valign: "middle" }));
-        // 有说明小字时，数值占行的上部，小字贴在行底，两者不重叠
-        const valueH = remark ? room - 0.22 : room;
-        s.addText(value, text({ x: M + 2.1, y, w: lw - 2.1, h: valueH, fontSize: fitSize(value, lw - 2.1, valueH - 0.06, [24, 22, 20, 18, 16, 14], `指标「${name}」的数值`), bold: true, color, align: "right", valign: "middle" }));
-        if (remark) s.addText(remark, text({ x: M + 2.1, y: y + room - 0.24, w: lw - 2.1, h: 0.22, fontSize: 12, color: C.muted, align: "right" }));
+        s.addText(name, text({ x: M, y, w: nameW, h: room, fontSize: fitSizeLabel(name, nameW, room - 0.1, [16, 15, 14, 13], `指标「${name}」`), color: C.text, valign: "middle" }));
+        // 数值占行的上部（没有小字时占满一行并垂直居中），小字贴在行底，两者不重叠
+        s.addText(value, text({ x: M + nameW, y, w: valueW, h: cell.valueH, fontSize: valueSize, bold: true, color, align: "right", valign: "middle" }));
+        if (remark) s.addText(remark, text({ x: M + nameW, y: y + room - remarkH, w: valueW, h: remarkH, fontSize: 12, color: C.muted, align: "right" }));
         y += room;
       });
       if (notes.length) listBlock(s, notes, M, y + 0.1, lw, BOTTOM - y - 0.1, "提示", C.amber, "财务提示");

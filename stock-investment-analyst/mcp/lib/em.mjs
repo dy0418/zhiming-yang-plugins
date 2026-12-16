@@ -1,6 +1,6 @@
 // 东方财富行情页面背后的公开接口：只负责拼地址、取数、解字段，不做分析。
 // 地址与字段都是 2026-12 实测的，接口变更时在这里集中修。
-import { num } from "./format.mjs";
+import { num, round } from "./format.mjs";
 
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 const SUGGEST_TOKEN = "D43BF722C8E33BDC906FB84D85E326E8";
@@ -36,7 +36,11 @@ const QUOTE_FIELDS = "f43,f44,f45,f46,f47,f48,f57,f58,f59,f60,f86,f84,f85,f116,f
 
 /**
  * 单只标的的实时快照。这个接口的数值是放大过的：价格按 f59 位小数放大，
- * 市盈率市净率按两位小数放大，每股收益、每股净资产与净资产收益率不放大。
+ * 市盈率市净率按两位小数放大，每股净资产不放大。
+ *
+ * 有两个字段不用：f55 的每股收益和 f173 的净资产收益率不是最新的，实测贵州茅台的每股收益停在一年前，
+ * 需要精确的每股收益和净资产收益率时用财务数据。市净率也不直接用 f167：它有时按旧一期的净资产算
+ * （实测贵州茅台、工商银行），A 股个股有每股净资产时，用现价除以它，和每日估值表一致。
  */
 export async function quote(http, secid, ttlMs = 15_000) {
   const { json } = await http.json(`${QUOTE}/stock/get?secid=${encode(secid)}&fields=${QUOTE_FIELDS}`, { headers: QUOTE_HEADERS, ttlMs });
@@ -51,11 +55,14 @@ export async function quote(http, secid, ttlMs = 15_000) {
     const n = num(value);
     return n === null ? null : n / 100;
   };
+  const last = price(data.f43);
+  const bps = num(data.f92);
+  const derivedPb = /^(0|1)\./.test(secid) && last > 0 && bps > 0 ? round(last / bps, 2) : null;
   return {
     secid,
     code: String(data.f57 ?? ""),
     name: String(data.f58 ?? ""),
-    price: price(data.f43),
+    price: last,
     prevClose: price(data.f60),
     open: price(data.f46),
     high: price(data.f44),
@@ -68,16 +75,14 @@ export async function quote(http, secid, ttlMs = 15_000) {
     floatShares: num(data.f85),
     marketCap: num(data.f116),
     floatMarketCap: num(data.f117),
-    eps: num(data.f55),
-    bps: num(data.f92),
+    bps,
     peDynamic: ratio(data.f162),
     peStatic: ratio(data.f163),
     peTtm: ratio(data.f164),
-    pb: ratio(data.f167),
+    pb: derivedPb ?? ratio(data.f167),
     turnover: ratio(data.f168),
     changePct: ratio(data.f170),
     amplitude: ratio(data.f171),
-    roeYtd: num(data.f173),
     high52w: price(data.f174),
     low52w: price(data.f175),
     industry: String(data.f127 ?? ""),

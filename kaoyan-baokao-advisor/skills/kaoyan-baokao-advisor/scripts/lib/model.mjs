@@ -30,6 +30,9 @@ export const SAFE = "稳妥";
 
 const MAX_TOTAL = 500;
 
+/** 输入数据不合法。只有这一类错误会被转成「无法测算」的提示；程序错误照常抛出，不混在用户输入的问题里。 */
+export class InputError extends Error {}
+
 /** 三角分布：low ≤ exp ≤ high，整数格点上的概率质量，总和为 1。max 是满分。 */
 export function triangular(low, exp, high, max = MAX_TOTAL) {
   const lo = clamp(Math.round(Number(low)), 0, max);
@@ -112,7 +115,7 @@ export function scoreDistribution(candidate, profile = {}) {
   const who = [candidate.school, candidate.major].filter(Boolean).join(" ") || candidate.id || "候选专业";
   for (const s of subjects) {
     const full = Number(s.full) || MAX_TOTAL;
-    if (!ordered(s.est, full)) throw new Error(`${who} 的科目「${s.name || ""}」估分应满足 保守 ≤ 正常 ≤ 乐观，且不超过满分 ${full}，收到的是 ${s.est.join("/")}`);
+    if (!ordered(s.est, full)) throw new InputError(`${who} 的科目「${s.name || ""}」估分应满足 保守 ≤ 正常 ≤ 乐观，且不超过满分 ${full}，收到的是 ${s.est.join("/")}`);
   }
   if (subjects.length >= 2) {
     let dist = null;
@@ -129,7 +132,7 @@ export function scoreDistribution(candidate, profile = {}) {
   }
   const total = triple(candidate.est) ? candidate.est : profile.est;
   if (!triple(total)) return null;
-  if (!ordered(total, MAX_TOTAL)) throw new Error(`${who} 的总分估分应满足 保守 ≤ 正常 ≤ 乐观，且不超过 500，收到的是 ${total.join("/")}`);
+  if (!ordered(total, MAX_TOTAL)) throw new InputError(`${who} 的总分估分应满足 保守 ≤ 正常 ≤ 乐观，且不超过 500，收到的是 ${total.join("/")}`);
   return { dist: triangular(total[0], total[1], total[2], MAX_TOTAL), bySubject: false, low: Number(total[0]), exp: Number(total[1]), high: Number(total[2]), maxScore: MAX_TOTAL };
 }
 
@@ -211,6 +214,7 @@ export function assessCandidate(c, profile = {}, overrides = {}) {
   try {
     score = scoreDistribution(c, profile);
   } catch (error) {
+    if (!(error instanceof InputError)) throw error; // 程序错误不是考生的输入问题，照常抛出
     return { id: c.id, status: "bad-score", reason: error.message };
   }
   if (!score) quality.push("考生没有给估分，只出锚点，不出把握估计");

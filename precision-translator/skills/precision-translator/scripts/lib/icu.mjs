@@ -86,6 +86,9 @@ export function parseArg(s, start) {
       type = typeName[0];
       i = ws(s, i + type.length);
       if (CHOICE_TYPES.has(type)) {
+        // 分支参数的类型名后面必须还有逗号：{name, plural, one {…} other {…}}
+        if (s[i] !== ",") return null;
+        i = ws(s, i + 1);
         const cases = [];
         for (;;) {
           i = ws(s, i);
@@ -136,12 +139,16 @@ export function collectVariables(node, text) {
   return out.sort();
 }
 
-/** 危险撇号的位置：单撇号紧挨在 { } | 前面。ICU 会把它当作引号起点，后面的占位符就失效了。 */
+/** 危险撇号的位置：单撇号紧挨在 { } | 前面。ICU 会把它当作引号起点，后面的占位符就失效了。'' 是已转义的字面撇号，不算。 */
 export function riskyApostrophes(text) {
   const out = [];
   for (let i = 0; i < text.length; i += 1) {
-    if (text[i] !== "'" || text[i + 1] === "'") continue;
-    if (text[i + 1] === "{" || text[i + 1] === "}" || text[i + 1] === "|") out.push(i);
+    if (text[i] !== "'") continue;
+    if (text[i + 1] === "'") {
+      i += 1;
+      continue;
+    }
+    if ("{}|".includes(text[i + 1] ?? "")) out.push(i);
   }
   return out;
 }

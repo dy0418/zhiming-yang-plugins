@@ -30,8 +30,8 @@ const HELP = `AI 音乐爆款全链路
                                            [--hook "钩子句"] [--duration-sec 秒] [--note 说明]
                                            把一条生成结果登记进项目（网页端生成的也可以）
   probe <音频文件> [--json [结果.json]]      时长、采样率、响度、真峰值、首尾静音
-  cut-plan <项目目录> --take t001 [--lengths 15,30,60] [--json [方案.json]]
-                                           短视频切片方案和歌词字幕（LRC / SRT）
+  cut-plan <项目目录> --take t001 [--lengths 15,30,60] [--lead 1] [--json [方案.json]]
+                                           短视频切片方案和歌词字幕（LRC / SRT）；--lead 是副歌前预留的秒数
   clip <项目目录> --take t001 --length 15 [--start 秒] [--dry-run]
                                            按方案切出一段 MP3（需要 ffmpeg）
   score <项目目录> [--take t001] [--json [结果.json]]
@@ -40,6 +40,23 @@ const HELP = `AI 音乐爆款全链路
                                            发布后的数据复盘
 
 阶段：brief 立项 / lyrics 歌词 / prompts 提示词 / generate 生成 / review 审听 / cut 剪辑 / release 发布包 / metrics 复盘。`;
+
+// 每个命令认哪些选项。写错的选项直接报错，不当成没写：--lenghts 这样的笔误如果被悄悄忽略，结果看起来还是对的
+const OPTIONS = {
+  doctor: [],
+  init: ["title", "language", "instrumental"],
+  status: [],
+  done: ["allow-missing", "note"],
+  reopen: [],
+  "lyric-check": ["target-seconds", "long-line", "json"],
+  "prompt-build": ["provider", "json"],
+  "take-add": ["file", "provider", "model", "sections", "hook", "duration-sec", "note"],
+  probe: ["json"],
+  "cut-plan": ["take", "lengths", "lead", "json"],
+  clip: ["take", "length", "start", "dry-run"],
+  score: ["take", "json"],
+  metrics: ["file", "json"],
+};
 
 function parseArgs(argv) {
   const positional = [];
@@ -69,6 +86,8 @@ const number = (value, label) => {
 };
 /** --json 不带值时用默认位置，带值就写到指定文件；返回 null 表示不写。 */
 const jsonTarget = (flag, fallback) => (flag === undefined ? null : flag === true ? fallback : path(flag, "JSON 输出路径"));
+/** 阶段的正式产物：不带 --json 也写到默认位置，带了就改写到指定文件。 */
+const artifactTarget = (flag, fallback) => (flag === undefined || flag === true ? fallback : path(flag, "输出路径"));
 
 async function loadLyrics(projectDir, targetSeconds) {
   const file = join(projectDir, "lyrics.md");
@@ -100,7 +119,7 @@ async function promptBuildCommand(projectDir, flags) {
   const plan = buildPrompts({ brief, report });
   const wanted = String(flags.provider ?? "all").toLowerCase();
   if (wanted !== "all" && !plan.providers[wanted]) throw new CliError(`--provider 只能是 mureka、google、elevenlabs 或 all：${wanted}`);
-  const target = jsonTarget(flags.json, join(projectDir, "prompts.json"));
+  const target = artifactTarget(flags.json, join(projectDir, "prompts.json"));
   if (target) await writeJson(target, plan);
   const lines = [`「${brief.title || "未命名"}」${brief.instrumental ? "（纯音乐）" : ""}　歌词 ${report.totals.lines} 行，估算 ${formatSec(report.timeline.centralSec)}`];
   for (const issue of briefIssues) lines.push(`${issue.level === "warn" ? "!" : "·"} 立项：${issue.message}`);
@@ -160,7 +179,7 @@ async function cutPlanCommand(projectDir, flags) {
   const lengths = typeof flags.lengths === "string" ? flags.lengths.split(",").map((item) => number(item.trim(), "--lengths")) : DEFAULT_LENGTHS;
   if (lengths.some((length) => length < 3 || length > 600)) throw new CliError("--lengths 每个长度要在 3–600 秒之间。");
   const plan = planCuts(take, { lengths, leadInSeconds: flags.lead === undefined ? 1 : number(flags.lead, "--lead") });
-  const target = jsonTarget(flags.json, join(projectDir, "cut-plan.json"));
+  const target = artifactTarget(flags.json, join(projectDir, "cut-plan.json"));
   if (target) {
     await writeJson(target, plan);
     if (plan.subtitles) {
@@ -234,6 +253,11 @@ async function main() {
   const { positional, flags } = parseArgs(process.argv.slice(2));
   const [command, target] = positional;
   if (!command || command === "--help" || command === "help" || flags.help) return console.log(HELP);
+  const allowed = OPTIONS[command];
+  if (!allowed) throw new CliError(`没有这个命令：${command}。运行 --help 查看全部命令。`);
+  for (const key of Object.keys(flags)) {
+    if (!allowed.includes(key)) throw new CliError(`${command} 没有这个选项：--${key}。可用的选项：${allowed.map((item) => `--${item}`).join("、") || "无"}。`);
+  }
   switch (command) {
     case "doctor":
       return console.log(doctorCommand());

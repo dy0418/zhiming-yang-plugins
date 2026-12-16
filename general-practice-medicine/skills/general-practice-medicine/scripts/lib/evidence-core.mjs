@@ -29,7 +29,8 @@ export function decodeEntities(s) {
   });
 }
 
-export const stripTags = (s) => String(s ?? "").replace(/<\/?[a-zA-Z][^>]*>/g, " ");
+// 题名和期刊名里的 <i>、<sup> 是行内格式，去掉时不能留下空格（中文题名里会多出“（ 测试 ）”这样的空当）
+export const stripTags = (s) => String(s ?? "").replace(/<\/?[a-zA-Z][^>]*>/g, "");
 
 /** 去标签、解实体、压空白。数据库返回的题名和期刊名常带 <i>、<sup> 这类标签。 */
 export const clean = (s) => decodeEntities(stripTags(s)).replace(/\s+/g, " ").trim();
@@ -60,18 +61,38 @@ export function levenshtein(a, b) {
   return prev[b.length];
 }
 
+/** 一段规范化题名是否是另一段的开头。PubMed 常在题名后面挂副标题或协作组名，这种情形不能按“不相符”处理。 */
+export function titleContains(a, b) {
+  const x = normalizeTitle(a);
+  const y = normalizeTitle(b);
+  return x !== y && !!x && !!y && (x.startsWith(y) || y.startsWith(x));
+}
+
 /** 两个题名的相似度：1 完全一致，0 毫不相干。只比较规范化后的字母和数字。 */
 export function similarity(a, b) {
   const x = normalizeTitle(a);
   const y = normalizeTitle(b);
   if (!x || !y) return 0;
   if (x === y) return 1;
-  return Math.round((1 - levenshtein(x, y) / Math.max(x.length, y.length)) * 1000) / 1000;
+  const byEdit = 1 - levenshtein(x, y) / Math.max(x.length, y.length);
+  // 一段是另一段的开头：短的越长、占长的比例越高，越接近一致
+  const byContainment = titleContains(a, b) ? 0.85 + (0.13 * Math.min(x.length, y.length)) / Math.max(x.length, y.length) : 0;
+  return Math.round(Math.max(byEdit, byContainment) * 1000) / 1000;
 }
 
 /** 相似度换成人话。 */
 export function matchLevel(sim) {
   return sim >= 0.98 ? "题名一致" : sim >= 0.9 ? "高度相近" : sim >= 0.75 ? "部分相符" : "不相符";
+}
+
+/** DOI 统一成可比的小写形式：去掉 doi: 前缀、doi.org 网址和结尾的标点。 */
+export function normalizeDoi(s) {
+  return String(s ?? "")
+    .trim()
+    .replace(/^doi:\s*/i, "")
+    .replace(/^https?:\/\/(dx\.)?doi\.org\//i, "")
+    .toLowerCase()
+    .replace(/[.,;]+$/, "");
 }
 
 // ---------- 三家接口的返回结果解析成同一种记录 ----------
@@ -103,10 +124,57 @@ export function parsePubmedSummary(d) {
   };
 }
 
-/** 解析 PubMed efetch 返回的 XML（retmode=xml），一篇文献一条记录，摘要带小标题。 */
+// 出版社、机构的图书和文档（WHO、ADA 这些机构的指南常常是这样收录的），记成 kind: "book"。
+// 题名在 BookTitle（或章节的 ArticleTitle）里，“期刊”一栏放出版方。
+function parsePubmedBook(a) {
+  const doc = /<BookDocument>([\s\S]*?)<\/BookDocument>/.exec(a)?.[1] || a;
+  const pmid = /<PMID[^>]*>(\d+)<\/PMID>/.exec(doc)?.[1] || "";
+  const ids = {};
+  for (const x of doc.matchAll(/<ArticleId IdType="([^"]+)"[^>]*>([^<]+)<\/ArticleId>/g)) if (!(x[1] in ids)) ids[x[1]] = x[2].trim();
+  const book = clean(/<BookTitle[^>]*>([\s\S]*?)<\/BookTitle>/.exec(doc)?.[1] || "");
+  const publisher = clean(/<PublisherName>([\s\S]*?)<\/PublisherName>/.exec(doc)?.[1] || "");
+  const location = clean(/<PublisherLocation>([\s\S]*?)<\/PublisherLocation>/.exec(doc)?.[1] || "");
+  const authors = [...doc.matchAll(/<Author[^>]*>\s*<(LastName|CollectiveName)>([^<]+)<\/(?:LastName|CollectiveName)>(?:\s*<ForeName>([^<]+)<\/ForeName>)?/g)].map((x) =>
+    x[1] === "CollectiveName" ? x[2].trim() : `${x[2].trim()} ${x[3] ? x[3].trim().split(/\s+/).map((p) => p[0]).join("") : ""}`.trim(),
+  );
+  const abstract = [...doc.matchAll(/<AbstractText([^>]*)>([\s\S]*?)<\/AbstractText>/g)].map((x) => ({
+    label: clean(decodeEntities(/Label="([^"]*)"/.exec(x[1])?.[1] || "")),
+    text: clean(x[2]),
+  }));
+  return {
+    provider: "PubMed",
+    kind: "book",
+    pmid,
+    doi: lower(ids.doi),
+    pmcid: ids.pmc || "",
+    title: clean(/<ArticleTitle[^>]*>([\s\S]*?)<\/ArticleTitle>/.exec(doc)?.[1] || book),
+    book,
+    journal: publisher,
+    publisher,
+    location,
+    date: "",
+    year: /<PubDate[^>]*>[\s\S]*?<Year>(\d{4})<\/Year>/.exec(doc)?.[1] || "",
+    volume: "",
+    issue: "",
+    pages: "",
+    authors,
+    types: [...doc.matchAll(/<PublicationType[^>]*>([^<]+)<\/PublicationType>/g)].map((x) => x[1].trim()),
+    comments: [],
+    corrections: [],
+    citation: "",
+    url: pmid ? `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` : "",
+    abstract,
+  };
+}
+
+/** 解析 PubMed efetch 返回的 XML（retmode=xml），一篇文献一条记录，摘要带小标题。期刊论文和图书文档都认。 */
 export function parsePubmedXml(xml) {
   const records = [];
-  for (const m of String(xml || "").matchAll(/<PubmedArticle>[\s\S]*?<\/PubmedArticle>/g)) {
+  for (const m of String(xml || "").matchAll(/<PubmedArticle>[\s\S]*?<\/PubmedArticle>|<PubmedBookArticle>[\s\S]*?<\/PubmedBookArticle>/g)) {
+    if (m[0].startsWith("<PubmedBookArticle")) {
+      records.push(parsePubmedBook(m[0]));
+      continue;
+    }
     const a = m[0];
     // 只认 PubmedData 里这篇文章自己的编号。参考文献列表里每条被引文献也带 ArticleId，不能混进来。
     const idList = /<PubmedData>[\s\S]*?<\/PubmedData>/.exec(a)?.[0] || "";
@@ -128,6 +196,13 @@ export function parsePubmedXml(xml) {
       label: clean(decodeEntities(/Label="([^"]*)"/.exec(x[1])?.[1] || "")),
       text: clean(x[2]),
     }));
+    // “相关评论”的明细：撤稿、勘误、关注声明各发表在哪里（出处和 PMID），提醒时带上，才知道去哪里看更正的内容。
+    // 这个列表在 MedlineCitation 下面，所以要在整篇文献的范围内找；它只会说这篇文献自己的事。
+    const corrections = [...a.matchAll(/<CommentsCorrections RefType="([^"]+)"[^>]*>([\s\S]*?)<\/CommentsCorrections>/g)].map((x) => ({
+      type: x[1],
+      pmid: /<PMID[^>]*>\s*(\d+)\s*<\/PMID>/.exec(x[2])?.[1] || "",
+      source: clean(/<RefSource>([\s\S]*?)<\/RefSource>/.exec(x[2])?.[1] || ""),
+    }));
     records.push({
       provider: "PubMed",
       pmid: summary.pmid,
@@ -136,7 +211,8 @@ export function parsePubmedXml(xml) {
       ...summary,
       date: "",
       types: [...a.matchAll(/<PublicationType[^>]*>([^<]+)<\/PublicationType>/g)].map((x) => x[1].trim()),
-      comments: [...new Set([...a.matchAll(/<CommentsCorrections RefType="([^"]+)"/g)].map((x) => x[1]))],
+      comments: [...new Set(corrections.map((c) => c.type))],
+      corrections,
       citation: "",
       url: summary.pmid ? `https://pubmed.ncbi.nlm.nih.gov/${summary.pmid}/` : "",
       abstract,
@@ -162,8 +238,8 @@ export function parseEpmc(r) {
     pages: r.pageInfo || "",
     authors: String(r.authorString || "")
       .split(",")
-      .map((s) => s.trim())
-      .filter(Boolean),
+      .map((s) => s.trim().replace(/\.$/, ""))
+      .filter((s) => s && s !== "et al"),
     types: (r.pubTypeList?.pubType || []).map(String),
     comments: [],
     citation: "",
@@ -187,7 +263,7 @@ export function parseCrossrefWork(m) {
     volume: m.volume || "",
     issue: m.issue || "",
     pages: m.page || m["article-number"] || "",
-    authors: (m.author || []).map((a) => [a.family, a.given].filter(Boolean).join(" ") || a.name || "").filter(Boolean),
+    authors: (m.author || []).map((a) => [a.family, a.given].filter(Boolean).join(" ") || a.name || "").filter(Boolean).map((s) => s.trim().replace(/\.$/, "")),
     types: m.type ? [m.type] : [],
     comments: [],
     citation: typeof m.citation === "string" ? clean(m.citation) : "",
@@ -219,22 +295,31 @@ export function mergeRecords(records) {
 
 // ---------- 需要提醒的情况 ----------
 
-const CONCERN = {
-  RetractionIn: "该文献已被撤稿",
-  PartialRetractionIn: "该文献被部分撤稿",
-  RetractionOf: "这篇本身就是撤稿声明",
-  ExpressionOfConcernIn: "对该文献发表过关注声明",
-  ErratumIn: "该文献有勘误",
-  UpdateIn: "该文献有后续更新",
-};
+// type 是 PubMed 的文献类型（去空格、小写后整串相等），ref 是“相关评论”的 RefType。两套措辞不同，不能混着比。
+const CONCERN = [
+  { ref: "RetractionIn", type: "retractedpublication", msg: "该文献已被撤稿" },
+  { ref: "PartialRetractionIn", msg: "该文献被部分撤稿" },
+  { ref: "RetractionOf", type: "retractionofpublication", msg: "这篇本身就是撤稿声明" },
+  { ref: "ExpressionOfConcernIn", type: "expressionofconcern", msg: "对该文献发表过关注声明" },
+  { ref: "ErratumIn", msg: "该文献有勘误" },
+  { ref: "UpdateIn", msg: "该文献有后续更新" },
+];
 
-/** 撤稿、勘误、关注声明。PubMed 的文献类型和“相关评论”里都会标。 */
-export function concernNotes(types = [], comments = []) {
+/**
+ * 撤稿、勘误、关注声明。PubMed 的文献类型和“相关评论”里都会标。
+ * corrections 是“相关评论”的明细（类型、出处、PMID），带上它是为了让人知道去哪里看更正的内容。
+ */
+export function concernNotes(types = [], comments = [], corrections = []) {
   const flatTypes = types.map((t) => t.replace(/\s+/g, "").toLowerCase());
   const notes = [];
-  for (const [key, msg] of Object.entries(CONCERN)) {
-    if (flatTypes.includes(key.toLowerCase()) || comments.includes(key)) {
-      notes.push(`${msg}（${key}）。引用前必须查清被撤稿、更正的具体内容。`);
+  for (const c of CONCERN) {
+    if ((c.type && flatTypes.includes(c.type)) || comments.includes(c.ref)) {
+      const where = corrections
+        .filter((x) => x.type === c.ref)
+        .map((x) => `${x.source}${x.pmid ? `（PMID ${x.pmid}）` : ""}`.trim())
+        .filter(Boolean)
+        .join("；");
+      notes.push(`${c.msg}（${c.ref}${where ? `：${where}` : ""}）。引用前必须查清被撤稿、更正的具体内容。`);
     }
   }
   return notes;
@@ -250,19 +335,35 @@ export function authorsBrief(list) {
 
 /** 参考文献格式的一条：作者. 题名. 期刊. 年;卷(期):页. doi */
 export function formatCitation(r) {
-  const authors = r.authors?.length ? `${authorsBrief(r.authors)}. ` : "";
-  const title = r.title ? `${r.title.replace(/[.。]\s*$/, "")}. ` : "";
-  const journal = r.journal ? `${r.journal}. ` : "";
-  const where = r.year ? `${r.year}${r.volume ? `;${r.volume}${r.issue ? `(${r.issue})` : ""}` : ""}${r.pages ? `:${r.pages}` : ""}` : r.date;
-  return `${authors}${title}${journal}${where ? `${where}. ` : ""}${r.doi ? `doi:${r.doi}` : ""}`.trim();
+  const title = r.title?.replace(/[.。]\s*$/, "");
+  // 图书和文档：题名后面接出版方、出版地和年份，不写成期刊的“年;卷(期):页”
+  if (r.kind === "book") {
+    const head = [authorsBrief(r.authors), title].filter(Boolean).join(". ");
+    const where = [[r.publisher, r.location].filter(Boolean).join(", "), r.year].filter(Boolean).join("; ");
+    return `${head ? `${head}. ` : ""}${where ? `${where}. ` : ""}${r.doi ? `doi:${r.doi}` : r.pmid ? `PMID ${r.pmid}` : ""}`.trim();
+  }
+  const head = [authorsBrief(r.authors), title].filter(Boolean).join(". ");
+  const locator = r.year
+    ? `${r.year}${r.volume ? `;${r.volume}${r.issue ? `(${r.issue})` : ""}` : ""}${r.pages ? `:${r.pages}` : ""}`
+    : r.date || "";
+  const tail = [r.journal, locator].filter(Boolean).join(". ");
+  const body = [head, tail].filter(Boolean).join(". ");
+  return body ? body + (r.doi ? `. doi:${r.doi}` : "") : "";
 }
 
 // ---------- 全文取句 ----------
 
 /** JATS/XML 全文转成一行一句的纯文本；表格的一行并在一行里，单元格用竖线隔开。 */
 export function xmlToText(xml) {
+  const doc = String(xml || "");
+  // 丢掉题录区和参考文献：期刊名、作者、单位、版权、邮箱、文后引用全是零碎的标签，拼成“句子”没有意义，
+  // 关键词却会在那里最先命中。摘要虽然在题录区里，要单独留出来。
+  // 正文之后的表格分组（floats-group）和附录要留：PMC 的作者稿常把表格排在正文后面，关键数字多半在表里。
+  const abstracts = [...doc.matchAll(/<abstract[^>]*>[\s\S]*?<\/abstract>/g)].map((m) => m[0]);
+  const rest = doc.replace(/<front>[\s\S]*?<\/front>/, "").replace(/<ref-list[\s\S]*?<\/ref-list>/g, "");
   return decodeEntities(
-    String(xml || "")
+    [...abstracts, rest]
+      .join("\n")
       .replace(/<\?[\s\S]*?\?>/g, "")
       .replace(/<!DOCTYPE[^>[]*(\[[\s\S]*?\]\s*)?>/gi, "")
       .replace(/<!--[\s\S]*?-->/g, "")

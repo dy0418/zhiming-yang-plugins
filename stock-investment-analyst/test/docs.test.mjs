@@ -110,7 +110,13 @@ test("估值指南和港股滞后：模型名是工具支持的，滞后天数�
   assert.ok(manual.includes("延后四十六到九十一天"), "工具手册要写明港股财报的延后范围");
   const valuation = source("tools", "valuation.mjs");
   assert.ok(valuation.includes('"03-31": 46') && valuation.includes('"12-31": 91') && valuation.includes("?? 60"));
-  foundIn(/HKDCNH/, "港币兑人民币的汇率代码");
+  // 汇率折算：人民币用离岸价，其余币种按币种代码拼出美元汇率；方向是一美元的交易币种价除以一美元的报表币种价
+  const fx = source("fx.mjs");
+  assert.ok(fx.includes('"133.USDCNH"'), "代码里找不到美元兑离岸人民币的汇率代码");
+  assert.ok(fx.includes("119.USD${code}"), "汇率代码要按币种代码拼出来");
+  assert.ok(fx.includes("rateTo(date) / rateFrom(date)"), "折算方向变了");
+  assert.ok(manual.includes("按当日汇率折算"), "工具手册要写明报表币种按当日汇率折算");
+  assert.ok(manual.includes("已停用的旧标签"), "工具手册要写明早期数据可能取自旧标签");
 });
 
 test("示例 PPT 能按文档里的命令生成：十页，没有放不下的提示", (t) => {

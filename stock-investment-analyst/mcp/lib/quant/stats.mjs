@@ -247,6 +247,50 @@ export function splitEvents(raw, adj) {
   return events;
 }
 
+const near = (value) => value >= 0.8 && value <= 1.25;
+
+/**
+ * 把各次申报的股数整理成口径一致的时间线，用来回看历史市值。返回 { rows, basisChanges }，
+ * rows 是按申报日升序的 [{ from, value }]，basisChanges 是识别出口径变化的次数。
+ *
+ * 用的是相对变化：一份存托凭证对应几股普通股、公司按什么口径申报股数，都会中途变，而股价并不跟着跳。
+ * - 两次申报之间没有拆并股：股数在二分之一到两倍之间是增发或回购；差得更多就是口径变了，把更早的股数按同样比例缩放。
+ * - 之间有拆并股（ratio 是股数应乘的倍数）：股数按同样的倍数变了是真的拆股；几乎没变，说明变的是每份凭证代表的股数
+ *   （申报口径没变），历史股数要乘上这个倍数才接得上；两者都不是，按口径变化处理。
+ */
+export function continuousShares(filed, splits = []) {
+  const rows = [];
+  let basisChanges = 0;
+  for (let index = 0; index < filed.length; index += 1) {
+    const item = filed[index];
+    const previous = rows[index - 1];
+    if (!previous || !(filed[index - 1].value > 0)) {
+      rows.push({ from: item.from, value: item.value });
+      continue;
+    }
+    const split = splits.filter((event) => event.date > filed[index - 1].from && event.date <= item.from).reduce((product, event) => product * event.ratio, 1);
+    const change = item.value / filed[index - 1].value;
+    let value = previous.value * change;
+    if (split === 1) {
+      if (change < 0.5 || change > 2) {
+        basisChanges += 1;
+        for (const entry of rows) entry.value *= change;
+        // 口径变了：边界上真实的股数没有跳变，这一份等于缩放后的上一份
+        value = previous.value;
+      }
+    } else if (!near(change / split)) {
+      if (near(change)) value = previous.value * split * change;
+      else {
+        basisChanges += 1;
+        for (const entry of rows) entry.value *= change / split;
+        value = previous.value * split;
+      }
+    }
+    rows.push({ from: item.from, value });
+  }
+  return { rows, basisChanges };
+}
+
 /** 把 K 线整理成统一的统计结果。raw 是不复权日线，adj 是复权日线，benchAdj 是基准的复权日线。 */
 export function priceStats({ raw, adj, benchAdj, lookbackDays = 3650, minBars = 60 }) {
   const closes = closesOf(adj);

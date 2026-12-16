@@ -138,7 +138,8 @@ function elevenlabsSections(brief, parsed) {
     pieces.forEach((piece, part) => {
       out.push({
         type: section.type,
-        label: `${TYPE_LABELS[section.type] ?? section.label}${section.number}`,
+        // 超过 30 行的段落拆成几段：名字后面标上是第几部分，免得几段同名
+        label: `${TYPE_LABELS[section.type] ?? section.label} ${section.number}${part ? ` part ${part + 1}` : ""}`,
         part,
         pieces: pieces.length,
         lines: piece,

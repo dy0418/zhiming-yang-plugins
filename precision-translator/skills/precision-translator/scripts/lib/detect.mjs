@@ -8,7 +8,7 @@
  * 识别按固定顺序逐轮进行：每轮只在还没被占用的文字上匹配，已占用的位置抹成空格，
  * 所以后面的规则不会碰到前面已经保护好的内容（比如链接地址里的 %20 不会被当成占位符）。
  */
-import { parseArg } from "./icu.mjs";
+import { parseArg, parseArgs } from "./icu.mjs";
 
 export const OPEN = "⟦";
 export const CLOSE = "⟧";
@@ -69,7 +69,11 @@ export function normalizeOptions(options = {}) {
   const name = options.preset && options.preset !== "auto" ? options.preset : "doc";
   const preset = PRESETS[name];
   if (!preset) throw new Error(`未知的预设：${options.preset}（可选 ${Object.keys(PRESETS).join(" / ")}）`);
-  const list = (value) => String(value ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  // 既接受逗号分隔的字符串，也接受已经规范化过的数组或 Set（analyze 会被再次调用）
+  const list = (value) =>
+    (value == null ? [] : Array.isArray(value) || value instanceof Set ? [...value] : String(value).split(","))
+      .map((s) => String(s).trim())
+      .filter(Boolean);
   const skip = new Set(list(options.skip));
   const extra = new Set(list(options.extra));
   for (const family of extra) {
@@ -220,7 +224,8 @@ function dollarSpans(s) {
 
 /**
  * 花括号占位符。先按 ICU 参数解析（{name}、{n, number}），不成再按格式化写法匹配（{0}、{name!r}、{0:N2}、{}）。
- * ICU 的分支参数（plural / select / selectordinal）整体留在骨架里，由比对校验单独检查其结构。
+ * ICU 的分支参数（plural / select / selectordinal）整体留在骨架里，由比对校验单独检查其结构；
+ * 它各分支里嵌套的变量在前面那一步已经保护过，这里跳过整个参数。
  */
 const FORMAT_BRACE = /^\{[ \t]*(?:[A-Za-z_][\w.]*|0|[1-9]\d*)?(?:![rsa])?(?::[^{}\n]*)?[ \t]*\}/u;
 function braceSpans(s) {
@@ -229,12 +234,8 @@ function braceSpans(s) {
   while ((i = s.indexOf("{", i)) >= 0) {
     const arg = parseArg(s, i);
     if (arg) {
-      if (arg.kind === "simple") {
-        out.push([i, arg.end]);
-        i = arg.end;
-        continue;
-      }
-      i += 1;
+      if (arg.kind === "simple") out.push([i, arg.end]);
+      i = arg.end;
       continue;
     }
     const simple = FORMAT_BRACE.exec(s.slice(i, i + 200));
@@ -248,8 +249,8 @@ function braceSpans(s) {
   return out;
 }
 
-/** printf 风格：%s %d %1$s %.2f %05d %(name)s。纯 %s、%d 后面紧跟英文字母的不算（避免把 "50% salt" 当成占位符）。 */
-const PRINTF = /%(?:(\d+)\$|\((\w+)\))?([#0\-+']*)(\d+|\*)?(?:\.(\d+|\*))?(?:hh|h|ll|l|L|q|j|z|t)?([diouxXeEfFgGcsabr%])/g;
+/** printf 风格：%s %d %1$s %.2f %05d %(name)s，以及 iOS、macOS 的 %@ %1$@。纯 %s、%d 后面紧跟英文字母的不算（避免把 "50% salt" 当成占位符）。 */
+const PRINTF = /%(?:(\d+)\$|\((\w+)\))?([#0\-+']*)(\d+|\*)?(?:\.(\d+|\*))?(?:hh|h|ll|l|L|q|j|z|t)?([diouxXeEfFgGcsabr%@])/g;
 function printfSpecs(s) {
   const out = [];
   for (const m of s.matchAll(PRINTF)) {
@@ -319,7 +320,7 @@ function tagSpans(s, level) {
       i += 1;
       continue;
     }
-    out.push({ start: i, end: j + 1, name, closing: m[0][1] === "/" });
+    out.push({ start: i, end: j + 1, name, closing: m[0][1] === "/", text: s.slice(i, j + 1) });
     i = j + 1;
   }
   return out;
@@ -396,6 +397,27 @@ export function analyze(text, options = {}) {
     for (const [a, b] of inlineCodeSpans(s)) push(a, b, "inline", { family: "inline" });
   }
 
+  // 6b. ICU 分支参数里嵌套的变量要先保护掉：分支的花括号紧挨着参数的花括号（other {{k}}），
+  //     不然会被下一步当成模板占位符 {{k}}
+  if (!skipped("brace")) {
+    take();
+    const nested = [];
+    // base 是 scope 在整篇文本里的起始位置，嵌套的分支要一层层把偏移累加回去
+    const walk = (node, scope, base) => {
+      if (node.kind !== "choice") return;
+      for (const c of node.cases) {
+        const inner = scope.slice(c.contentStart, c.contentEnd);
+        const innerBase = base + c.contentStart;
+        for (const child of parseArgs(inner)) {
+          if (child.kind === "simple") nested.push([innerBase + child.start, innerBase + child.end]);
+          else walk(child, inner, innerBase);
+        }
+      }
+    };
+    for (const node of parseArgs(s)) walk(node, s, 0);
+    for (const [a, b] of nested) push(a, b, "ph", { family: "brace" });
+  }
+
   // 7. 模板与插值占位符
   if (!skipped("mustache")) {
     take();
@@ -459,20 +481,26 @@ export function analyze(text, options = {}) {
     all(/\$\([^()\n]*\)|\$[A-Za-z_]\w*/g, "ph", { family: "vars" });
   }
 
-  // 12. 花括号占位符
+  // 12. 带前缀的花括号写法要先于通用花括号匹配，否则 %{name} 会被拆成 % 和 {name}
+  if (opt.subs) {
+    take();
+    all(/\{\\[^{}\n]*\}/g, "ph", { family: "assa" });
+  }
+  if (!skipped("pctbrace")) {
+    take();
+    all(/%\{[^{}\n]*\}/g, "ph", { family: "pctbrace" });
+  }
+
+  // 13. 花括号占位符
   if (!skipped("brace")) {
     take();
     for (const [a, b] of braceSpans(s)) push(a, b, "ph", { family: "brace" });
   }
 
-  // 13. printf 风格与其他占位符
+  // 14. printf 风格与其他占位符
   if (!skipped("printf")) {
     take();
     for (const spec of printfSpecs(s)) push(spec.start, spec.end, "ph", { family: "printf", ordered: spec.ordered });
-  }
-  if (!skipped("pctbrace")) {
-    take();
-    all(/%\{[^{}\n]*\}/g, "ph", { family: "pctbrace" });
   }
   const extras = { rails: /(?<![\w:])(:[A-Za-z_][\w.]*)/g, django: /@[A-Za-z_][\w.]*@/g, symfony: /%([A-Za-z_][\w.]*)%/g };
   for (const [family, re] of Object.entries(extras)) {
@@ -481,12 +509,8 @@ export function analyze(text, options = {}) {
     all(re, "ph", { family });
   }
 
-  // 14. 字幕：特效标记、时间轴、序号行
+  // 15. 字幕：序号行（先判断，此时时间轴还没被抹掉）、时间轴
   if (opt.subs) {
-    take();
-    all(/\{\\[^{}\n]*\}/g, "ph", { family: "assa" });
-    take();
-    all(/\b\d{1,2}:\d{2}(?::\d{2})?[,.]\d{3}[ \t]*-->[ \t]*\d{1,2}:\d{2}(?::\d{2})?[,.]\d{3}/g, "timecode", { family: "timecode" });
     take();
     const ls = lineSpans(s);
     for (let k = 0; k + 1 < ls.length; k += 1) {
@@ -494,6 +518,8 @@ export function analyze(text, options = {}) {
       if (!/^[ \t]*\d{1,6}[ \t]*$/u.test(body) || !s.slice(ls[k + 1].start, ls[k + 1].end).includes("-->")) continue;
       push(ls[k].start + (body.length - body.trimStart().length), ls[k].start + body.trimEnd().length, "index", { family: "index" });
     }
+    take();
+    all(/\b\d{1,2}:\d{2}(?::\d{2})?[,.]\d{3}[ \t]*-->[ \t]*\d{1,2}:\d{2}(?::\d{2})?[,.]\d{3}/g, "timecode", { family: "timecode" });
   }
 
   found.sort((x, y) => x.start - y.start);
@@ -680,5 +706,12 @@ export function splitSkeleton(skeleton, parts) {
     cuts.push(best);
   }
   cuts.push(lines.length);
-  return cuts.slice(1).map((end, k) => lines.slice(cuts[k], end).join("\n"));
+  // 每一行都以换行结尾（原文最后一行除外），这样各部分首尾相接能拼回原样
+  return cuts
+    .slice(1)
+    .map((end, k) => {
+      const body = lines.slice(cuts[k], end).join("\n");
+      return end < lines.length ? `${body}\n` : body;
+    })
+    .filter((part) => part !== "");
 }

@@ -1,7 +1,7 @@
 {
   "name": "china-legal-opinion",
-  "version": "0.1.0",
   "description": "中国法律全领域意见：解答合同、公司与破产、劳动与工伤、婚姻家事继承、侵权、知识产权、竞争、数据合规、税务、金融、行政处罚与复议诉讼、刑事、诉讼与仲裁等领域的法律问题，出具法律分析意见、合同审查意见、合规风险清单并起草函件；条文一律对国家法律法规数据库核验原文，自动提示新旧法与修改决定，计算诉讼时效、上诉期、复议期等法定期限，意见落成 Markdown 与 Word 文件。",
+  "version": "0.1.0",
   "author": {
     "name": "Jimmy"
   },
@@ -19,6 +19,5 @@
     "statute",
     "prc-law"
   ],
-  "skills": "./skills",
-  "displayName": "China Legal Opinion"
+  "skills": "./skills"
 }

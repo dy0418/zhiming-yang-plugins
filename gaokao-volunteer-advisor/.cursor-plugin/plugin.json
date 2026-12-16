@@ -1,7 +1,7 @@
 {
   "name": "gaokao-volunteer-advisor",
-  "version": "0.1.0",
   "description": "高考志愿填报专家：为考生家庭做志愿填报的定位、选校选专业与方案决策。按省份、选科、分数和位次换算历年等效分，依据近年录取位次估算院校专业的录取概率，排布冲稳保梯度并模拟整张志愿表的滑档、退档与调剂风险；对院校平台、学科实力、专业内涵、就业深造、地域与成本做多准则评分，输出志愿表 Excel、分析报告 Markdown 与汇报 PPT。",
+  "version": "0.1.0",
   "author": {
     "name": "Jimmy"
   },
@@ -16,6 +16,5 @@
     "录取概率",
     "生涯规划"
   ],
-  "skills": "./skills",
-  "displayName": "高考志愿填报专家"
+  "skills": "./skills"
 }

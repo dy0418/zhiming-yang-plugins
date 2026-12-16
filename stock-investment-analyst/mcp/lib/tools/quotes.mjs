@@ -37,13 +37,12 @@ export function presentQuote(snapshot, kind, market) {
     marketCap: yi(snapshot.marketCap),
     floatMarketCap: yi(snapshot.floatMarketCap),
     totalShares: yi(snapshot.shares),
-    // 只有 A 股个股的估值字段口径是确定的；指数和港股美股的对应字段不是市盈率，估值交给 stock_valuation 算
+    // 只有 A 股个股的估值字段口径是确定的；指数和港股美股的对应字段不是市盈率，估值交给 stock_valuation 算。
+    // 不给每股收益和净资产收益率：行情接口的这两个字段不是最新的，精确值在 stock_financials 里
     peTtm: isCn && kind === "stock" ? positive(snapshot.peTtm) : null,
     peStatic: isCn && kind === "stock" ? positive(snapshot.peStatic) : null,
     pb: isCn && kind === "stock" ? positive(snapshot.pb) : null,
-    eps: isCn && kind === "stock" ? num(snapshot.eps) : null,
     bps: isCn && kind === "stock" ? round(snapshot.bps) : null,
-    roeYtd: isCn && kind === "stock" ? round(snapshot.roeYtd) : null,
     limit: board ? { board: board.board, limitPct: board.limitPct, ...limitPrices(snapshot.prevClose, board) } : null,
     quoteTime,
     daysSinceQuote: quoteTime ? daysBetween(quoteTime.slice(0, 10), todayUtc()) : null,
@@ -68,7 +67,7 @@ async function runQuote(ctx, { symbols, symbol }) {
   const allCn = out.every((item) => item.market === "CN");
   return {
     quotes: out,
-    note: allCn ? "amount、marketCap、floatMarketCap 的单位是亿元，totalShares 是亿股；roeYtd 是年初至今的加权净资产收益率，没有折年；limit 是按昨收和板块涨跌幅算的涨跌停价" : "amount、marketCap、floatMarketCap 的单位是亿（元、港元或美元）；港股美股的市盈率市净率请用 stock_valuation 取",
+    note: allCn ? "amount、marketCap、floatMarketCap 的单位是亿元，totalShares 是亿股；pb 是现价除以数据源最新的每股净资产 bps；limit 是按昨收和板块涨跌幅算的涨跌停价" : "amount、marketCap、floatMarketCap 的单位是亿（元、港元或美元）；港股美股的市盈率市净率请用 stock_valuation 取",
     warning: stale.length ? `${stale.map((item) => item.name).join("、")}的行情已经超过 7 天没有更新，可能是休市、停牌或退市，请核对 quoteTime` : null,
   };
 }
@@ -181,6 +180,8 @@ async function runPeers(ctx, args) {
     .sort((a, b) => (b.marketCap ?? 0) - (a.marketCap ?? 0));
   const medianOf = (key) => median(peers.map((peer) => peer[key]).filter((value) => value > 0));
   const me = peers.find((peer) => peer.code === target.code);
+  // 列表接口的市净率有时按旧一期的净资产算，本股用快照里按最新每股净资产算的那个
+  if (me && current.pb > 0) me.pb = round(current.pb);
   const medianPe = medianOf("peTtm");
   const medianPb = medianOf("pb");
   const limit = clamp(num(args.limit) ?? 30, 5, 100);
@@ -191,10 +192,10 @@ async function runPeers(ctx, args) {
     boardCode: current.boardCode,
     count: total ?? peers.length,
     rankByMarketCap: me ? peers.indexOf(me) + 1 : null,
-    peerMedian: { peTtm: medianPe, pb: medianPb, note: "中位数只统计市盈率、市净率为正的公司" },
+    peerMedian: { peTtm: medianPe, pb: medianPb, note: "中位数只统计市盈率、市净率为正的公司；微利公司的市盈率很高，会把中位数拉高" },
     relative: me ? { peVsPeerMedian: me.peTtm && medianPe ? round(me.peTtm / medianPe) : null, pbVsPeerMedian: me.pb && medianPb ? round(me.pb / medianPb) : null } : null,
     peers: peers.slice(0, limit),
-    note: "同业取的是数据源的行业板块成分，板块划分是数据源的口径；marketCap 的单位是亿元",
+    note: "同业取的是数据源的行业板块成分，板块划分是数据源的口径；marketCap 的单位是亿元；本股的市净率按最新每股净资产算，其余公司的取自行情列表",
   };
 }
 

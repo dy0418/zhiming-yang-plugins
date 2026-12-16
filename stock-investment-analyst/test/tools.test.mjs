@@ -4,6 +4,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { toolNamed, toolsList } from "../mcp/lib/tools/index.mjs";
 import { hkAvailableDate } from "../mcp/lib/tools/valuation.mjs";
+import { fxConverter, usdPairSecid } from "../mcp/lib/fx.mjs";
+import { quote as emQuote } from "../mcp/lib/em.mjs";
 import { ToolError } from "../mcp/lib/errors.mjs";
 import { addDays, todayUtc } from "../mcp/lib/format.mjs";
 
@@ -68,6 +70,10 @@ function dailyBars(count, price = (i) => 100 + i) {
 }
 const klineOf = (lines, name = "测试") => ({ rc: 0, data: { code: "x", market: 1, name, decimal: 2, dktotal: lines.length, preKPrice: 1, klines: lines } });
 const isKline = (secid, fqt) => (url) => url.includes("/stock/kline/get?") && url.includes(`secid=${secid}`) && url.includes(`fqt=${fqt}`);
+// 汇率行情：价格放大一万倍
+const fxQuote = (secid, price) => [`/stock/get?secid=${secid}`, rawQuote({ f57: secid.split(".")[1], f58: secid, f59: 4, f43: price })];
+// 汇率日线：几根收盘价固定的日线，最后一根是昨天
+const fxBars = (closes) => closes.map((close, index) => `${addDays(ago(1), -(closes.length - 1 - index))},${close - 0.01},${close},${close + 0.01},${close - 0.01},0,0,0,0,0,0`);
 
 test("注册表里的十五个工具都有说明和入参结构，名字不重复", () => {
   const tools = toolsList();
@@ -92,9 +98,12 @@ test("行情快照：放大过的整数还原成价格与比率，估值字段�
   assert.equal(quote.changePct, 1.08);
   assert.equal(quote.peTtm, 23.46);
   assert.equal(quote.peStatic, 23.42);
-  assert.equal(quote.pb, 8.06);
-  assert.equal(quote.roeYtd, 24.47);
-  assert.equal(quote.eps, 51.5706);
+  // 市净率不用行情里的 8.06（它按旧一期的净资产算），用现价 1542 除以最新每股净资产 216.95
+  assert.equal(quote.pb, 7.11);
+  assert.equal(quote.bps, 216.95);
+  // 行情里的每股收益和净资产收益率不是最新的（这里的 51.57 停在一年前），不给
+  assert.equal(quote.eps, undefined);
+  assert.equal(quote.roeYtd, undefined);
   assert.equal(quote.volumeShares, 4968500);
   assert.equal(quote.marketCap, 19276.26);
   assert.equal(quote.totalShares, 12.5);
@@ -104,6 +113,13 @@ test("行情快照：放大过的整数还原成价格与比率，估值字段�
   assert.equal(quote.market, "CN");
   // 代码直接写成 secid，不需要走搜索
   assert.ok(http.calls.every((url) => !url.includes("searchapi")));
+  // 没有每股净资产时退回行情里的市净率；港股美股不这样折算（它们的对应字段不是市净率，本来也不给）
+  const fallback = fakeHttp([
+    ["/stock/get?secid=1.600519", rawQuote({ f92: 0 })],
+    ["/stock/get?secid=116.00700", hkQuote()],
+  ]);
+  assert.equal((await emQuote(fallback, "1.600519")).pb, 8.06);
+  assert.equal((await emQuote(fallback, "116.00700")).pb, 0);
 });
 
 test("行情快照：超过七天没更新的行情给出提示；港股美股不给估值字段；指数不给涨跌停", async () => {
@@ -415,19 +431,62 @@ test("港股估值：最新一期披露后的市盈率等于价格乘股本除�
   assert.equal(result.peTtm.windows["3y"].percentile, 0);
 });
 
-test("港股估值：报表币种不是港元时按汇率折算，取不到汇率就说明原因", async () => {
-  const routes = (fx) => [
+test("港股估值：报表币种不是港元时按当日汇率折算，取不到汇率就说明原因", async () => {
+  const routes = (fxRoutes) => [
     ["/stock/get?secid=116.09988", rawQuote({ f57: "09988", f59: 3, f43: 80000, f198: "" })],
     ["RPT_HKF10_FN_MAININDICATOR", { success: true, result: { data: HK_ROWS.map((row) => ({ ...row, CURRENCY: "CNY" })) } }],
     [isKline("116.09988", 0), klineOf(dailyBars(300, () => 80))],
     [isKline("116.09988", 2), klineOf(dailyBars(300, () => 80))],
-    ...(fx ? [["/stock/get?secid=133.HKDCNH", rawQuote({ f57: "HKDCNH", f59: 4, f43: 8538 })]] : []),
+    ...fxRoutes,
   ];
-  const converted = await run("stock_valuation", fakeHttp(routes(true)), { symbol: "09988" });
-  // 80 乘 90.9 亿股是 7272 亿港元；净利润 2538 亿人民币除以 0.8538 折成 2972.7 亿港元
-  assert.equal(converted.peTtm.current, 2.45);
-  assert.match(converted.notes[1], /报表币种是 CNY/);
-  await assert.rejects(run("stock_valuation", fakeHttp(routes(false)), { symbol: "09988" }), /取不到对港元的汇率/);
+  // 一美元换 8 元人民币、7.2 港元，所以一元人民币是 0.9 港元
+  const hkd = [fxQuote("119.USDHKD", 72000)];
+  const converted = await run("stock_valuation", fakeHttp(routes([fxQuote("133.USDCNH", 80000), ...hkd])), { symbol: "09988" });
+  // 80 乘 90.9 亿股是 7272 亿港元；净利润 2538 亿人民币折成 2284.2 亿港元
+  assert.equal(converted.peTtm.current, 3.18);
+  assert.match(converted.notes[1], /报表币种是 CNY，按当日汇率折成港元/);
+  await assert.rejects(run("stock_valuation", fakeHttp(routes(hkd)), { symbol: "09988" }), /报表币种是 CNY，取不到对港元的汇率/);
+  await assert.rejects(run("stock_valuation", fakeHttp(routes([fxQuote("133.USDCNH", 80000)])), { symbol: "09988" }), /取不到对港元的汇率/);
+  // 有日线时逐日折算：人民币当前报价同样是 7.2，但日线里前一百五十天是 8（一元人民币值 0.9 港元），那些日子的市盈率比只用当前汇率时高
+  const flat = await run("stock_valuation", fakeHttp(routes([fxQuote("133.USDCNH", 72000), ...hkd])), { symbol: "09988" });
+  const daily = await run(
+    "stock_valuation",
+    fakeHttp(routes([fxQuote("133.USDCNH", 72000), ...hkd, [isKline("133.USDCNH", 2), klineOf(dailyBars(300, (i) => (i < 150 ? 8 : 7.2)))]])),
+    { symbol: "09988" },
+  );
+  // 最后一天两边都用 7.2 对 7.2，一元人民币就是一港元
+  assert.equal(flat.peTtm.current, 2.87);
+  assert.equal(daily.peTtm.current, 2.87);
+  assert.ok(daily.peTtm.windows.all.mean > flat.peTtm.windows.all.mean);
+  // 港元报表不需要任何汇率
+  const local = fakeHttp([["/stock/get?secid=116.09988", rawQuote({ f57: "09988", f59: 3, f43: 80000, f198: "" })], ["RPT_HKF10_FN_MAININDICATOR", { success: true, result: { data: HK_ROWS } }], [isKline("116.09988", 0), klineOf(dailyBars(300, () => 80))], [isKline("116.09988", 2), klineOf(dailyBars(300, () => 80))]]);
+  assert.equal((await run("stock_valuation", local, { symbol: "09988" })).peTtm.current, 2.87);
+  assert.ok(!local.calls.some((url) => /USDCNH|USDHKD/.test(url)));
+});
+
+test("汇率换算：按币种代码取美元汇率，方向和取值日期都对，取不到报价返回空", async () => {
+  const http = fakeHttp([
+    fxQuote("119.USDJPY", 1500000),
+    fxQuote("119.USDHKD", 78000),
+    fxQuote("133.USDCNH", 60000),
+    [isKline("119.USDJPY", 2), klineOf(fxBars([100, 125]))],
+    [isKline("133.USDCNH", 2), klineOf(fxBars([6.5, 6.5]))],
+    noQuote("119.USDTWD"),
+  ]);
+  const ctx = { http };
+  // 日元对美元：前两天一美元换 100、125 日元，现在 150，所以一日元是 0.01、0.008、0.006667 美元；早于第一根日线时用第一根
+  const jpy = await fxConverter(ctx, { from: "JPY", to: "USD" });
+  assert.deepEqual([ago(5), ago(2), ago(1), todayUtc()].map((date) => Number(jpy(date).toFixed(6))), [0.01, 0.01, 0.008, 0.006667]);
+  // 人民币折港元：港元没有日线，全程用当前报价 7.8；人民币前两天是 6.5，现在 6
+  const cnyHkd = await fxConverter(ctx, { from: "CNY", to: "HKD" });
+  assert.equal(cnyHkd(ago(5)).toFixed(4), "1.2000");
+  assert.equal(cnyHkd(todayUtc()).toFixed(4), "1.3000");
+  // 美元折日元是同一个报价反过来，不是相除
+  const usdJpy = await fxConverter(ctx, { from: "USD", to: "JPY" });
+  assert.equal(usdJpy(todayUtc()), 150);
+  assert.equal((await fxConverter(ctx, { from: "USD", to: "USD" }))(todayUtc()), 1);
+  assert.equal(await fxConverter(ctx, { from: "TWD", to: "USD" }), null);
+  assert.deepEqual([usdPairSecid("CNY"), usdPairSecid("EUR"), usdPairSecid("usd"), usdPairSecid("")], ["133.USDCNH", "119.USDEUR", null, null]);
 });
 
 // ---------- 美股 ----------
@@ -443,9 +502,11 @@ const usFacts = () => ({
     },
   },
 });
-const usRoutes = () => [
+// 行情现价 300 美元，总市值 2.7 万亿美元，正好是 90 亿股乘现价；数据源没有给估值
+const usQuote = (extra = {}) => ["/stock/get?secid=105.AAPL", rawQuote({ f57: "AAPL", f58: "苹果", f59: 3, f43: 300000, f163: 0, f164: 0, f167: 0, f116: 2.7e12, f198: "", f127: "信息技术", ...extra })];
+const usRoutes = (extra) => [
   ["searchapi", SUGGEST([usStock])],
-  ["/stock/get?secid=105.AAPL", rawQuote({ f57: "AAPL", f58: "苹果", f59: 3, f43: 300000, f163: 0, f164: 0, f167: 0, f198: "", f127: "信息技术" })],
+  usQuote(extra),
   ["sec.gov/files/company_tickers.json", { 0: { cik_str: 320193, ticker: "AAPL", title: "Apple Test" } }],
   ["data.sec.gov/api/xbrl/companyfacts/", usFacts()],
 ];
@@ -486,8 +547,22 @@ test("美股估值：按申报日生效的盈利与股本逐日估算，拆股�
   assert.equal(result.peTtm.atPrice, 21.6);
   assert.equal(result.pb.current, 35.91);
   assert.equal(result.pb.atPrice, 27);
+  // 数据源没给估值时 source 是空；给了且和估算差一成以上时提示对不上
+  assert.deepEqual(result.source, { peTtm: null, pb: null });
+  assert.ok(!result.notes.some((note) => /数据源给出/.test(note)));
+  assert.ok(!result.notes.some((note) => /口径变过/.test(note)));
+  const klines = () => [
+    [isKline("105.AAPL", 0), klineOf(dailyBars(300))],
+    [isKline("105.AAPL", 2), klineOf(dailyBars(300))],
+  ];
+  const off = await run("stock_valuation", fakeHttp([...usRoutes({ f164: 953 }), ...klines()]), { symbol: "AAPL" });
+  assert.deepEqual(off.source, { peTtm: 9.53, pb: null });
+  assert.match(off.notes.at(-1), /数据源给出的滚动市盈率是 9\.53，这里估算是 28\.73/);
+  const same = await run("stock_valuation", fakeHttp([...usRoutes({ f164: 2873, f167: 3591 }), ...klines()]), { symbol: "AAPL" });
+  assert.deepEqual(same.source, { peTtm: 28.73, pb: 35.91 });
+  assert.ok(!same.notes.some((note) => /数据源给出/.test(note)));
   const splitHttp = fakeHttp([
-    ...usRoutes().slice(0, 4),
+    ...usRoutes(),
     [isKline("105.AAPL", 0), klineOf(dailyBars(300, (i) => (i < 200 ? 2 * (100 + i) : 100 + i)))],
     [isKline("105.AAPL", 2), klineOf(dailyBars(300))],
   ]);
@@ -496,6 +571,181 @@ test("美股估值：按申报日生效的盈利与股本逐日估算，拆股�
   assert.equal(split.peTtm.atPrice, 43.2);
   assert.match(split.notes[1], /识别到 1 次拆股或并股/);
   await assert.rejects(run("stock_valuation", fakeHttp([...usRoutes(), [isKline("105.AAPL", 0), klineOf([])], [isKline("105.AAPL", 2), klineOf([])]]), { symbol: "AAPL" }), /没有取到 .* 的历史行情/);
+});
+
+// 按 20-F 披露、一份存托凭证对应四股普通股的公司；报表币种由参数给出。withHistory 再带上一年度的申报，withQuarterly 再带上季报
+const adrRoutes = (currency, fxRoutes = [], withHistory = false, withQuarterly = false) => [
+  ["searchapi", SUGGEST([usStock])],
+  // 现价 10 美元，总市值 400 亿美元，相当于 40 亿份存托凭证；数据源没有给估值
+  ["/stock/get?secid=105.AAPL", rawQuote({ f57: "AAPL", f58: "苹果", f59: 2, f43: 1000, f163: 0, f164: 0, f167: 0, f116: 4e10, f198: "", f127: "信息技术" })],
+  ["sec.gov/files/company_tickers.json", { 0: { cik_str: 320193, ticker: "AAPL", title: "Adr Test" } }],
+  [
+    "data.sec.gov/api/xbrl/companyfacts/",
+    {
+      entityName: "Adr Test",
+      facts: {
+        // 申报的股数是 160 亿股普通股，直接乘现价会把市值算成四倍
+        dei: {
+          EntityCommonStockSharesOutstanding: {
+            units: {
+              shares: [
+                // 上一年的申报按另一种口径报了 20 亿，差八倍而股价没动
+                ...(withHistory ? [{ end: ago(595), val: 2e9, filed: ago(560), form: "20-F" }] : []),
+                { end: ago(230), val: 1.6e10, filed: ago(200), form: "20-F" },
+              ],
+            },
+          },
+        },
+        "us-gaap": {
+          NetIncomeLoss: {
+            units: {
+              [currency]: [
+                // 上一年度的净利润 600，以及今年年报里重述后的上年数 660
+                ...(withHistory ? [
+                  { start: ago(960), end: ago(595), val: 600 * E8, filed: ago(560), form: "20-F" },
+                  { start: ago(960), end: ago(595), val: 660 * E8, filed: ago(200), form: "20-F" },
+                ] : []),
+                { start: ago(595), end: ago(230), val: 700 * E8, filed: ago(200), form: "20-F" },
+                // 年报之后的第一份季报：年初至今 300，上年同期 250
+                ...(withQuarterly ? [
+                  { start: ago(228), end: ago(135), val: 300 * E8, filed: ago(120), form: "10-Q" },
+                  { start: ago(593), end: ago(500), val: 250 * E8, filed: ago(560), form: "10-Q" },
+                ] : []),
+              ],
+            },
+          },
+          StockholdersEquity: {
+            units: { [currency]: [...(withHistory ? [{ end: ago(595), val: 3000 * E8, filed: ago(560), form: "20-F" }] : []), { end: ago(230), val: 3500 * E8, filed: ago(200), form: "20-F" }] },
+          },
+        },
+      },
+    },
+  ],
+  [isKline("105.AAPL", 0), klineOf(dailyBars(300, () => 10))],
+  [isKline("105.AAPL", 2), klineOf(dailyBars(300, () => 10))],
+  ...fxRoutes,
+];
+
+test("美股估值：报表币种不是美元的按当日汇率折算，存托凭证的股数以总市值为准", async () => {
+  // 一美元换 7 元人民币：700 亿元人民币的净利润折成 100 亿美元，3500 亿元净资产折成 500 亿美元
+  const result = await run("stock_valuation", fakeHttp(adrRoutes("CNY", [fxQuote("133.USDCNH", 70000)])), { symbol: "AAPL" });
+  // 400 亿美元市值除以 100 亿美元净利润是 4 倍；不折算的话是 0.57 倍，不按市值定股数的话是 16 倍
+  assert.equal(result.peTtm.current, 4);
+  assert.equal(result.pb.current, 0.8);
+  assert.deepEqual(result.source, { peTtm: null, pb: null });
+  assert.ok(result.notes.includes("报表币种是 CNY，按当日汇率折成美元"));
+  assert.match(result.notes.at(-1), /SEC 里只有年报数据.*滚动值截至/);
+  // 财务数据保持报表币种，不在这里换算
+  const fin = await run("stock_financials", fakeHttp(adrRoutes("CNY").slice(0, 4)), { symbol: "AAPL" });
+  assert.deepEqual([fin.currency, fin.unit, fin.ttm.netProfit, fin.ttm.method], ["CNY", "亿CNY", 700, "fy"]);
+  // 美元报表不取汇率：400 亿市值除以 700 亿净利润
+  const usdHttp = fakeHttp(adrRoutes("USD"));
+  assert.equal((await run("stock_valuation", usdHttp, { symbol: "AAPL" })).peTtm.current, 0.57);
+  assert.ok(!usdHttp.calls.some((url) => /USDCNH|USDUSD/.test(url)));
+  // 取不到汇率的币种不给估算，并说明原因
+  await assert.rejects(run("stock_valuation", fakeHttp(adrRoutes("TWD", [noQuote("119.USDTWD")])), { symbol: "AAPL" }), /SEC 报表币种是 TWD，取不到对美元的汇率/);
+});
+
+test("美股估值：历史市盈率用披露当天已知道的利润，申报股数的口径变了按比例拉齐", async () => {
+  const history = await run("stock_valuation", fakeHttp(adrRoutes("CNY", [fxQuote("133.USDCNH", 70000)], true)), { symbol: "AAPL" });
+  // 今年年报披露之前，用的是上一年度当时披露的 600 亿元人民币（折成 85.7 亿美元），市盈率 4.67；披露之后是 4。
+  // 后来才重述成 660 的上年数不能放回早期，否则这段会变成 4.24
+  assert.deepEqual([history.peTtm.windows.all.min, history.peTtm.windows.all.max, history.peTtm.current], [4, 4.67, 4]);
+  assert.deepEqual([history.pb.windows.all.min, history.pb.windows.all.max], [0.8, 0.93]);
+  // 上一年按另一种口径报的股数差了八倍，不拉齐的话这段的股数只有五亿，市盈率会是 0.58
+  assert.ok(history.notes.includes("申报股数的口径变过 1 次，历史股数已按比例拉齐"));
+  const flat = await run("stock_valuation", fakeHttp(adrRoutes("USD", [], true)), { symbol: "AAPL" });
+  assert.deepEqual([flat.peTtm.windows.all.min, flat.peTtm.windows.all.max], [0.57, 0.67]);
+  assert.ok(flat.notes.some((note) => /口径变过 1 次/.test(note)));
+  // 有季报之后不再提示只有年报数据：季报后的滚动值是 700 加 300 减 250，市盈率 0.53
+  const quarterly = await run("stock_valuation", fakeHttp(adrRoutes("USD", [], true, true)), { symbol: "AAPL" });
+  assert.equal(quarterly.peTtm.current, 0.53);
+  assert.ok(!quarterly.notes.some((note) => /只有年报数据/.test(note)));
+});
+
+test("美股财务：公司换过标签的科目，早期数据取自旧标签，并在说明里列出来", async () => {
+  const http = fakeHttp([
+    ...usRoutes().slice(0, 3),
+    [
+      "data.sec.gov/api/xbrl/companyfacts/",
+      {
+        entityName: "Switched Test",
+        facts: {
+          // 净利润从 2025 年报起换了一个标签申报；旧标签里 2023、2024 两个年度还在
+          "us-gaap": {
+            NetIncomeLoss: { units: { USD: [{ start: "2023-01-01", end: "2023-12-31", val: 70 * E8, filed: "2024-04-29", form: "10-K" }, { start: "2024-01-01", end: "2024-12-31", val: 80 * E8, filed: "2025-04-29", form: "10-K" }] } },
+            NetIncomeLossAvailableToCommonStockholdersBasic: { units: { USD: [{ start: "2024-01-01", end: "2024-12-31", val: 80 * E8, filed: "2026-04-29", form: "10-K" }, { start: "2025-01-01", end: "2025-12-31", val: 90 * E8, filed: "2026-04-29", form: "10-K" }] } },
+          },
+        },
+      },
+    ],
+  ]);
+  const result = await run("stock_financials", http, { symbol: "AAPL" });
+  assert.deepEqual(result.annual.map((row) => [row.period, row.netProfit]), [["2025-12-31", 90], ["2024-12-31", 80], ["2023-12-31", 70]]);
+  assert.match(result.notes.find((note) => /已停用的旧标签/.test(note)), /净利润（us-gaap:NetIncomeLoss）/);
+  assert.ok(!result.notes.some((note) => /没有披露/.test(note) && /netIncome/.test(note)));
+});
+
+test("美股财务说明：推算出来的科目不算没披露，最新年报里缺的科目单独说明", async () => {
+  const routes = (extra) => [
+    ...usRoutes().slice(0, 3),
+    [
+      "data.sec.gov/api/xbrl/companyfacts/",
+      {
+        entityName: "Notes Test",
+        facts: {
+          "us-gaap": {
+            NetIncomeLoss: { units: { USD: [{ start: "2025-01-01", end: "2025-12-31", val: 90 * E8, filed: "2026-04-29", form: "10-K" }, { start: "2024-01-01", end: "2024-12-31", val: 80 * E8, filed: "2025-04-29", form: "10-K" }] } },
+            ...extra,
+          },
+        },
+      },
+    ],
+  ];
+  // 负债合计没有单独披露：上一年度用总资产减股东权益合计推算出来，不算「没有披露」；最新一期缺推算所需的科目，说明一声
+  const derived = await run(
+    "stock_financials",
+    fakeHttp(
+      routes({
+        Assets: { units: { USD: [{ end: "2024-12-31", val: 1000 * E8, filed: "2025-04-29", form: "10-K" }, { end: "2025-12-31", val: 1200 * E8, filed: "2026-04-29", form: "10-K" }] } },
+        StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: { units: { USD: [{ end: "2024-12-31", val: 350 * E8, filed: "2025-04-29", form: "10-K" }] } },
+      }),
+    ),
+    { symbol: "AAPL" },
+  );
+  assert.deepEqual([derived.annual[1].liabilities, derived.balance.totalLiabilities], [650, null]);
+  // 「没有披露」的名单里不能出现推算出来的科目：断言整句，多个科目、换了叫法都会失败
+  assert.ok(derived.notes.includes("这家公司没有披露这些科目：收入、每股收益、经营现金流、资本开支、归母净资产"), JSON.stringify(derived.notes));
+  assert.ok(derived.notes.includes("这些科目没有单独披露，是推算的：负债合计（总资产减股东权益合计）（最新一期缺推算所需的科目，仍为空）"));
+  // 有资本开支这个科目，但只有更早年度的数：说最新年报里没有取到，不说没有披露
+  const stale = await run("stock_financials", fakeHttp(routes({ PaymentsToAcquirePropertyPlantAndEquipment: { units: { USD: [{ start: "2024-01-01", end: "2024-12-31", val: 10 * E8, filed: "2025-04-29", form: "10-K" }] } } })), { symbol: "AAPL" });
+  assert.deepEqual([stale.annual[0].capex, stale.annual[1].capex], [null, 10]);
+  assert.ok(stale.notes.includes("最新年报里没有取到这些科目：资本开支"));
+  assert.ok(!stale.notes.some((note) => /没有披露.*资本开支/.test(note)));
+  // 整个科目都没有的才说没有披露
+  const absent = await run("stock_financials", fakeHttp(routes({})), { symbol: "AAPL" });
+  assert.match(absent.notes.find((note) => /没有披露/.test(note)), /^这家公司没有披露这些科目：.*资本开支/);
+  assert.ok(!absent.notes.some((note) => /最新年报里没有取到/.test(note)));
+});
+
+test("研究底稿（美股）：估值带数据源对照，没数据的市场字段不出现", async () => {
+  const http = fakeHttp([
+    ...usRoutes(),
+    [isKline("105.AAPL", 0), klineOf(dailyBars(300))],
+    [isKline("105.AAPL", 2), klineOf(dailyBars(300))],
+    [isKline("100.SPX", 2), klineOf(dailyBars(300, () => 4000))],
+  ]);
+  const result = await run("stock_snapshot", http, { symbol: "AAPL" });
+  assert.equal(result.valuation.method, "estimated");
+  // 数据源没给估值时 source 是两个 null；给了会带原值供对照
+  assert.deepEqual(result.valuation.source, { peTtm: null, pb: null });
+  assert.ok(result.valuation.notes.includes("期间没有拆股并股"));
+  // A 股才有的字段在这个市场不出现；事件风险没做检索时留空
+  assert.equal(result.consensus, undefined);
+  assert.equal(result.ownership, undefined);
+  assert.equal(result.dividends, undefined);
+  assert.ok(result.systemScores.some((item) => item.key === "ownership" && item.score === null));
+  assert.ok(result.systemScores.some((item) => item.key === "eventRisk" && item.score === null));
 });
 
 test("只支持某些市场的工具会拦下别的市场", async () => {
@@ -716,6 +966,10 @@ test("同业对比：按市值排序，中位数只算正估值，给出本股�
   assert.equal(result.rankByMarketCap, 1);
   assert.equal(result.peerMedian.peTtm, 24.09);
   assert.equal(result.relative.peVsPeerMedian, 0.97);
+  // 本股的市净率用快照里按最新每股净资产算的 7.11，不用列表里的 8.06；其余公司用列表里的值
+  assert.deepEqual(result.peers.map((peer) => [peer.code, peer.pb]), [["600519", 7.11], ["000858", 2.54], ["002304", 1.25]]);
+  assert.equal(result.peerMedian.pb, 2.54);
+  assert.equal(result.relative.pbVsPeerMedian, 2.8);
   assert.equal(result.industry, "白酒Ⅱ");
   assert.equal((await run("stock_peers", http, { symbol: "600519", limit: 5 })).peers.length, 3);
 });

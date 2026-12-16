@@ -1,0 +1,108 @@
+{
+  "stages": [
+    {
+      "id": "definition",
+      "name": "需求与产品定义",
+      "outputs": ["01-definition/brief.md", "01-definition/definition.md"],
+      "depends": [],
+      "next": "把产品形态、目标 L 级、目标市场、量产时间写进 brief.md，再按 01-definition.md 做需求定义",
+      "manual": "01-definition.md"
+    },
+    {
+      "id": "architecture",
+      "name": "系统架构与选型",
+      "outputs": ["02-architecture/architecture.md"],
+      "depends": ["definition"],
+      "next": "按 02-architecture.md 做方案比选（传感器/算力/软件架构），这是默认停下等用户拍板的环节",
+      "manual": "02-architecture.md"
+    },
+    {
+      "id": "perception",
+      "name": "感知定位地图",
+      "outputs": ["03-perception/perception.md"],
+      "depends": ["architecture"],
+      "next": "按 03-perception-loc.md 细化感知、定位、地图方案",
+      "manual": "03-perception-loc.md"
+    },
+    {
+      "id": "planning",
+      "name": "预测决策规划控制",
+      "outputs": ["04-planning/planning.md"],
+      "depends": ["architecture"],
+      "next": "按 04-planning-control.md 细化规控方案与交互策略",
+      "manual": "04-planning-control.md"
+    },
+    {
+      "id": "data-sim",
+      "name": "数据闭环与仿真",
+      "outputs": ["05-data-sim/data-sim.md"],
+      "depends": ["architecture"],
+      "next": "按 05-data-sim.md 设计数据回传、标注、训练、评测与仿真体系",
+      "manual": "05-data-sim.md"
+    },
+    {
+      "id": "safety",
+      "name": "功能安全与 SOTIF",
+      "outputs": ["06-safety/safety.md", "06-safety/hara.csv", "06-safety/hara.md", "06-safety/sotif.md"],
+      "depends": ["architecture"],
+      "next": "按 06-safety.md 写安全概念，用 asil.mjs 从 HARA 输入算 ASIL",
+      "manual": "06-safety.md"
+    },
+    {
+      "id": "security",
+      "name": "信息安全与数据合规",
+      "outputs": ["07-security/security-compliance.md"],
+      "depends": ["architecture"],
+      "next": "按 07-security-compliance.md 做 21434/GB 44495 边界和汽车数据合规清单",
+      "manual": "07-security-compliance.md"
+    },
+    {
+      "id": "validation",
+      "name": "测试验证与准入",
+      "outputs": ["08-validation/validation.md", "08-validation/miles.md"],
+      "depends": ["safety", "security"],
+      "next": "按 08-validation-approval.md 排测试矩阵、算验证里程、列准入材料",
+      "manual": "08-validation-approval.md"
+    },
+    {
+      "id": "production",
+      "name": "量产与 OTA",
+      "outputs": ["09-production/production-ota.md"],
+      "depends": ["validation"],
+      "next": "按 09-production-ota.md 做生产一致性、OTA 备案与升级策略",
+      "manual": "09-production-ota.md"
+    },
+    {
+      "id": "operations",
+      "name": "车队运营",
+      "outputs": ["10-operations/operations.md"],
+      "depends": ["validation"],
+      "next": "按 10-operations-incident.md 的运营节做车队指标、远程协助与扩区",
+      "manual": "10-operations-incident.md"
+    },
+    {
+      "id": "incident",
+      "name": "事故处置与召回",
+      "outputs": ["11-incident/incident.md"],
+      "depends": ["security", "operations"],
+      "next": "按 10-operations-incident.md 的事故节写处置预案、责任口径与召回流程",
+      "manual": "10-operations-incident.md"
+    },
+    {
+      "id": "business",
+      "name": "商业化",
+      "outputs": ["12-business/business.md", "12-business/cost.md"],
+      "depends": ["definition", "validation"],
+      "next": "按 11-commercialization.md 定商业模式，用 cost.mjs 算单车成本与回本",
+      "manual": "11-commercialization.md"
+    },
+    {
+      "id": "plan",
+      "name": "方案总纲",
+      "outputs": ["99-plan/master-plan.md"],
+      "depends": ["definition", "architecture", "safety", "validation"],
+      "next": "汇总各环节文件成 master-plan.md，列出待确认假设",
+      "manual": ""
+    }
+  ]
+}

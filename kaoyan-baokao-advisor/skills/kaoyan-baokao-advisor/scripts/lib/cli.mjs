@@ -1,6 +1,6 @@
-// 几个脚本共用的小工具：命令行参数、读写文件、日期、输出、数据文件定位。零依赖，需要 Node.js 18 及以上。
+// 几个脚本共用的小工具：命令行参数、读写文件、输出、数据文件定位。零依赖，需要 Node.js 18 及以上。
 import { readFileSync, existsSync } from "node:fs";
-import { dirname, resolve, join } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 // 只当开关用、不取值的参数。开关后面跟的内容一律当成位置参数，不能被开关“吃掉”。
@@ -59,37 +59,18 @@ export function readJson(path) {
   }
 }
 
-export const pad = (n) => String(n).padStart(2, "0");
-
-export function fmtDate(d) {
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-}
-
-export const today = () => fmtDate(new Date());
-
 export const r1 = (x) => Math.round(x * 10) / 10;
 export const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 export const pct = (x, digits = 0) => `${(x * 100).toFixed(digits)}%`;
 
 const cell = (v) => String(v ?? "").replace(/\|/g, "\\|").replace(/\r?\n/g, "<br>");
+const rule = (n) => "|" + Array(n).fill(" --- ").join("|") + "|";
 
 /** 生成 Markdown 表格；没有数据行时给一句提示，避免只输出一个表头。 */
 export function mdTable(headers, rows, empty = "（无数据）") {
   if (!rows.length) return empty;
   const line = (cells) => "| " + cells.map(cell).join(" | ") + " |";
-  const rule = "|" + headers.map(() => " --- ").join("|") + "|";
-  return [line(headers), rule, ...rows.map(line)].join("\n");
-}
-
-/** 把命令行里带引号的数字取成有限数；不是数字就报错。 */
-export function num(value, label, { min = -Infinity, max = Infinity, fallback } = {}) {
-  if (value === undefined || value === true) {
-    if (fallback !== undefined) return fallback;
-    die(`缺少 ${label}`);
-  }
-  const n = Number(value);
-  if (!Number.isFinite(n) || n < min || n > max) die(`${label} 要在 ${min} 到 ${max} 之间，收到的是：${value}`);
-  return n;
+  return [line(headers), rule(headers.length), ...rows.map(line)].join("\n");
 }
 
 // ---------- 数据文件 ----------
@@ -104,19 +85,3 @@ export function loadData(name) {
   if (!cache.has(name)) cache.set(name, readJson(dataFile(name)));
   return cache.get(name);
 }
-
-/** 文件名用的 ASCII 短名：只保留字母数字，其余压成一个连字符；全空时用 fallback。 */
-export function slug(text, fallback = "report") {
-  const s = String(text ?? "")
-    .normalize("NFKD")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 40);
-  return s || fallback;
-}
-
-export const workspaceDir = () => process.env.CLAUDE_PROJECT_DIR || process.cwd();
-
-/** 报告目录：默认是工作区下的 kaoyan-baokao/，可以用 --dir 改。 */
-export const reportDir = (args) => resolve(args.dir ? String(args.dir) : join(workspaceDir(), "kaoyan-baokao"));

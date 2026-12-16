@@ -1,7 +1,7 @@
 {
   "name": "industry-briefing",
-  "version": "0.1.0",
   "description": "行业内参：为老板和管理团队做行业深度内参。联网采集公开信息，按政策监管、资本与市场、技术与产品、竞争格局等维度梳理，去重核实后写成日报、周报、专题内参与快讯，落成 Markdown 文件，并推送到钉钉、飞书、企业微信的群机器人或成员账号，以及个人微信（企业微信应用消息、Server酱、PushPlus）；配合定时自动化可以每天定时生成并送达。",
+  "version": "0.1.0",
   "author": {
     "name": "Jimmy"
   },
@@ -134,6 +134,5 @@
         "description": "进阶：再加第二个群或另一位收件人。填一个 JSON 数组，每项形如 [{\"id\":\"boss-group\",\"type\":\"dingtalk_group\",\"webhook\":\"https://…\"}]，type 只能是内置通道名，配置项名与上面各项的英文变量名一致（见 README）。"
       }
     }
-  },
-  "displayName": "行业内参"
+  }
 }

@@ -1,0 +1,13 @@
+{
+  "name": "gongkao-apply-advisor-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-tests for the gongkao-apply-advisor skill scripts: eligibility filtering, competition estimates, position comparison, the exam calendar and the Word builder.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}

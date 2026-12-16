@@ -1,0 +1,35 @@
+{
+  "note": "全产品的形态分类。products.mjs 用它校验登记表条目；references/products.md 是产品格局说明。",
+  "kinds": {
+    "aircraft": "整机",
+    "payload": "任务载荷",
+    "component": "零部件与子系统",
+    "software": "软件与平台"
+  },
+  "statusNames": {
+    "on-sale": "在售",
+    "pilot": "试点/限量",
+    "research": "在研",
+    "discontinued": "停售或停产",
+    "unknown": "未核"
+  },
+  "forms": [
+    { "id": "consumer-photo", "name": "消费级航拍机", "note": "折叠便携、影像优先，多为轻型，如 Mavic / Air / Mini 系列" },
+    { "id": "fpv", "name": "FPV 穿越机", "note": "第一视角飞行与航拍穿越，机动性优先" },
+    { "id": "industry-multi", "name": "行业多旋翼", "note": "巡检、测绘、应急等行业作业平台，多为轻型或小型，如 Matrice 系列" },
+    { "id": "agri", "name": "植保农业机", "note": "喷洒、播撒、吊运、航测多用途，多为农用定义机型，如 Agras T 系列、极飞 P 系列" },
+    { "id": "logistics", "name": "物流运载机", "note": "载货运输与吊运，如 FlyCart 系列；部分机型超出农用定义，按小型或中型管理" },
+    { "id": "vtol", "name": "垂起固定翼", "note": "垂直起降加固定翼巡航，长航时测绘与巡线" },
+    { "id": "fixedwing", "name": "纯固定翼", "note": "跑道起降，长航时大范围作业" },
+    { "id": "ua-helicopter", "name": "油动直升机无人机", "note": "大载荷长航时，燃料能量密度高" },
+    { "id": "tethered", "name": "系留无人机", "note": "系缆供电长时间滞空，监控与通信中继" },
+    { "id": "evtol", "name": "载人 eVTOL", "note": "无人驾驶载人航空器，大型机，需适航许可（型号合格证、生产许可证、标准适航证）" },
+    { "id": "dock", "name": "自动机场（机库）", "note": "自动换电、充电、值守，配合无人值守作业" },
+    { "id": "counter-uas", "name": "反制设备", "note": "探测识别与处置设备；配备使用受《条例》第 43 条严格限制" },
+    { "id": "payload", "name": "任务载荷", "note": "云台相机、红外热成像、激光雷达、多光谱、喊话器、探照灯、抛投等" },
+    { "id": "flight-controller", "name": "飞控与航电", "note": "自动驾驶仪、组合导航、RTK 模块" },
+    { "id": "powertrain", "name": "动力系统", "note": "电机、电调、螺旋桨、电池与能源" },
+    { "id": "datalink", "name": "链路与遥控", "note": "图传、数传、4G/5G 增强链路、遥控器与地面站" },
+    { "id": "software", "name": "软件与平台", "note": "航线规划、飞行管理、数据后处理、机队管理" }
+  ]
+}

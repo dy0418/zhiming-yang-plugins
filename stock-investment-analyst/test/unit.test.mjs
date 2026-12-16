@@ -4,13 +4,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { addDays, annualized, daysBetween, growth, localTime, median, num, percentileRank, round, roundPrice, stdev, yi } from "../mcp/lib/format.mjs";
 import { aBoard, classify, limitPrices, parseDirect } from "../mcp/lib/identity.mjs";
-import { closesOf, drawdown, movingAverages, priceStats, rangeHighLow, relativeStats, returnsByYear, rsi, sinceDate, splitEvents, swingLevels, volatility, windowReturns, yearSummary } from "../mcp/lib/quant/stats.mjs";
+import { closesOf, continuousShares, drawdown, movingAverages, priceStats, rangeHighLow, relativeStats, returnsByYear, rsi, sinceDate, splitEvents, swingLevels, volatility, windowReturns, yearSummary } from "../mcp/lib/quant/stats.mjs";
 import { dcf, dcfSensitivity, ddm, impliedReturn, justifiedPb, kelly, marginOfSafety, multipleValuation, reverseDcf, scenarioExpectation, stagedFlows } from "../mcp/lib/quant/valuation.mjs";
 import { historyStats, pricesAtPercentiles, quantile } from "../mcp/lib/quant/valuationHistory.mjs";
 import { DIMENSIONS, autoScores, finalizeScorecard } from "../mcp/lib/quant/scorecard.mjs";
 import { DEFAULT_COSTS, positionPlan, roundLot, tradeCosts } from "../mcp/lib/quant/sizing.mjs";
 import { cnQuality, seriesQuality, singleQuarters, ttmValue } from "../mcp/lib/quant/quality.mjs";
-import { buildFundamentals, daysApart, shiftMonths, ttmSeries } from "../mcp/lib/quant/xbrl.mjs";
+import { CONCEPTS, annualSeries, buildFundamentals, daysApart, pickSeries, shiftMonths, ttmSeries } from "../mcp/lib/quant/xbrl.mjs";
 
 const series = (count, step = 1, start = "2024-01-01", price = (i) => 100 * 1.001 ** i) =>
   Array.from({ length: count }, (_, i) => ({ date: addDays(start, i * step), close: round(price(i), 6), high: round(price(i) * 1.01, 6), low: round(price(i) * 0.99, 6) }));
@@ -218,6 +218,39 @@ test("从复权与不复权的偏离里识别拆股，现金分红不算", () =>
   assert.equal(round(stock[0].ratio, 3), 1.1);
   assert.deepEqual(splitEvents(rows([100, 101]), rows([100, 101])), []);
   assert.deepEqual(splitEvents(rows([100, 25]), rows([100, 50])), [{ date: "2024-01-02", ratio: 2 }]);
+});
+
+test("申报股数：口径中途变了按比例拉齐，真拆股照常，凭证代表的股数变了跟着价格走", () => {
+  const filed = (pairs) => pairs.map(([from, value]) => ({ from, value }));
+  const values = (result) => result.rows.map((row) => Number(row.value.toFixed(3)));
+  // 没有拆并股时，股数的小幅变动是增发或回购，原样保留
+  const plain = continuousShares(filed([["2023-01-01", 100], ["2024-01-01", 180], ["2025-01-01", 98]]));
+  assert.deepEqual(values(plain), [100, 180, 98]);
+  assert.equal(plain.basisChanges, 0);
+  // 相邻两次差了八倍而股价没动：口径变了，更早的股数乘上这个比例，边界上股数不跳变
+  const basis = continuousShares(filed([["2019-06-05", 2.5], ["2020-07-09", 20.8], ["2025-06-26", 19], ["2026-05-20", 1.9]]));
+  assert.deepEqual(values(basis), [2.08, 2.08, 1.9, 1.9]);
+  assert.equal(basis.basisChanges, 2);
+  // 真拆股：期间股数乘了四倍，价格也除了四，照常接受，不算口径变化
+  const split = [{ date: "2024-06-10", ratio: 4 }];
+  const real = continuousShares(filed([["2024-01-01", 100], ["2024-08-01", 402]]), split);
+  assert.deepEqual(values(real), [100, 402]);
+  assert.equal(real.basisChanges, 0);
+  // 价格涨了五倍（每份凭证代表的股数变了）而申报股数没变：这一份等于上一份乘上五分之一
+  const receipt = continuousShares(filed([["2024-01-01", 100], ["2024-08-01", 101]]), [{ date: "2024-06-10", ratio: 0.2 }]);
+  assert.deepEqual(values(receipt), [100, 20.2]);
+  assert.equal(receipt.basisChanges, 0);
+  // 拆股和口径变化撞在同一个期间：股数是该乘的四倍的两倍，按口径变化把更早的翻倍
+  const both = continuousShares(filed([["2024-01-01", 100], ["2024-08-01", 800]]), split);
+  assert.deepEqual(values(both), [200, 800]);
+  assert.equal(both.basisChanges, 1);
+  // 拆股发生在这次申报之后，不算在这个期间里：股数差四倍多而没有价格跳变可对照，按口径变化处理
+  const later = continuousShares(filed([["2024-01-01", 100], ["2024-06-10", 402]]), [{ date: "2024-06-11", ratio: 4 }]);
+  assert.deepEqual(values(later), [402, 402]);
+  assert.equal(later.basisChanges, 1);
+  // 拆股当天正好申报：算在这个期间里，是真拆股
+  assert.equal(continuousShares(filed([["2024-01-01", 100], ["2024-06-10", 402]]), split).basisChanges, 0);
+  assert.deepEqual(continuousShares([], split), { rows: [], basisChanges: 0 });
 });
 
 test("相对基准：同步涨跌的序列贝塔是 1，放大一倍是 2，反向是负的", () => {
@@ -906,38 +939,44 @@ test("SEC 数据整理：年度值取后申报的重述值，时点值取每个�
   ]);
 });
 
-test("SEC 数据整理：滚动值等于上一财年全年加本财年年初至今减上年同期，用的是重述后的值", () => {
-  const facts = factsOf({
-    quarters: {
-      profit: [
-        ["2023-10-01", "2024-09-28", 1000, "2025-10-31", "10-K"],
-        ["2024-09-29", "2025-09-27", 1200, "2026-10-30", "10-K"],
-        ["2024-09-29", "2025-06-28", 500, "2025-07-31", "10-Q"],
-        ["2023-10-01", "2024-06-29", 450, "2025-07-31", "10-Q"],
-        ["2025-09-28", "2026-06-27", 560, "2026-07-31", "10-Q"],
-        ["2024-09-29", "2025-06-28", 510, "2026-07-31", "10-Q"],
-        ["2023-10-01", "2024-06-29", 455, "2026-07-31", "10-Q"],
-      ],
-    },
-    annuals: {},
-  });
-  const built = buildFundamentals(facts);
-  assert.deepEqual(
-    built.timelines.netIncomeTtm.map((item) => [item.end, item.value, item.method, item.filed]),
-    [
-      ["2024-09-28", 1000, "fy", "2025-10-31"],
-      ["2025-06-28", 1055, "fy+ytd-prior", "2026-07-31"],
-      ["2025-09-27", 1200, "fy", "2026-10-30"],
-      ["2026-06-27", 1250, "fy+ytd-prior", "2026-07-31"],
-    ],
-  );
+test("SEC 数据整理：滚动值等于上一财年全年加本财年年初至今减上年同期，每个版本只用了申报那天已经知道的数字", () => {
+  const profit = [
+    ["2023-10-01", "2024-09-28", 1000, "2024-11-15", "10-K"],
+    ["2024-09-29", "2025-09-27", 1200, "2025-11-14", "10-K"],
+    // 上半年的季报：年初至今 500，上年同期 450
+    ["2024-09-29", "2025-06-28", 500, "2025-07-31", "10-Q"],
+    ["2023-10-01", "2024-06-29", 450, "2025-07-31", "10-Q"],
+    // 前三季度的季报：年初至今 560，上年同期被重述成 510 和 455
+    ["2025-09-28", "2026-06-27", 560, "2026-07-31", "10-Q"],
+    ["2024-09-29", "2025-06-28", 510, "2026-07-31", "10-Q"],
+    ["2023-10-01", "2024-06-29", 455, "2026-07-31", "10-Q"],
+  ];
+  const built = buildFundamentals(factsOf({ quarters: { profit }, annuals: {} }));
+  const timeline = (fundamentals) => fundamentals.timelines.netIncomeTtm.map((item) => [item.end, item.value, item.method, item.filed]);
+  assert.deepEqual(timeline(built), [
+    ["2024-09-28", 1000, "fy", "2024-11-15"],
+    // 上半年那一期用的是当时知道的原值：1000 加 500 减 450
+    ["2025-06-28", 1050, "fy+ytd-prior", "2025-07-31"],
+    ["2025-09-27", 1200, "fy", "2025-11-14"],
+    // 前三季度那一期申报时上年同期已经重述：1200 加 560 减 510。更早那一期按重述值会变成 1255，
+    // 但那时它已经不是最新的期末，这个版本用不到，不记
+    ["2026-06-27", 1250, "fy+ytd-prior", "2026-07-31"],
+  ]);
   // 最新一期年初至今同比：560 对 510
   assert.equal(built.ytd.netIncome.yoy, 9.8);
   assert.equal(built.ytd.netIncome.end, "2026-06-27");
   assert.equal(built.ytd.revenue, null);
-  assert.equal(built.ttm.netIncome, 1250);
-  assert.equal(built.ttm.end, "2026-06-27");
-  assert.equal(built.ttm.method, "fy+ytd-prior");
+  assert.deepEqual([built.ttm.netIncome, built.ttm.end, built.ttm.method, built.ttm.filed], [1250, "2026-06-27", "fy+ytd-prior", "2026-07-31"]);
+
+  // 年报之后又交了更正后的年报：它还是最新的期末，滚动值换成更正后的，申报日换成更正那天
+  const amended = buildFundamentals(factsOf({ quarters: { profit: [...profit.slice(0, 2), ["2024-09-29", "2025-09-27", 1210, "2026-01-20", "10-K/A"]] }, annuals: {} }));
+  assert.deepEqual(timeline(amended), [
+    ["2024-09-28", 1000, "fy", "2024-11-15"],
+    ["2025-09-27", 1200, "fy", "2025-11-14"],
+    ["2025-09-27", 1210, "fy", "2026-01-20"],
+  ]);
+  // 当前值取最后一个版本，和年度表里的最新值一致；年度表的披露日期仍是第一次申报的那天
+  assert.deepEqual([amended.ttm.netIncome, amended.ttm.filed, amended.annual[0].netIncome, amended.annual[0].filed], [1210, "2026-01-20", 1210, "2025-11-14"]);
 });
 
 test("SEC 数据整理：只披露年初至今值的科目凑不出四个单季，就不出滚动值", () => {
@@ -955,6 +994,27 @@ test("SEC 数据整理：只披露年初至今值的科目凑不出四个单季�
   // 半年与九个月的累计值不是单季值，不能相加
   assert.deepEqual(ttmSeries(pickFor(facts, "ocf")), []);
   assert.equal(buildFundamentals(facts).ttm.ocf, null);
+});
+
+test("SEC 数据整理：只披露年初至今值的科目，第一季报之后的滚动值也算得出来", () => {
+  const facts = factsOf({
+    quarters: {
+      ocf: [
+        ["2024-09-29", "2025-09-27", 1000, "2025-11-14", "10-K"],
+        ["2024-09-29", "2024-12-28", 100, "2025-01-30", "10-Q"],
+        ["2025-09-28", "2025-12-27", 120, "2026-01-30", "10-Q"],
+      ],
+    },
+    annuals: {},
+  });
+  // 第一季度的年初至今值本身就只有三个月，仍然算年初至今值：上一财年 1000 加 120 减上年同期 100
+  assert.deepEqual(
+    ttmSeries(pickFor(facts, "ocf")).map((item) => [item.end, item.value, item.method, item.filed]),
+    [
+      ["2025-09-27", 1000, "fy", "2025-11-14"],
+      ["2025-12-27", 1020, "fy+ytd-prior", "2026-01-30"],
+    ],
+  );
 });
 
 test("SEC 数据整理：没有上一财年全年值时用最近四个单季相加，季末日期漂几天也能对上", () => {
@@ -1035,6 +1095,73 @@ test("SEC 数据整理：缺负债合计、每股收益、有息负债时按已�
   // 只有孤零零一条没有期间的净利润事实时，年度表是空的，不会凭空造数
   assert.equal(buildFundamentals({ facts: { "us-gaap": { NetIncomeLoss: { units: { USD: [{ end: "2024-09-28", val: 1, filed: "2025-10-31", form: "10-K" }] } } } } }).annual.length, 0);
   assert.equal(buildFundamentals({ facts: { "us-gaap": { NetIncomeLoss: { units: { USD: [{ end: "2024-09-28", val: 1, filed: "2025-10-31", form: "10-K" }] } } } } }).ttm.netIncome, null);
+});
+
+test("SEC 标签选择：还在申报的标签优先，停用的旧标签只在重叠期间数值一致时补早期数据", () => {
+  const fact = (start, end, val, filed, form = "10-K") => ({ start, end, val, filed, form });
+  const entry = (facts, unit = "USD") => ({ units: { [unit]: facts } });
+  const OLD = "RevenueFromContractWithCustomerExcludingAssessedTax";
+  const build = (old, live) => ({ entityName: "T", facts: { "us-gaap": { [OLD]: old, Revenues: live } } });
+  const stale = entry([fact("2020-01-27", "2021-01-31", 16675, "2022-03-18"), fact("2021-02-01", "2022-01-30", 26914, "2022-03-18")]);
+  const live = entry([fact("2024-01-29", "2025-01-26", 108060, "2026-02-25"), fact("2025-01-27", "2026-01-25", 130497, "2026-02-25"), fact("2021-02-01", "2022-01-30", 26914, "2026-02-25")]);
+  const series = pickSeries(build(stale, live), CONCEPTS.revenue);
+  // 不能按候选顺序取第一个有数据的标签：它早已停用
+  assert.equal(series.tag, "Revenues");
+  assert.deepEqual(series.merged, [`us-gaap:${OLD}`]);
+  // 旧标签补上了现用标签没有的二〇二一财年；重叠的二〇二二财年两边数值一致，用现用标签的
+  assert.deepEqual(annualSeries(series).map((row) => [row.end, row.value, row.filed]), [
+    ["2021-01-31", 16675, "2022-03-18"],
+    ["2022-01-30", 26914, "2026-02-25"],
+    ["2025-01-26", 108060, "2026-02-25"],
+    ["2026-01-25", 130497, "2026-02-25"],
+  ]);
+  // 重叠期间数值对不上，说明口径变了：不混入旧标签
+  const restated = entry([fact("2020-01-27", "2021-01-31", 16675, "2022-03-18"), fact("2021-02-01", "2022-01-30", 26000, "2022-03-18")]);
+  const apart = pickSeries(build(restated, live), CONCEPTS.revenue);
+  assert.deepEqual(apart.merged, []);
+  assert.equal(annualSeries(apart).some((row) => row.end === "2021-01-31"), false);
+  // 没有重叠期间，无从核对口径：也不混入
+  assert.deepEqual(pickSeries(build(entry([fact("2020-01-27", "2021-01-31", 16675, "2022-03-18")]), live), CONCEPTS.revenue).merged, []);
+  // 计量单位不同（人民币与美元的折算值）也不混入
+  assert.deepEqual(pickSeries(build(entry([fact("2021-02-01", "2022-01-30", 26914, "2026-02-25")], "CNY"), live), CONCEPTS.revenue).merged, []);
+  assert.equal(pickSeries({}, CONCEPTS.revenue), null);
+  assert.equal(pickSeries({ facts: { "us-gaap": { Revenues: { units: { USD: [{ end: "2025-12-31", val: "x", filed: "2026-02-25", form: "10-K" }] } } } } }, CONCEPTS.revenue), null);
+
+  const profitOf = (tags) => ({ entityName: "T", facts: tags });
+  const common = { "us-gaap": { NetIncomeLossAvailableToCommonStockholdersBasic: entry([fact("2025-01-01", "2025-12-31", 80, "2026-04-29", "20-F")]) } };
+  const total = { "ifrs-full": { ProfitLoss: entry([fact("2025-01-01", "2025-12-31", 100, "2026-04-29", "20-F")]) } };
+  // 申报日相同时按候选顺序：归母净利润排在含少数股东的利润前面
+  assert.equal(pickSeries(profitOf(total), CONCEPTS.netIncome).tag, "ProfitLoss");
+  const parent = { "ifrs-full": { ...total["ifrs-full"], ProfitLossAttributableToOwnersOfParent: entry([fact("2025-01-01", "2025-12-31", 80, "2026-04-29", "20-F")]) } };
+  assert.equal(pickSeries(profitOf(parent), CONCEPTS.netIncome).tag, "ProfitLossAttributableToOwnersOfParent");
+  // 旧标签只在年报季报之外（比如 8-K）还有一条更晚的事实，不算它还在用
+  const stray = { "us-gaap": { NetIncomeLoss: entry([fact("2025-01-01", "2025-12-31", 80, "2017-05-01", "20-F"), fact("2025-01-01", "2025-12-31", 80, "2026-08-01", "8-K")]), ...common["us-gaap"] } };
+  const picked = pickSeries(profitOf(stray), CONCEPTS.netIncome);
+  assert.equal(picked.tag, "NetIncomeLossAvailableToCommonStockholdersBasic");
+  // 只有 8-K 里的数据也比没有强
+  assert.equal(pickSeries(profitOf({ "us-gaap": { NetIncomeLoss: entry([fact("2025-01-01", "2025-12-31", 80, "2026-08-01", "8-K")]) } }), CONCEPTS.netIncome).tag, "NetIncomeLoss");
+});
+
+test("SEC 数据整理：四个单季的每股收益相加后取整", () => {
+  const quarters = [
+    ["2025-06-29", "2025-09-27"],
+    ["2025-09-28", "2025-12-27"],
+    ["2025-12-28", "2026-03-28"],
+    ["2026-03-29", "2026-06-27"],
+  ];
+  const facts = factsOf({
+    quarters: {
+      // 从早到晚是 1.44、2.68、2.67、2.01
+      eps: quarters.map(([start, end], index) => [start, end, [1.44, 2.68, 2.67, 2.01][index], "2026-07-31", "10-Q"]),
+      profit: quarters.map(([start, end]) => [start, end, 100, "2026-07-31", "10-Q"]),
+    },
+    annuals: {},
+  });
+  const built = buildFundamentals(facts);
+  // 工具按最新季度在前的顺序相加，这个顺序下直接相加是 8.799999999999999，带着浮点尾数（换一组数字相加可能恰好等于两位小数，那种数字测不出有没有取整）
+  assert.notEqual([2.01, 2.67, 2.68, 1.44].reduce((sum, value) => sum + value, 0), 8.8);
+  assert.equal(built.ttm.dilutedEps, 8.8);
+  assert.equal(built.ttm.method, "sum4q");
 });
 
 test("日期挪动跨闰日与月末", () => {

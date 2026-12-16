@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>fixture</title><link>https://example.invalid/</link><description>offline fixture</description>
+<item>
+    <index>1</index>
+    
+            <title>实测 SenseNova 6.9 Flash：不给一张素材，AI 纯靠写代码拍出了动画短片</title>
+        
+    <link>https</description>
+    
+    
+
+    <source>爱范儿</source>
+  </item>
+<item>
+    <index>2</index>
+    
+            <title>玛莎拉蒂换标尊界，究竟是谁高攀了谁？</title>
+        
+    <link>https://www.ifanr.com/1701143?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign</link>
+    <pubDate>Mon, 14 Dec 2026 12:37:21 +0000</pubDate>
+    <dc:creator>李华</dc:creator>
+    		<category><![CDATA[董车会]]></category>
+		<category><![CDATA[华为乾崑]]></category>
+		<category><![CDATA[尊界]]></category>
+		<category><![CDATA[江淮]]></category>
+		<category><![CDATA[玛莎拉蒂]]></category>
+		<category><![CDATA[鸿蒙智行]]></category>
+
+    <guid isPermaLink="false">https://www.ifanr.com/?p=1701143&amp;utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=</guid>
+
+    <image>https://s3.ifanr.com/wp-content/uploads/2026/12/maserati-tridente-concept-03.jpeg</image>
+
+    
+          <description><![CDATA[生意，不过是各取所需。<p>#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</p>]]></description>
+    
+    
+
+    <source>爱范儿</source>
+  </item>
+<item>
+    <index>3</in</description>
+    
+    
+
+    <source>爱范儿</source>
+  </item>
+<item>
+    <index>4</index>
+    
+            <title>不挑设备、没有续航焦虑：Bose 用一根 USB-C 线，让降噪耳机回归「即插即用」</title>
+        
+    <link>https://www.ifanr.com/1700529?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign</link>
+    <pubDate>Mon, 14 Dec 2026 10:14:43 +0000</pubDate>
+    <dc:creator>梁梦麟</dc:creator>
+    		<category><![CDATA[产品]]></category>
+		<category><![CDATA[Bose]]></category>
+		<category><![CDATA[入耳式耳机]]></category>
+		<category><![CDATA[有线耳机]]></category>
+		<category><![CDATA[降噪耳机]]></category>
+
+    <guid isPermaLink="false">https://www.ifanr.com/?p=1700529&amp;utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=</guid>
+
+    <image>https://s3.ifanr.com/wp-content/uploads/2026/12/007M300459-scaled.jpg</image>
+
+    
+          <description><![CDATA[在这个万物皆涨的年代，一根耳机线成了好体验的「最低门槛」<p>#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</p>]]></description>
+    
+    
+
+    <source>爱范儿</source>
+  </item>
+<item></description>
+    
+    
+
+    <source>爱范儿</source>
+  </item>
+<item>
+    <index>6</index>
+    
+            <title>代码交给 GPT 6.3，脑洞留给弹幕，这届年轻人在 B 站「野生」造万物</title>
+        
+    <link>https://www.ifanr.com/1700946?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign</link>
+    <pubDate>Mon, 14 Dec 2026 09:30:36 +0000</pubDate>
+    <dc:creator>姚桐</dc:creator>
+    		<category><![CDATA[公司]]></category>
+		<category><![CDATA[AI 编程]]></category>
+		<category><![CDATA[B站]]></category>
+		<category><![CDATA[Vibe Coding]]></category>
+
+    <guid isPermaLink="false">https://www.ifanr.com/?p=1700946&amp;utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=</guid>
+
+    <image>https://s3.ifanr.com/wp-content/uploads/2026/12/ifanr-paste-1797237007797-2.jpg</image>
+
+    
+          <description><![CDATA[当每一个看似离谱的小念头都能在社区里立刻收到真人的回响，创造回到了年轻人手里。<p>#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</p>]]></description>
+    
+    
+
+    <source>爱范儿</source>
+  </item>
+</channel></rss>

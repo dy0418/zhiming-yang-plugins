@@ -119,7 +119,8 @@ export class Workbook {
           return;
         }
         parts.push(`<c r="${ref}"${style} t="inlineStr"><is><t xml:space="preserve">${esc(value.v)}</t></is></c>`);
-        if (value.wrap !== false && widths[c]) {
+        // 只有样式设了自动换行的文字才按内容估算行高；不换行的文字会向右溢出到空的相邻单元格，不需要加高
+        if (value.s && this.xfs[value.s].key.endsWith("|true") && widths[c]) {
           const wrapped = String(value.v).split("\n").reduce((count, segment) => count + Math.max(1, Math.ceil(displayWidth(segment) / Math.max(4, widths[c] - 1.5))), 0);
           lines = Math.max(lines, wrapped);
         }

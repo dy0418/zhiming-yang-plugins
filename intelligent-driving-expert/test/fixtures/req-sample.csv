@@ -1,0 +1,7 @@
+id,level,upstream,verify,title
+SCN-001,scene,,,城市主干路跟车启停场景
+SYS-001,sys,SCN-001,sim,跟车纵向控制
+LSW-001,lsw,SYS-001,analysis,ACC 控制策略
+SW-001,sw,LSW-001,analysis,sim,纵向控制软件需求
+SW-002,sw,SW-XXX,analysis,孤儿上游测试行
+SW-003,sw,LSW-001,,无验证方法测试行

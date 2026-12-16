@@ -1,0 +1,12 @@
+{
+  "areaMu": 500,
+  "gsdCm": 5,
+  "imgWpx": 5280,
+  "imgHpx": 3956,
+  "overlapFront": 0.8,
+  "overlapSide": 0.7,
+  "speedMs": 10,
+  "enduranceMin": 25,
+  "turnMin": 0.3,
+  "sortiesPerDay": 6
+}

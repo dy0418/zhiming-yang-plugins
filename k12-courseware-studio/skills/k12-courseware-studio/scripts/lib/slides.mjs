@@ -29,7 +29,7 @@ const THEMES = {
 const DEFAULT_THEME = { 小学: "warm", 初中: "blue", 高中: "teal" };
 
 export const BLOCK_TYPES = ["bullets", "text", "table", "formula", "compare", "flow", "steps", "cards", "diagram", "image", "passage", "mindmap", "question", "example"];
-export const DIAGRAM_KINDS = ["line", "arrow", "polyline", "rect", "circle", "ellipse", "triangle", "text", "numberline", "axis", "pie", "arc"];
+export const DIAGRAM_KINDS = ["line", "arrow", "polyline", "rect", "box", "circle", "ellipse", "triangle", "text", "formula", "numberline", "axis", "pie", "arc"];
 
 const str = (v) => (v == null ? "" : String(v).trim());
 const listOf = (v) => (Array.isArray(v) ? v : v == null || v === "" ? [] : [v]);
@@ -71,19 +71,24 @@ export function expandPages(spec) {
 }
 
 const eachBlock = (spec, fn) => listOf(spec?.slides).forEach((slide) => listOf(slide?.blocks).forEach((b) => fn(b, slide)));
+// 整份课件里需要渲染成图片的公式：formula 块的每一行，加上示意图里的公式标签
 export const collectFormulas = (spec) => {
   const out = [];
-  eachBlock(spec, (b) => listOf(b?.type === "formula" ? b.lines ?? b.latex : []).forEach((l) => out.push(typeof l === "string" ? l : str(l?.latex))));
+  const take = (l) => out.push(typeof l === "string" ? l : str(l?.latex));
+  eachBlock(spec, (b) => {
+    if (b?.type === "formula") listOf(b.lines ?? b.latex).forEach(take);
+    if (b?.type === "diagram") listOf(b.elements).forEach((el) => { if (el?.kind === "formula") take(str(el?.latex)); });
+  });
   return out;
 };
 
 function makeContext(o) {
   const ctx = { ...o, shapes: o.pres.shapes, scale: 1, page: 0, avail: 4.6 };
-  // 基准字号 × 缩放比例，不低于学段下限。spec 可以是 large / small / tiny，或一个字号数值。
+  // 取一个字号：spec 是正文基准的倍数（1 = 正文，1.3 = 放大，0.86 = 略小），或 large / small / tiny。
+  // 再乘以整页缩放比例，不低于学段下限。要指定绝对磅数的地方不要用这个函数。
   ctx.size = (spec = 1) => {
-    const mult = { large: 1.15, small: 0.82, tiny: 0.68 }[spec];
-    const base = typeof spec === "number" ? spec : ctx.sizes.body * (mult ?? 1);
-    return Math.max(spec === "tiny" ? 12 : ctx.sizes.min, Math.round(base * ctx.scale));
+    const mult = typeof spec === "number" ? spec : { large: 1.15, small: 0.82, tiny: 0.68 }[spec] ?? 1;
+    return Math.max(spec === "tiny" ? 12 : ctx.sizes.min, Math.round(ctx.sizes.body * mult * ctx.scale));
   };
   ctx.derive = (size, ratio) => Math.max(12, Math.round(size * ratio)); // 从已缩放的字号派生
   ctx.runs = (text) => parseInline(text, ctx.warn);
@@ -93,12 +98,13 @@ const runsOf = (ctx, text) => ctx.runs(text);
 
 // ---------- 基础绘图 ----------
 // 画一段文字并返回占的高度。行距取精确值，和 text.mjs 的估算一致，所以这里算出的高度就是实际高度。
+// wrap 为假时文字不折行（示意图上的短标签用），这时高度按调用方给的 h 算。
 function drawText(s, ctx, runs, o) {
   if (!runs.length) return 0;
   const size = o.size;
   const h = o.h ?? textHeight(runs, o.w, size);
   const items = runs.map((r) => (r.br ? { text: "", options: { breakLine: true } } : { text: r.text, options: { bold: r.bold || undefined, color: r.mark ? ctx.theme.accent : undefined, baseline: r.sup ? 600 : r.sub ? -500 : undefined } }));
-  s.addText(items, { x: o.x, y: o.y, w: o.w, h, fontFace: ctx.font, fontSize: size, color: o.color ?? ctx.theme.ink, bold: !!o.bold, align: o.align ?? "left", valign: o.valign ?? "top", margin: 0, lineSpacing: o.spacing ?? size * LINE, lang: "zh-CN", wrap: true, isTextBox: true });
+  s.addText(items, { x: o.x, y: o.y, w: o.w, h, fontFace: ctx.font, fontSize: size, color: o.color ?? ctx.theme.ink, bold: !!o.bold, align: o.align ?? "left", valign: o.valign ?? "top", margin: 0, lineSpacing: o.spacing ?? size * LINE, lang: "zh-CN", wrap: o.wrap ?? true, isTextBox: true });
   return h;
 }
 const box = (s, ctx, o) => s.addShape(o.radius ? ctx.shapes.ROUNDED_RECTANGLE : ctx.shapes.RECTANGLE, { x: o.x, y: o.y, w: o.w, h: o.h, rectRadius: o.radius, fill: o.fill ? { color: o.fill } : undefined, line: o.line ? { color: o.line, width: o.width ?? 1 } : { type: "none" } });
@@ -186,7 +192,7 @@ const BLOCKS = {
       const longest = Array.from({ length: cols }, (_, c) => Math.ceil(Math.max(...all.map((r) => emWidth(parseInline(r[c] ?? ""))))));
       const weights = given.length === cols && given.every((x) => x > 0) ? given : longest.map((n) => Math.min(16, Math.max(3, n)));
       const colW = weights.map((x) => (w * x) / sum(weights));
-      const size = ctx.size(block.size ?? Math.min(22, ctx.sizes.body * 0.84));
+      const size = ctx.size(block.size ?? 0.84); // 表格里的字比正文小一圈
       const pad = 0.24;
       const headRuns = head.map((t) => runsOf(ctx, t));
       const cellRuns = body.map((r) => Array.from({ length: cols }, (_, c) => runsOf(ctx, r[c] ?? "")));
@@ -440,12 +446,12 @@ const BLOCKS = {
         return { missing: true, h: 0 };
       }
       const bw = Math.min(w, Number(block.w) > 0 ? Number(block.w) : w) * (0.82 + 0.18 * ctx.scale);
-      const p = { bw, k: bw / cw, elements: listOf(block.elements), ch, h: (ch * bw) / cw + 0.08 };
-      p.shrink = function (ratio) { this.bw *= ratio; this.k *= ratio; this.h = (ch * this.bw) / cw + 0.08; };
+      const p = { bw, k: bw / cw, elements: listOf(block.elements), ch, zoom: 1, h: (ch * bw) / cw + 0.08 };
+      p.shrink = function (ratio) { this.zoom = Math.max(0.55, ratio); this.bw *= ratio; this.k *= ratio; this.h = (ch * this.bw) / cw + 0.08; };
       return p;
     },
     draw(s, block, p, x, y, w, ctx) {
-      drawDiagram(s, ctx, p.elements, x + (w - p.bw) / 2, y, p.k);
+      drawDiagram(s, ctx, p.elements, x + (w - p.bw) / 2, y, p.k, p.zoom);
     },
   },
 };
@@ -461,22 +467,30 @@ function polyline(s, ctx, points, color, width = 1.5, closed = false) {
   s.addShape(ctx.shapes.CUSTOM_GEOMETRY, { x: x0, y: y0, w: Math.max(0.01, x1 - x0), h: Math.max(0.01, y1 - y0), points: pts, line: { color, width } });
 }
 function segment(s, ctx, [ax, ay], [bx, by], { color, width = 2, dash, arrow } = {}) {
-  s.addShape(ctx.shapes.LINE, { x: Math.min(ax, bx), y: Math.min(ay, by), w: Math.max(0, bx - ax), h: Math.max(0, by - ay), flipH: bx < ax, flipV: by < ay, line: { color, width, dashType: dash, endArrowType: arrow ? "triangle" : undefined } });
+  const x = Math.min(ax, bx), y = Math.min(ay, by), w = Math.abs(bx - ax), h = Math.abs(by - ay);
+  const line = { color, width, dashType: dash };
+  // 水平、竖直的线不靠翻转来定方向（零长度的一边加上翻转，有些渲染器画不出线），终点在左上方时把箭头改挂在起点一端
+  const reversed = w === 0 ? by < ay : h === 0 ? bx < ax : bx < ax || by < ay;
+  if (arrow) line[reversed && (w === 0 || h === 0) ? "beginArrowType" : "endArrowType"] = "triangle";
+  if (w === 0 || h === 0) s.addShape(ctx.shapes.LINE, { x, y, w, h, line });
+  else s.addShape(ctx.shapes.LINE, { x, y, w, h, flipH: bx < ax, flipV: by < ay, line });
 }
 
 // 示意图：元素坐标写在 canvas[宽, 高] 的画布上，单位任意，k 是每个单位折合多少英寸。
 // 形状的 at、size、from、to 都用画布单位；文字以 (x, y) 为中心，文字框宽度 width 按英寸给。
-// 形状里的文字用 fontSize 写字号；text 元素的 at 是文字的中心。
-function drawDiagram(s, ctx, elements, ox, oy, k) {
+// 形状里的文字用 fontSize 写字号；text 元素的 at 是文字的中心。zoom 是整张图被压缩的比例，文字跟着缩小。
+function drawDiagram(s, ctx, elements, ox, oy, k, zoom = 1) {
   const X = (ux) => ox + (Number(ux) || 0) * k;
   const Y = (uy) => oy + (Number(uy) || 0) * k;
   const ink = ctx.theme.ink;
   const num = (v, fallback) => (Number.isFinite(Number(v)) ? Number(v) : fallback);
-  const label = (text, cx, cy, { size, color = ink, bold, align = "center", width = 1.8 } = {}) => {
+  // 画布上的文字标签。默认不折行（短标签被意外折行会挤成一团）；形状内部的文字传 wrap: true
+  const label = (text, cx, cy, { size, color = ink, bold, align = "center", width = 1.8, wrap = false } = {}) => {
     if (!str(text)) return;
-    const fs = Number(size) > 0 ? Math.round(Number(size)) : ctx.derive(ctx.size(1), 0.85);
+    const base = Number(size) > 0 ? Number(size) : ctx.derive(ctx.size(1), 0.85);
+    const fs = Math.max(12, Math.round(base * zoom));
     const bh = (fs * LINE * 1.5) / 72;
-    drawText(s, ctx, runsOf(ctx, text), { x: X(cx) - width / 2, y: Y(cy) - bh / 2, w: width, h: bh, size: fs, color, bold, align, valign: "middle" });
+    drawText(s, ctx, runsOf(ctx, text), { x: X(cx) - width / 2, y: Y(cy) - bh / 2, w: width, h: bh, size: fs, color, bold, align, valign: "middle", wrap });
   };
   const dot = (x, y, color) => s.addShape(ctx.shapes.OVAL, { x: x - 0.075, y: y - 0.075, w: 0.15, h: 0.15, fill: { color }, line: { color: "FFFFFF", width: 1 } });
   const fillOf = (el) => (el.fill ? { color: el.fill } : undefined);
@@ -494,15 +508,25 @@ function drawDiagram(s, ctx, elements, ox, oy, k) {
     else if (kind === "rect" || kind === "box") {
       const [w, h] = [num(el.size?.[0], 2) * k, num(el.size?.[1], 1) * k];
       box(s, ctx, { x: X(at[0]), y: Y(at[1]), w, h, radius: el.radius ? el.radius * k : 0, fill: el.fill, line: el.line === "none" ? undefined : (el.line ?? color), width });
-      label(el.text, at[0] + w / k / 2, at[1] + h / k / 2, { ...inText, width: w - 0.1 });
+      label(el.text, at[0] + w / k / 2, at[1] + h / k / 2, { ...inText, width: w - 0.1, wrap: true }); // 形状里的文字放不下可以折行
     } else if (kind === "circle" || kind === "ellipse") {
       const [w, h] = kind === "circle" ? [2 * num(el.r, 0.5), 2 * num(el.r, 0.5)] : [num(el.size?.[0], 2), num(el.size?.[1], 1)];
       s.addShape(ctx.shapes.OVAL, { x: X(at[0]) - (w * k) / 2, y: Y(at[1]) - (h * k) / 2, w: w * k, h: h * k, fill: fillOf(el), line: lineOf(el, color, width) });
-      label(el.text, at[0], at[1], { ...inText, width: w * k - 0.05 });
+      label(el.text, at[0], at[1], { ...inText, width: w * k - 0.05, wrap: true });
     } else if (kind === "triangle") {
       const [w, h] = [num(el.size?.[0], 2) * k, num(el.size?.[1], 1.6) * k];
       s.addShape(ctx.shapes.ISOSCELES_TRIANGLE, { x: X(at[0]), y: Y(at[1]), w, h, fill: fillOf(el), line: lineOf(el, color, width), rotate: el.rotate });
     } else if (kind === "text") label(el.text, at[0], at[1], { size: el.size, color: el.color ?? ink, bold: el.bold, align: el.align, width: num(el.width, 1.8) });
+    else if (kind === "formula") {
+      // 公式标签：latex 渲染成图片放在 at 处，size 是字号（磅）；带汉字或渲染不了的公式退回文字写法
+      const latex = str(el.latex);
+      const fs = Math.max(12, Math.round((Number(el.size) > 0 ? Number(el.size) : ctx.size(1)) * zoom));
+      const img = ctx.formulas?.get(latex);
+      if (img) {
+        const k = fs / BASE_PT / DPI;
+        s.addImage({ data: img.data, x: X(at[0]) - (img.w * k) / 2, y: Y(at[1]) - (img.h * k) / 2, w: img.w * k, h: img.h * k });
+      } else label(plain(`$${latex}$`, ctx.warn), at[0], at[1], { size: fs, color });
+    }
     else if (kind === "numberline") {
       // 数轴：at 是左端点，length 是总长，刻度从 min 到 max 每隔 step 一个
       const [x0, y0] = at;
@@ -528,18 +552,27 @@ function drawDiagram(s, ctx, elements, ox, oy, k) {
       const py = (v) => y0 + ((ymax - v) * ah) / (ymax - ymin);
       segment(s, ctx, [X(px(xmin)), Y(py(0))], [X(px(xmax)), Y(py(0))], { color, width, arrow: true });
       segment(s, ctx, [X(px(0)), Y(py(ymin))], [X(px(0)), Y(py(ymax))], { color, width, arrow: true });
-      const [sx, sy] = [num(el.step?.[0] ?? el.step, 1) || 1, num(el.step?.[1] ?? el.step, 1) || 1];
+      // 刻度步长：没给就自动选一个整齐的步长，让每条轴大约 5 个刻度；给了但太密（超过 12 个刻度）也改用自动步长
+      const pick = (lo, hi, given) => {
+        if (given > 0 && (hi - lo) / given <= 12) return given;
+        const auto = niceStep((hi - lo) / 5);
+        if (given > 0) ctx.warn(`示意图的坐标轴刻度太密（步长 ${given}），已自动改用步长 ${fmt(auto)}`);
+        return auto;
+      };
+      const [sx, sy] = [pick(xmin, xmax, num(el.step?.[0] ?? el.step, 0)), pick(ymin, ymax, num(el.step?.[1] ?? el.step, 0))];
       const fs = el.size ?? small;
       for (let v = Math.ceil(xmin / sx - 1e-9) * sx, n = 0; v <= xmax + 1e-9 && n < 200; v += sx, n += 1) {
         segment(s, ctx, [X(px(v)), Y(py(0)) - 0.05], [X(px(v)), Y(py(0)) + 0.05], { color, width });
         if (el.labels !== false && Math.abs(v) > 1e-9) label(fmt(round(v)), px(v), py(0) + 0.36 / k, { size: fs, width: 0.9 });
       }
+      // 纵轴名占最上面那个刻度数字的位置，不和刻度数字挤在一起；纵轴顶端不在刻度上时放到箭头上方
+      const hasY = !!str(el.ylabel);
       for (let v = Math.ceil(ymin / sy - 1e-9) * sy, n = 0; v <= ymax + 1e-9 && n < 200; v += sy, n += 1) {
         segment(s, ctx, [X(px(0)) - 0.05, Y(py(v))], [X(px(0)) + 0.05, Y(py(v))], { color, width });
-        if (el.labels !== false && Math.abs(v) > 1e-9) label(fmt(round(v)), px(0) - 0.42 / k, py(v), { size: fs, width: 0.9 });
+        if (el.labels !== false && Math.abs(v) > 1e-9 && !(hasY && Math.abs(v - ymax) < 1e-9)) label(fmt(round(v)), px(0) - 0.42 / k, py(v), { size: fs, width: 0.9 });
       }
-      if (str(el.xlabel)) label(el.xlabel, px(xmax) - 0.45 / k, py(0) + 0.36 / k, { size: fs, width: 0.9 });
-      if (str(el.ylabel)) label(el.ylabel, px(0) + 0.45 / k, py(ymax) + 0.3 / k, { size: fs, width: 0.9 });
+      if (str(el.xlabel)) label(el.xlabel, px(xmax) + 0.4 / k, py(0) + 0.02 / k, { size: fs, width: 0.9 });
+      if (hasY) label(el.ylabel, px(0) - 0.42 / k, Math.abs(ymax / sy - Math.round(ymax / sy)) < 1e-6 ? py(ymax) + 0.36 / k : py(ymax) - 0.2 / k, { size: fs, width: 1.1 });
       for (const p of listOf(el.points)) {
         const [vx, vy] = [num(p.x, 0), num(p.y, 0)];
         dot(X(px(vx)), Y(py(vy)), p.color ?? ctx.theme.accent);
@@ -551,9 +584,13 @@ function drawDiagram(s, ctx, elements, ox, oy, k) {
       const parts = Math.max(1, Math.round(num(el.parts, 1)));
       const shaded = Math.min(parts, Math.max(0, Math.round(num(el.shaded, 0))));
       const [cx, cy] = [X(at[0]), Y(at[1])];
-      const start = num(el.start, -90);
+      // 预设图形的角度必须是 0—360 度：先归一化，涂色部分跨过 0 度时整体转一下，避免起止角绕回去
+      let start = ((num(el.start, -90) % 360) + 360) % 360;
       const sweep = 360 / parts;
-      if (shaded > 0) s.addShape(ctx.shapes.PIE, { x: cx - r, y: cy - r, w: 2 * r, h: 2 * r, angleRange: [start, start + sweep * shaded], fill: { color: el.color ?? ctx.theme.accent }, line: { type: "none" } });
+      if (shaded > 0) {
+        if (start + sweep * shaded > 360) start = 360 - sweep * shaded;
+        s.addShape(ctx.shapes.PIE, { x: cx - r, y: cy - r, w: 2 * r, h: 2 * r, angleRange: [start, Math.min(359.99, start + sweep * shaded)], fill: { color: el.color ?? ctx.theme.accent }, line: { type: "none" } });
+      }
       for (let i = 0; i < parts; i += 1) {
         const a = ((start + sweep * i) * Math.PI) / 180;
         segment(s, ctx, [cx, cy], [cx + r * Math.cos(a), cy + r * Math.sin(a)], { color, width });
@@ -572,7 +609,13 @@ function drawDiagram(s, ctx, elements, ox, oy, k) {
     }
   }
 }
-const fmt = (v) => (Math.abs(v) < 1e-9 ? "0" : String(round(v)));
+const fmt = (v) => (Math.abs(v) < 1e-9 ? "0" : String(round(v)).replace("-", "−")); // 负号用减号，不用连字符
+// 选一个整齐的刻度步长（1、2、2.5、5 乘以 10 的整数次幂），不小于 raw
+const niceStep = (raw) => {
+  if (!(raw > 0)) return 1;
+  const pow = 10 ** Math.floor(Math.log10(raw));
+  return [1, 2, 2.5, 5, 10].map((m) => m * pow).find((step) => step >= raw - 1e-12) || 10 * pow;
+};
 const round = (v) => Math.round(v * 1000) / 1000;
 
 const planBlock = (block, w, ctx) => {
@@ -584,13 +627,13 @@ const planBlock = (block, w, ctx) => {
 const drawBlock = (s, block, p, x, y, w, ctx) => p.impl?.draw(s, block, p, x, y, w, ctx);
 
 // ---------- 整页排版 ----------
-// 把一列的块排进可用高度：内容少时拉开间距并略向下居中，内容多时用基础间距
+// 把一列的块排进可用高度：只有一个块时整体垂直居中；多个块时内容少就拉开间距并略向下居中，内容多用基础间距
 function layout(items, avail) {
   const total = sum(items.map((it) => it.p.h));
   const n = items.length;
   const extra = avail - total;
   const gap = n > 1 ? Math.min(0.6, GAP + (Math.max(0, extra) / (n + 1)) * 0.5) : 0;
-  const start = Math.min(0.4, Math.max(0, extra - gap * (n - 1)) / 2);
+  const start = n === 1 ? Math.min(1.6, Math.max(0, extra) / 2) : Math.min(0.4, Math.max(0, extra - gap * (n - 1)) / 2);
   return { gap, start, total: total + gap * Math.max(0, n - 1) };
 }
 
@@ -626,24 +669,51 @@ function flowPage(s, ctx, slide, top) {
     });
   });
   const over = Math.max(...out.plans.map((list, i) => sum(list.map((it) => it.p.h)) + out.lays[i].gap * (list.length - 1))) - avail;
-  if (over > 0.02) ctx.warn(`第 ${ctx.page} 页内容放不下（约超出 ${over.toFixed(1)} 英寸）：请拆成两页，或删减文字`);
-  else if (ctx.scale < 0.9) ctx.warn(`第 ${ctx.page} 页内容偏多，整页字号已缩到 ${Math.round(ctx.scale * 100)}%：建议拆成两页`);
+  // 图和示意图能按比例让位，所以页面挤往往是它们占了太多高度：提示里给出对图的改法，别让人只知道拆页
+  const hasPicture = out.plans.some((list) => list.some((it) => it.p.shrink));
+  const pictureAdvice = hasPicture ? "。这一页有图片或示意图：可以把示意图的画布改扁（减小 canvas 的第二个数），或把文字挪到别的页" : "";
+  if (over > 0.05) ctx.warn(`第 ${ctx.page} 页内容放不下（约超出 ${over.toFixed(1)} 英寸）：请拆成两页，或删减文字${pictureAdvice}`);
+  else if (ctx.scale < 0.9) ctx.warn(`第 ${ctx.page} 页内容偏多，整页字号已缩到 ${Math.round(ctx.scale * 100)}%：建议拆成两页${pictureAdvice}`);
+  else if (out.plans.some((list) => list.some((it) => it.p.natural > 0 && it.p.h < it.p.natural * 0.6))) ctx.warn(`第 ${ctx.page} 页的图被压得很小：建议把图单独放一页`);
 }
 
-// 图片和示意图能按比例缩小：一列放不下时先让它们让位，最小缩到原来的四成。返回让位后这一列的总高度。
+// 图片和示意图能按比例缩小：一列放不下时先让它们让位，最小缩到原来的一半。返回让位后这一列的总高度。
 function squeeze(list, avail, lay) {
   const flex = list.filter((it) => it.p.shrink && it.p.h > 0);
   if (!flex.length) return lay.total;
   const fixed = sum(list.filter((it) => !it.p.shrink).map((it) => it.p.h)) + lay.gap * (list.length - 1);
   const total = sum(flex.map((it) => it.p.h));
   if (total <= avail - fixed) return lay.total;
-  flex.forEach((it) => it.p.shrink(Math.max(0.4, (avail - fixed) / total)));
+  flex.forEach((it) => { it.p.natural = it.p.h; it.p.shrink(Math.max(0.5, (avail - fixed) / total)); });
   return fixed + sum(flex.map((it) => it.p.h));
+}
+
+// 提问页和例题页的公共部分：左上角的标签与题干第一行并排，题干从标签右侧开始
+// 提问页和例题页的公共部分：左上角的标签与题干第一行并排，题干从标签右侧开始
+function stemLayout(ctx, block, label, stemRuns) {
+  const chipW = (emWidth(parseInline(label)) * 18) / 72 + 0.5;
+  return { chipW, stemX: M + chipW + 0.3, stemW: CW - chipW - 0.3 };
+}
+// 这两类页面画完后检查一遍：放不下或缩得多都要提示（普通页面在 flowPage 里有同样的检查）
+function warnTight(ctx, page, total, avail, advice) {
+  if (total > avail) ctx.warn(`第 ${page} 页内容放不下（约超出 ${(total - avail).toFixed(1)} 英寸）：${advice}`);
+  else if (ctx.scale < 0.9) ctx.warn(`第 ${page} 页内容偏多，整页字号已缩到 ${Math.round(ctx.scale * 100)}%：${advice}`);
+}
+
+// 答案框：左边"答案"两个字与答案的第一行对齐，右边是答案内容（可能不止一行）。返回答案文字下沿的位置。
+const ANSWER_PAD = 0.17; // 框内上留白
+const ANSWER_BOTTOM = 0.24; // 框内下留白
+function answerBox(s, ctx, { x, y, w, h, label, runs, size }) {
+  box(s, ctx, { x, y, w, h, radius: 0.12, fill: ctx.theme.soft });
+  s.addText(label, { x: x + 0.3, y: y + ANSWER_PAD, w: 0.8, h: (size * LINE) / 72, fontFace: ctx.font, fontSize: Math.round(size * 0.78), bold: true, color: ctx.theme.accent, valign: "middle", margin: 0, isTextBox: true });
+  const textH = drawText(s, ctx, runs, { x: x + 1.2, y: y + ANSWER_PAD, w: w - 1.5, size, color: ctx.theme.accent, bold: true });
+  return y + ANSWER_PAD + textH;
 }
 
 function questionPage(s, ctx, block, part, top) {
   const avail = BOTTOM - top;
   const ask = part === "ask";
+  const label = str(block.label) || (ask ? "练一练" : "答案");
   const stemRuns = runsOf(ctx, block.stem ?? block.text ?? block.q);
   const options = listOf(block.options).map((o) => runsOf(ctx, str(typeof o === "string" ? o : o?.text).replace(/^[A-Ha-h][.．、:：]\s*/, "")));
   const answer = str(block.answer);
@@ -654,35 +724,40 @@ function questionPage(s, ctx, block, part, top) {
   const hintRuns = runsOf(ctx, block.hint);
   const explainRuns = runsOf(ctx, block.explain ?? block.analysis);
   const ansRuns = runsOf(ctx, isChoice ? letters.join("、") : answer);
+  const { chipW, stemX, stemW } = stemLayout(ctx, block, label, stemRuns);
   const out = shrinkToFit(ctx, avail, () => {
-    const stemSize = ctx.size(ask ? 1.3 : 0.86);
-    const stemH = textHeight(stemRuns, CW, stemSize);
+    const stemSize = ctx.size(ask ? 1.25 : 0.86);
+    const stemH = textHeight(stemRuns, stemW, stemSize);
     const optSize = ctx.size(ask ? 1 : 0.92);
     const twoCol = options.length === 4 && options.every((r) => emWidth(r) <= 15);
     const colW = twoCol ? (CW - 0.6) / 2 : CW;
     const hs = options.map((r) => Math.max(0.62, textHeight(r, colW - 1, optSize)));
     const rowHs = twoCol ? [Math.max(hs[0], hs[1]), Math.max(hs[2], hs[3])] : hs;
-    const optGap = ask ? 0.3 : 0.18;
+    const optGap = ask ? 0.28 : 0.16;
     const optH = sum(rowHs) + optGap * (rowHs.length - 1);
     const small = ctx.size("small");
     const hintH = ask && hintRuns.length ? textHeight(hintRuns, CW - 1.6, small) + 0.4 : 0;
     const ansSize = ctx.size(1.1);
     const expSize = ctx.size(0.95);
-    const ansH = ask ? 0 : 0.36 + textHeight(ansRuns, CW - 1.6, ansSize) + (explainRuns.length ? 0.16 + textHeight(explainRuns, CW - 1.6, expSize) : 0);
-    return { stemSize, stemH, optSize, twoCol, colW, rowHs, optGap, optH, small, hintH, ansSize, expSize, ansH, total: 0.66 + stemH + (options.length ? 0.4 + optH : 0) + hintH + ansH };
+    // 答案框：上留白 + 答案（可能多行）+ 间距 + 解析 + 下留白
+    const ansTextH = textHeight(ansRuns, CW - 1.6, ansSize);
+    const expH = explainRuns.length ? textHeight(explainRuns, CW - 1.6, expSize) : 0;
+    const ansH = ask ? 0 : ANSWER_PAD + ansTextH + (expH ? 0.14 + expH : 0) + ANSWER_BOTTOM;
+    return { stemSize, stemH, optSize, twoCol, colW, rowHs, optGap, optH, small, hintH, ansSize, expSize, ansH, total: stemH + (options.length ? 0.3 + optH : 0) + hintH + (ansH ? 0.3 + ansH : 0) };
   });
-  const y0 = top + Math.min(0.4, Math.max(0, (avail - out.total) / 2));
-  chip(s, ctx, str(block.label) || (ask ? "练一练" : "答案"), M, y0);
-  let y = y0 + 0.66;
-  y += drawText(s, ctx, stemRuns, { x: M, y, w: CW, size: out.stemSize, color: ask ? ctx.theme.ink : ctx.theme.muted, bold: ask });
+  const y0 = top + Math.min(0.9, Math.max(0, (avail - out.total) / 2)); // 题目在正文区里垂直居中，最多下移 0.9 英寸
+  chip(s, ctx, label, M, y0 + (out.stemSize * LINE) / 72 / 2 - 0.23);
+  let y = y0;
+  y += drawText(s, ctx, stemRuns, { x: stemX, y, w: stemW, size: out.stemSize, color: ask ? ctx.theme.ink : ctx.theme.muted, bold: ask });
   if (options.length) {
-    y += 0.4;
+    y += 0.3;
     options.forEach((runs, i) => {
       const row = out.twoCol ? Math.floor(i / 2) : i;
       const col = out.twoCol ? i % 2 : 0;
       const ox = M + col * (out.colW + 0.6);
       const oy = y + sum(out.rowHs.slice(0, row)) + out.optGap * row;
-      const hit = correct.has(String.fromCharCode(65 + i));
+      // 提问页上所有选项一个样；只有答案页才把正确选项填成强调色
+      const hit = !ask && correct.has(String.fromCharCode(65 + i));
       const d = 0.56;
       const cx = ox, cy = oy + out.rowHs[row] / 2 - d / 2;
       box(s, ctx, { x: cx, y: cy, w: d, h: d, radius: 0.1, fill: hit ? ctx.theme.accent : undefined, line: hit ? undefined : ctx.theme.line, width: 1.25 });
@@ -697,25 +772,25 @@ function questionPage(s, ctx, block, part, top) {
     drawText(s, ctx, runsOf(ctx, `提示：${block.hint}`), { x: M + 0.3, y: y + 0.2, w: CW - 1.6, size: out.small, color: ctx.theme.muted });
   }
   if (!ask) {
-    y += 0.4;
-    box(s, ctx, { x: M, y, w: CW, h: out.ansH, radius: 0.12, fill: ctx.theme.soft });
-    let ay = y + 0.18;
-    s.addText("答案", { x: M + 0.3, y: ay, w: 0.8, h: 0.42, fontFace: ctx.font, fontSize: out.small, bold: true, color: ctx.theme.accent, valign: "middle", margin: 0, isTextBox: true });
-    ay += drawText(s, ctx, ansRuns, { x: M + 1.2, y: ay, w: CW - 1.5, size: out.ansSize, color: ctx.theme.accent, bold: true, h: 0.42, valign: "middle" }) + 0.02;
-    if (explainRuns.length) drawText(s, ctx, explainRuns, { x: M + 1.2, y: ay + 0.14, w: CW - 1.5, size: out.expSize });
+    y += 0.3;
+    const after = answerBox(s, ctx, { x: M, y, w: CW, h: out.ansH, label: "答案", runs: ansRuns, size: out.ansSize });
+    if (explainRuns.length) drawText(s, ctx, explainRuns, { x: M + 1.2, y: after + 0.14, w: CW - 1.5, size: out.expSize });
   }
+  warnTight(ctx, ctx.page, out.total, avail, "请精简题干、选项或解析");
 }
 
 function examplePage(s, ctx, block, part, top) {
   const avail = BOTTOM - top;
+  const showSolve = part !== "try";
+  const label = str(block.label) || (part === "solve" ? "解答" : "例题");
   const stemRuns = runsOf(ctx, block.stem ?? block.text ?? block.q);
   const steps = listOf(block.steps).map((st) => (typeof st === "string" ? { label: "", text: st } : { label: str(st?.label), text: str(st?.text) }));
   const tipRuns = runsOf(ctx, block.tip ?? block.hint);
   const ansRuns = runsOf(ctx, str(block.answer));
+  const { chipW, stemX, stemW } = stemLayout(ctx, block, label, stemRuns);
   const out = shrinkToFit(ctx, avail, () => {
-    const showSolve = part !== "try";
-    const stemSize = ctx.size(part === "try" ? 1.3 : part === "full" ? 1.1 : 0.86);
-    const stemH = textHeight(stemRuns, CW, stemSize);
+    const stemSize = ctx.size(part === "try" ? 1.25 : part === "full" ? 1.1 : 0.86);
+    const stemH = textHeight(stemRuns, stemW, stemSize);
     const size = ctx.size(1);
     const labelW = steps.some((x) => emWidth(runsOf(ctx, x.label)) > 6) ? 2.2 : 1.4;
     const stepRows = steps.map((x) => {
@@ -723,37 +798,36 @@ function examplePage(s, ctx, block, part, top) {
       const textRuns = runsOf(ctx, x.text);
       return { labelRuns, textRuns, h: Math.max(textHeight(labelRuns, labelW, ctx.derive(size, 0.9)), textHeight(textRuns, CW - labelW - 0.2, size)) };
     });
-    const stepH = sum(stepRows.map((r) => r.h)) + 0.2 * Math.max(0, stepRows.length - 1);
+    const stepH = sum(stepRows.map((r) => r.h)) + 0.14 * Math.max(0, stepRows.length - 1);
     const ansSize = ctx.size(1.1);
-    const ansH = ansRuns.length && showSolve ? 0.34 + textHeight(ansRuns, CW - 1.6, ansSize) + 0.34 : 0;
+    const ansTextH = ansRuns.length ? textHeight(ansRuns, CW - 1.6, ansSize) : 0;
+    const ansH = ansRuns.length && showSolve ? ANSWER_PAD + ansTextH + ANSWER_BOTTOM : 0;
     const tipSize = ctx.size("small");
     const tipH = tipRuns.length && !showSolve ? textHeight(tipRuns, CW - 1.6, tipSize) + 0.4 : 0;
-    return { showSolve, stemSize, stemH, size, labelW, stepRows, stepH, ansSize, ansH, tipSize, tipH, total: 0.66 + stemH + (showSolve && steps.length ? 0.42 + stepH : 0) + (ansH ? 0.36 + ansH : 0) + tipH };
+    return { stemSize, stemH, size, labelW, stepRows, stepH, ansSize, ansH, tipSize, tipH, total: stemH + (showSolve && steps.length ? 0.3 + stepH : 0) + (ansH ? 0.3 + ansH : 0) + tipH };
   });
-  const y0 = top + Math.min(0.4, Math.max(0, (avail - out.total) / 2));
-  chip(s, ctx, str(block.label) || (out.showSolve ? (part === "solve" ? "解答" : "例题") : "例题"), M, y0);
-  let y = y0 + 0.66;
-  y += drawText(s, ctx, stemRuns, { x: M, y, w: CW, size: out.stemSize, bold: part !== "solve", color: part === "solve" ? ctx.theme.muted : ctx.theme.ink });
-  if (out.showSolve && out.stepRows.length) {
-    y += 0.42;
+  const y0 = top + Math.min(0.9, Math.max(0, (avail - out.total) / 2));
+  chip(s, ctx, label, M, y0 + (out.stemSize * LINE) / 72 / 2 - 0.23);
+  let y = y0;
+  y += drawText(s, ctx, stemRuns, { x: stemX, y, w: stemW, size: out.stemSize, bold: part !== "solve", color: part === "solve" ? ctx.theme.muted : ctx.theme.ink });
+  if (showSolve && out.stepRows.length) {
+    y += 0.3;
     out.stepRows.forEach((row, i) => {
-      let ty = y;
-      if (row.labelRuns.length) drawText(s, ctx, row.labelRuns, { x: M, y: ty + (row.h - textHeight(row.labelRuns, out.labelW, ctx.derive(out.size, 0.9))) / 2, w: out.labelW, size: ctx.derive(out.size, 0.9), bold: true, color: ctx.theme.accent, align: "right" });
-      drawText(s, ctx, row.textRuns, { x: M + out.labelW + 0.2, y: ty, w: CW - out.labelW - 0.2, size: out.size });
-      y += row.h + (i < out.stepRows.length - 1 ? 0.2 : 0);
+      if (row.labelRuns.length) drawText(s, ctx, row.labelRuns, { x: M, y: y + (row.h - textHeight(row.labelRuns, out.labelW, ctx.derive(out.size, 0.9))) / 2, w: out.labelW, size: ctx.derive(out.size, 0.9), bold: true, color: ctx.theme.accent, align: "right" });
+      drawText(s, ctx, row.textRuns, { x: M + out.labelW + 0.2, y, w: CW - out.labelW - 0.2, size: out.size });
+      y += row.h + (i < out.stepRows.length - 1 ? 0.14 : 0);
     });
   }
   if (out.ansH) {
-    y += 0.36;
-    box(s, ctx, { x: M, y, w: CW, h: out.ansH, radius: 0.12, fill: ctx.theme.soft });
-    s.addText(str(block.answerLabel) || "答案", { x: M + 0.3, y: y + 0.17, w: 0.8, h: 0.42, fontFace: ctx.font, fontSize: out.tipSize, bold: true, color: ctx.theme.accent, valign: "middle", margin: 0, isTextBox: true });
-    drawText(s, ctx, ansRuns, { x: M + 1.2, y: y + 0.17, w: CW - 1.5, size: out.ansSize, color: ctx.theme.accent, bold: true, h: 0.42, valign: "middle" });
+    y += 0.3;
+    answerBox(s, ctx, { x: M, y, w: CW, h: out.ansH, label: str(block.answerLabel) || "答案", runs: ansRuns, size: out.ansSize });
   }
   if (out.tipH) {
-    y += 0.36;
+    y += 0.3;
     box(s, ctx, { x: M, y, w: CW, h: out.tipH, radius: 0.1, fill: ctx.theme.pale });
     drawText(s, ctx, runsOf(ctx, `提示：${block.tip ?? block.hint}`), { x: M + 0.3, y: y + 0.2, w: CW - 1.6, size: out.tipSize, color: ctx.theme.muted });
   }
+  warnTight(ctx, ctx.page, out.total, avail, "请精简题目，或把解答步骤压缩到三步以内");
 }
 
 // ---------- 页面骨架 ----------
@@ -845,7 +919,7 @@ export async function buildSlides({ pptxgen, design, spec, baseDir, outPath, fon
   pres.title = str(meta.title) || str(meta.lesson);
   pres.subject = "教学课件";
   pres.author = str(meta.teacher) || "K12 课件工坊";
-  const ctx = makeContext({ pres, theme, sizes, font, warn, formulas, baseDir, meta, phases: listOf(design.procedures) });
+  const ctx = makeContext({ pres, theme, sizes, font: str(spec.font) || font, warn, formulas, baseDir, meta, phases: listOf(design.procedures) });
   const pages = expandPages(spec);
   formulas.prepare(collectFormulas(spec));
   const pageMap = ctx.phases.map(() => [0, 0]);
@@ -898,6 +972,8 @@ function fixSlideXml(file) {
       })}</a:p>`;
     });
     xml = xml.replace(/<a:latin typeface="([^"]*)"[^>]*\/>(?!\s*<a:ea)/g, '<a:latin typeface="$1"/><a:ea typeface="$1"/>');
+    // 箭头默认是最小号，投影出来看不清，统一放大一档
+    xml = xml.replace(/<(a:(?:tail|head)End type="triangle")\/>/g, '<$1 w="med" len="med"/>');
     entry.data = Buffer.from(xml, "utf8");
   }
   writeFileSync(file, zip(files));

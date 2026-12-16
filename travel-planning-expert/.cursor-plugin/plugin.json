@@ -1,7 +1,7 @@
 {
   "name": "travel-planning-expert",
-  "version": "0.1.0",
   "description": "全域旅游规划专家：以十二年文旅主编的判断力做行程设计，按预算与同行人推演行程——从出发地、假期、预算和同行人构成算出档位与节奏，比选目的地，再逐日逐时段落位景点动线、转场、餐食、住宿与雨天预案，核对开放时间、预约放票与交通班次；兼讲人文地貌与美食风土。覆盖中国全部省级行政区与地级行政区索引及主要出境区域，预算与日程用脚本计算，产出 Markdown 行程单与行程方案 PPT。",
+  "version": "0.1.0",
   "author": {
     "name": "Jimmy"
   },
@@ -23,6 +23,5 @@
     "trip-plan",
     "travel-budget"
   ],
-  "skills": "./skills",
-  "displayName": "全域旅游规划专家"
+  "skills": "./skills"
 }

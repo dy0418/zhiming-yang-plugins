@@ -180,6 +180,14 @@ test("没有带复试线的年份、估分不合法时，返回无法测算和�
   assert.match(over.reason, /满分 100/);
 });
 
+test("只有一年数据，即使这一年数据齐全，置信度也是低；两年是中", () => {
+  const one = assessCandidate({ id: "one", years: [{ year: 2026, line: 300, admitted: 30, admitMin: 304, admitAvg: 336, retest: 38 }], est: [300, 320, 335] });
+  assert.equal(one.confidence, "低");
+  assert.equal(one.quality.filter((q) => q.includes("只有 1 年")).length, 1);
+  const two = assessCandidate({ id: "two", years: [{ year: 2025, line: 298, admitted: 30, admitMin: 302, admitAvg: 334 }, { year: 2026, line: 300, admitted: 30, admitMin: 304, admitAvg: 336 }], est: [300, 320, 335] });
+  assert.equal(two.confidence, "中");
+});
+
 test("录取最低分低于复试线：边缘分只比复试线高 1 分，并给出提示", () => {
   const r = assessCandidate({ id: "neg", years: [{ year: 2025, line: 300, admitMin: 292, admitAvg: 322 }, { year: 2026, line: 304, admitMin: 298, admitAvg: 336 }], est: [300, 318, 330] });
   assert.ok(near(r.anchors.line, 302.4));
@@ -188,6 +196,15 @@ test("录取最低分低于复试线：边缘分只比复试线高 1 分，并�
   assert.ok(r.quality.some((q) => q.includes("录取最低分低于复试线")));
   // 平均分高出最低分的幅度照常使用：(30 + 38) 的加权
   assert.ok(near(r.anchors.spread, 0.4 * 30 + 0.6 * 38));
+});
+
+test("只有输入不合法才转成「无法测算」，程序错误照常抛出", () => {
+  const bad = assessCandidate({ id: "bad", years: X.years, est: [340, 320, 300] });
+  assert.equal(bad.status, "bad-score");
+  assert.match(bad.reason, /保守 ≤ 正常 ≤ 乐观/);
+  // 读取估分时出了程序错误：不能被当成「估分不合法」吞掉
+  const broken = { id: "broken", years: X.years, subjects: [{ name: "英语", full: 100, get est() { throw new TypeError("boom"); } }, { name: "数学", full: 150, est: [90, 110, 130] }] };
+  assert.throws(() => assessCandidate(broken), /boom/);
 });
 
 test("没给估分：只出锚点，不出把握", () => {

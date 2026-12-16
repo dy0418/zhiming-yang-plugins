@@ -132,9 +132,13 @@ export function texToUnicode(src, warns = []) {
   return parse(false);
 }
 
+// 对错符号：✓ ✗ 这类符号多数中文字体里没有，显示时会被换成别的字体（✗ 常被画成斜体 x）。统一成课堂常用的 √ 和 ×。
+const MARKS = { "\u2717": "\u00d7", "\u2718": "\u00d7", "\u274c": "\u00d7", "\u2612": "\u00d7", "\u2713": "\u221a", "\u2714": "\u221a", "\u2611": "\u221a" };
+const normalize = (text) => text.replace(/[\u2717\u2718\u274c\u2612\u2713\u2714\u2611]/g, (c) => MARKS[c]);
+
 // 把一段带标记的文字解析成 runs：[{ text, bold?, mark?, sup?, sub? } | { br: true }]
 export function parseInline(input, warns = []) {
-  const s = String(input ?? "");
+  const s = normalize(String(input ?? ""));
   const runs = [];
   let buf = "";
   let i = 0;

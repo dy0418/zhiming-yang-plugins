@@ -1,0 +1,26 @@
+{
+  "name": "hok-expert",
+  "description": "王者荣耀全领域专家：英雄与技能数值、出装与铭文方案、五个分路的对线与运营打法、团战决策、BP 与克制关系、段位与上分计划、对局复盘、版本更新解读、赛事咨询、新手入门教学。官方数据（140 个英雄、115 件装备、铭文、召唤师技能、皮肤、版本公告）用脚本实时取自 pvp.qq.com 官方接口，数值不凭记忆报，攻略、复盘与上分计划落成 Markdown 与 Word 文件。",
+  "version": "0.1.0",
+  "author": {
+    "name": "Jimmy"
+  },
+  "license": "MIT",
+  "keywords": [
+    "王者荣耀",
+    "王者",
+    "出装",
+    "铭文",
+    "上分",
+    "复盘",
+    "BP",
+    "版本更新",
+    "KPL",
+    "hok",
+    "honor-of-kings",
+    "guide",
+    "ranked",
+    "esports"
+  ],
+  "skills": "./skills"
+}

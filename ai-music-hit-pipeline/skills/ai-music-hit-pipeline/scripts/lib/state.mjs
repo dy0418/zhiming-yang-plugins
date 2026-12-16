@@ -85,7 +85,7 @@ async function missingArtifacts(dir, stage) {
   const missing = [];
   for (const file of stage.files) {
     if (!existsSync(join(dir, file))) {
-      missing.push(file);
+      missing.push(`缺 ${file}`);
       continue;
     }
     if ((file === "brief.json" || file === "lyrics.md") && (await stillTemplate(dir, file))) missing.push(`${file} 还是模板`);
@@ -99,7 +99,7 @@ export async function markDone(dir, stageId, { allowMissing = false, note = "" }
   if (!stage) throw new CliError(`没有这个阶段：${stageId}。可选：${STAGES.map((item) => item.id).join(" / ")}`);
   const data = await loadProject(dir);
   const missing = await missingArtifacts(dir, stage);
-  if (missing.length && !allowMissing) throw new CliError(`「${stage.name}」的产物不全，没有标记完成：缺 ${missing.join("、")}。确实做不出来时加 --allow-missing --note "原因"。`);
+  if (missing.length && !allowMissing) throw new CliError(`「${stage.name}」的产物不全，没有标记完成：${missing.join("、")}。确实做不出来时加 --allow-missing --note "原因"。`);
   data.stages[stageId] = { status: "done", at: now(), note: note || (missing.length ? `跳过了：${missing.join("、")}` : "") };
   await writeJson(join(dir, "project.json"), data);
   return { skipped: missing, data };
@@ -200,7 +200,7 @@ export async function projectStatus(dir) {
   for (const [index, stage] of STAGES.entries()) {
     const entry = data.stages[stage.id] ?? { status: "pending" };
     const missing = entry.status === "done" ? [] : await missingArtifacts(dir, stage);
-    const detail = stage.takes ? `${takes.length} 条 take` : missing.length ? `缺 ${missing.join("、")}` : "产物齐了，待标记";
+    const detail = stage.takes ? `${takes.length} 条 take` : missing.length ? missing.join("、") : "产物齐了，待标记";
     const skipped = entry.status === "done" && entry.note?.startsWith("跳过了") ? `（${entry.note}）` : "";
     lines.push(`${String(index + 1).padStart(2)}. ${marks[entry.status] ?? "○"} ${stage.name}（${stage.id}）　${states[entry.status] ?? "待办"}　${detail}${skipped}`);
   }

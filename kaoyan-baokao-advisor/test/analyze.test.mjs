@@ -46,6 +46,13 @@ test("line：全表、缺年份、参数错误、--json 写在前面", () => {
   assert.match(table.stdout, /少数民族照顾政策与骨干计划：.*满分合计为 300 分的考生总分按相应比例折算/);
   assert.equal((table.stdout.match(/^\| .+\[\d{2}\] \|/gm) || []).length, 23);
   assert.match(run("analyze.mjs", ["line", "--year", "2026"]).stdout, /\| 工学\[08\] \| 其他学科专业 \| 264 \| 35 \| 53 \| 211 \|/);
+  // 二区的全表
+  const zoneB = run("analyze.mjs", ["line", "--year", "2026", "--zone", "B"]);
+  assert.equal(zoneB.code, 0);
+  assert.match(zoneB.stdout, /# 2026 年二区（B类考生）国家线/);
+  assert.match(zoneB.stdout, /\| 哲学\[01\] \| 各学科专业 \| 316 \| 38 \| 57 \| 261 \|/);
+  assert.match(zoneB.stdout, /\| 工学\[08\] \| 其他学科专业 \| 254 \| 32 \| 48 \| 211 \|/);
+  assert.match(zoneB.stdout, /\| 管理学\[12\] \| 会计\[1253\]、图书情报\[1255\]、审计\[1257\] \| 189 \| 46 \| 92 \| 159 \|/);
   const missing = run("analyze.mjs", ["line", "--code", "081200", "--year", "2023"]);
   assert.equal(missing.code, 0);
   assert.match(missing.stdout, /查不到：内置表只有 2024、2025、2026 三个年度的国家线，没有 2023 年。/);
@@ -116,6 +123,8 @@ test("assess：示例报考池的测算结果", () => {
   // 目标分数拆解
   assert.equal(by.a.targets.passTotal, 329);
   assert.equal(by.a.targets.safeTotal, 357);
+  assert.deepEqual(by.a.targets.rows.map((r) => r.need), [35, 35, 53, 53]); // 单科线来自内置的 2026 年一区国家线
+  assert.deepEqual(by.b.targets.rows.map((r) => [r.pass, r.safe]), [[55, 61], [52, 57], [98, 109], [102, 115]]);
   assert.equal(by.a.lineNote, "单科线按 2026 年一区国家线；招生单位的单科要求可能更高");
   assert.equal(by.e.targets, null); // 没有分科估分
   assert.equal(by.f.status, "no-data");
@@ -132,6 +141,9 @@ test("assess：Markdown 输出", () => {
   assert.match(r.stdout, /> 把握是模型估计，不是官方数据，也不是承诺/);
   for (const heading of ["## 一、一览", "## 二、排序参考", "## 三、数据不足的候选（不参与排序）", "## 四、有硬性不符合项的候选", "## 五、没法测算的候选", "## 六、口径与假设"]) assert.ok(r.stdout.includes(heading), heading);
   const lines = r.stdout.split("\n");
+  assert.equal(lines[6], "| 候选专业 | 代码 | 复试线（历年） | 预计复试线 | 稳妥分 | 正常估分 | 把握估计 | 档位 | 数据置信度 | 价值分 | 参考分 | 备注 |");
+  assert.equal(lines[7], "| " + Array(12).fill("---").join(" | ") + " |"); // 表头 12 列，分隔行也是 12 列
+  assert.equal(lines[8].split(" | ").length, 12);
   const dongchuan = lines.find((l) => l.startsWith("| 东川大学 计算机学院 计算机科学与技术 |"));
   assert.match(dongchuan, /\| 081200 \| 320 \/ 335 \/ 328 \| 328\.5 \| 356\.3 \| 338 \| \d+% \| 均衡 \| 高 \| 74 \| \d+ \| {2}\|$/);
   const beimo = lines.find((l) => l.startsWith("| 北漠大学"));

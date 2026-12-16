@@ -1,10 +1,9 @@
 {
   "name": "public-opinion-analyst",
-  "version": "0.2.1",
   "description": "舆情分析专家：面向品牌、产品、人物、机构、事件与政策的网络舆情研判。联网采集公开信息或分析用户提供的内容，梳理传播态势、核心议题、网民情感与关键传播节点，评定红橙黄蓝风险等级并预判走势，输出舆情速报、日报周报、专项报告、复盘报告与应对口径建议，并落成 Markdown 报告与汇报用 PPT。",
+  "version": "0.2.1",
   "author": {
     "name": "Jimmy"
   },
-  "skills": "./skills",
-  "displayName": "舆情分析专家"
+  "skills": "./skills"
 }

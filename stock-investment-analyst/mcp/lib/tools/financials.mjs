@@ -339,7 +339,9 @@ export async function hkFinancials(ctx, target, { brief = false } = {}) {
     annualRows.map((row) => ({ ocf: num(row.NETCASH_OPERATE), netProfit: num(row.HOLDER_PROFIT) })),
     { ocf: isAnnual(latest) ? num(latest.NETCASH_OPERATE) : null, netProfit: ttmProfit },
   );
-  const notes = [`财务数据的币种是 ${String(latest.CURRENCY ?? "")}，数据源已统一折算，估值时不需要再换汇率`];
+  // 数据源按公司的报表币种给出金额，港元以外的币种在算估值分位时才按当日汇率折算
+  const currency = String(latest.CURRENCY ?? "");
+  const notes = [currency && currency !== "HKD" ? `财务数据的币种是 ${currency}，这家公司的报表币种不是港元，金额按报表币种给出，估值分位按当日汇率折成港元估算` : `财务数据的币种是 ${currency}`];
   if (!isAnnual(latest) && ttmProfit === null) notes.push("缺上年同期数据，滚动十二个月的净利润没有算出来");
   if (isAnnual(latest)) notes.push("最新一期是年报，滚动十二个月值就是最新财年");
   if (brief) notes.push("这是精简版，完整的年度表请调用 stock_financials");
@@ -349,7 +351,7 @@ export async function hkFinancials(ctx, target, { brief = false } = {}) {
     name: target.name,
     market: "HK",
     unit: `亿${String(latest.CURRENCY ?? "")}`,
-    currency: String(latest.CURRENCY ?? ""),
+    currency,
     latestReportDate: dateOf(latest),
     annual: brief ? annual.slice(0, 5).map((row) => pickKeys(row, ANNUAL_BRIEF)) : annual,
     interim,
@@ -367,6 +369,37 @@ export async function hkFinancials(ctx, target, { brief = false } = {}) {
     _raw: { rows, ttmAt },
   };
 }
+
+// SEC 科目代码的中文名，用在说明里
+const CONCEPT_LABELS = {
+  revenue: "收入",
+  netIncome: "净利润",
+  dilutedEps: "每股收益",
+  grossProfit: "毛利",
+  operatingIncome: "营业利润",
+  ocf: "经营现金流",
+  capex: "资本开支",
+  interestExpense: "利息费用",
+  rnd: "研发费用",
+  dps: "每股股息",
+  dilutedShares: "稀释股数",
+  assets: "总资产",
+  liabilities: "总负债",
+  equity: "归母净资产",
+  equityTotal: "股东权益合计",
+  sharesOut: "股本",
+  cash: "货币资金",
+  shortTermInvestments: "短期投资",
+  longTermDebt: "长期借款",
+  longTermDebtNoncurrent: "非流动借款",
+  shortTermBorrowings: "短期借款",
+  commercialPaper: "商业票据",
+};
+// 推算得出的科目是怎么算出来的
+const DERIVED_LABELS = {
+  liabilities: "负债合计（总资产减股东权益合计）",
+  dilutedEps: "稀释每股收益（归母净利润除以稀释股数）",
+};
 
 /** 美股：SEC 的申报数据。各家公司用的标签不同，缺的科目在 notes 里如实说明。 */
 export async function usFinancials(ctx, target, { brief = false } = {}) {
@@ -435,10 +468,17 @@ export async function usFinancials(ctx, target, { brief = false } = {}) {
   if (built.ttm.method === "fy") notes.push("最新一期是年报，滚动十二个月值就是最新财年");
   else notes.push(`滚动十二个月值截至 ${built.ttm.end}，由上一财年全年加本财年年初至今减上年同期得到`);
   if (!timeline.some((item) => item.method !== "fy")) notes.push("SEC 数据里没有可用的季度数据，只有年度数据，常见于按 20-F 披露的外国公司");
-  const coreMissing = built.missing.filter((key) => ["revenue", "netIncome", "dilutedEps", "ocf", "capex", "assets", "liabilities", "equity"].includes(key));
-  if (coreMissing.length) notes.push(`这家公司没有披露这些科目：${coreMissing.join("、")}`);
+  const CORE = ["revenue", "netIncome", "dilutedEps", "ocf", "capex", "assets", "liabilities", "equity"];
+  const absent = built.missing.filter((key) => CORE.includes(key) && !built.derived.includes(key));
+  if (absent.length) notes.push(`这家公司没有披露这些科目：${absent.map((key) => CONCEPT_LABELS[key]).join("、")}`);
+  // 有这个科目，但最新一期年报里没有取到（公司中途换了标签，新标签没有覆盖早期，或者近年不再单独披露）
+  const blank = built.annual[0] ? ["revenue", "netIncome", "ocf", "capex"].filter((key) => built.annual[0][key] === null && !absent.includes(key)) : [];
+  if (blank.length) notes.push(`最新年报里没有取到这些科目：${blank.map((key) => CONCEPT_LABELS[key]).join("、")}`);
   if (num(built.balance?.interestBearingDebt) === null) notes.push("没有取到有息负债的科目，净现金与偿债指标缺失");
-  if (built.derived.length) notes.push(`这些科目是推算的：${built.derived.join("、")}`);
+  // 年度表里推算出来了、最新一期却缺推算所需科目的，说明一声
+  const derived = built.derived.map((key) => `${DERIVED_LABELS[key] ?? key}${(key === "liabilities" && built.balance && built.balance.liabilities === null) || (key === "dilutedEps" && built.ttm.dilutedEps === null) ? "（最新一期缺推算所需的科目，仍为空）" : ""}`);
+  if (derived.length) notes.push(`这些科目没有单独披露，是推算的：${derived.join("；")}`);
+  if (built.merged.length) notes.push(`这些科目的早期数据取自已停用的旧标签，新旧标签重叠期间数值一致：${built.merged.map((item) => `${CONCEPT_LABELS[item.key] ?? item.key}（${item.from.join("、")}）`).join("、")}`);
   if (brief) notes.push("这是精简版，完整的八年年度表请调用 stock_financials");
   return {
     secid: target.secid,

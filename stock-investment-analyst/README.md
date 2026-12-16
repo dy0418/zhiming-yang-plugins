@@ -41,7 +41,7 @@ ZCode 插件。为 A 股、港股、美股个股做深度研究与投资决策�
 
 | 用途 | 访问的主机 |
 |---|---|
-| 行情、K 线、联想搜索 | `push2.eastmoney.com`、`push2his.eastmoney.com`、`searchapi.eastmoney.com` |
+| 行情、K 线、联想搜索、汇率 | `push2.eastmoney.com`、`push2his.eastmoney.com`、`searchapi.eastmoney.com` |
 | 财务指标、三大报表、估值、股东、分红 | `datacenter.eastmoney.com`、`datacenter-web.eastmoney.com`、`emweb.securities.eastmoney.com` |
 | 研报、公告、新闻 | `reportapi.eastmoney.com`、`np-anotice-stock.eastmoney.com`、`search-api-web.eastmoney.com` |
 | 美股财务 | `www.sec.gov`、`data.sec.gov`（仅在分析美股时） |
@@ -54,7 +54,8 @@ ZCode 插件。为 A 股、港股、美股个股做深度研究与投资决策�
 ## 已知限制
 
 - 这些公开接口不是正式开放接口，可能变更或限流。接口变更时工具会报「连接数据源失败」或「接口可能已变更」。
-- 港股和美股的估值分位是估算的：按已披露的盈利和净资产逐日回算，不是现成的数据。
+- 港股和美股的估值分位是估算的：按每天当时已经披露的盈利和净资产逐日回算，不是现成的数据。报表币种与交易币种不同的（在美上市的中概股、欧洲和日本的公司、用人民币或美元记账的港股）按当日汇率折算；取不到汇率的币种（如新台币）不给估算。
+- 按 20-F 披露的美国以外的公司（中概股、丰田、阿斯麦这一类）在 SEC 只有年度财务数据，滚动值最长可以比最新的季报旧将近一年，估值分位也比季报公司粗。数据源自己给出的市盈率更新，两者差一成以上时工具会提示。
 - 港股美股没有卖方预期和股东数据，评分卡的对应维度留空。
 - 新闻是关键词检索，只有标题和摘要，关键事件要打开原文。
 - 财务红旗是固定规则的初筛，审计意见、关联交易、对外担保等只有公告原文里才有。
@@ -66,8 +67,10 @@ ZCode 插件。为 A 股、港股、美股个股做深度研究与投资决策�
 ## 开发
 
 ```bash
-npm test     # 离线测试，不联网
-npm run smoke  # 联网冒烟，访问真实数据源
+npm test                            # 离线测试，不联网
+npm run smoke                       # 联网冒烟：贵州茅台、腾讯控股
+npm run smoke -- 600519 AAPL        # 指定代码；美股要带联系邮箱
+npm run smoke -- --sec-contact 邮箱  # 带上邮箱后默认多测一只美股
 ```
 
 数据接口的字段和坑记在 `mcp/lib/em.mjs` 顶部的注释里，改接口先看那里。

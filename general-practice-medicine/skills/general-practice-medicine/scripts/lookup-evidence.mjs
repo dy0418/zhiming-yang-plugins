@@ -6,7 +6,7 @@
 //   node lookup-evidence.mjs pmid <PMID> [PMID…]
 //   node lookup-evidence.mjs title "<题名>" [--year YYYY] [--rows 5]
 //   node lookup-evidence.mjs search "<检索词>" [--from YYYY] [--to YYYY] [--rows 10] [--sort date|relevance] [--source pubmed,epmc,crossref]
-//   node lookup-evidence.mjs abstract <PMID|DOI>
+//   node lookup-evidence.mjs abstract <PMID|DOI|题名>
 //   node lookup-evidence.mjs grep <PMCID|PMID> "<正则>" [--context 240] [--max 12]
 //
 // 公共参数：--json 输出 JSON；--no-cache 不用本地缓存。
@@ -31,11 +31,13 @@ import {
   grepWindows,
   matchLevel,
   mergeRecords,
+  normalizeDoi,
   parseCrossrefWork,
   parseEpmc,
   parsePubmedSummary,
   parsePubmedXml,
   similarity,
+  titleContains,
   xmlToText,
 } from "./lib/evidence-core.mjs";
 
@@ -58,7 +60,7 @@ const HELP = `医学文献与指南的引文核验（PubMed、Europe PMC、Cross
   node lookup-evidence.mjs title "<题名>" [--year YYYY] [--rows 5]
   node lookup-evidence.mjs search "<检索词>" [--from YYYY] [--to YYYY] [--rows 10] [--sort date|relevance]
                                  [--source pubmed,epmc,crossref]
-  node lookup-evidence.mjs abstract <PMID|DOI>
+  node lookup-evidence.mjs abstract <PMID|DOI|题名>
   node lookup-evidence.mjs grep <PMCID|PMID> "<正则>" [--context 240] [--max 12]
 
 说明：
@@ -66,10 +68,12 @@ const HELP = `医学文献与指南的引文核验（PubMed、Europe PMC、Cross
   pmid      按 PubMed 编号取规范记录。
   title     按题名找文献，按题名相似度排序。用来核对一条引文是否存在、题名和年份写得对不对。
   search    按关键词找文献。--from、--to 限出版年份（找某部指南之后有没有新版本时用）。
-  abstract  取摘要原文。用来核对一项研究或一篇指南摘要里的数值。
+  abstract  取摘要原文，可以给 PMID、DOI 或题名（按题名时会先检索，取最相符的一篇）。用来核对研究或指南摘要里的数值。
   grep      在开放获取全文（PMC）里按正则找原句，连同前后文一起返回。给 PMID 时自动换成 PMCID。
   --json    输出 JSON（提示信息不进 JSON）。
   --no-cache 不用本地缓存。
+
+退出码：0 成功；1 用法错误；2 网络或接口故障；3 没有找到。
 
 各家的覆盖面：PubMed、Europe PMC 收录国际期刊，中文期刊基本只在 Crossref 有登记。
 中文指南的数值多数不在这些数据库里，要用联网检索打开发布机构的原文核对。
@@ -89,13 +93,6 @@ const snippet = (s) => {
   const t = String(s || "").replace(/\s+/g, " ").trim();
   return t ? `：${t.slice(0, 200)}` : "";
 };
-const normalizeDoi = (s) =>
-  String(s ?? "")
-    .trim()
-    .replace(/^doi:\s*/i, "")
-    .replace(/^https?:\/\/(dx\.)?doi\.org\//i, "")
-    .toLowerCase()
-    .replace(/[.,;]+$/, "");
 
 class Transient extends Error {
   constructor(message, retryAfter) {
@@ -172,8 +169,10 @@ async function softly(fn) {
 
 let useCache = true;
 
+// 缓存键带着版本号：解析逻辑变了就升一位，旧的缓存记录不会再被读出来
+const CACHE_VERSION = 3;
 function readCache(kind, id) {
-  const file = join(CACHE_DIR, `${kind}-${createHash("sha1").update(id).digest("hex").slice(0, 24)}.json`);
+  const file = join(CACHE_DIR, `${CACHE_VERSION}-${kind}-${createHash("sha1").update(id).digest("hex").slice(0, 24)}.json`);
   if (!existsSync(file)) return null;
   try {
     if (Date.now() - statSync(file).mtimeMs > CACHE_TTL_MS) return null;
@@ -187,7 +186,7 @@ function readCache(kind, id) {
 function writeCache(kind, id, value) {
   try {
     mkdirSync(CACHE_DIR, { recursive: true });
-    writeFileSync(join(CACHE_DIR, `${kind}-${createHash("sha1").update(id).digest("hex").slice(0, 24)}.json`), JSON.stringify({ kind, id, value }));
+    writeFileSync(join(CACHE_DIR, `${CACHE_VERSION}-${kind}-${createHash("sha1").update(id).digest("hex").slice(0, 24)}.json`), JSON.stringify({ kind, id, value }));
   } catch {
     // 缓存写不进去不影响结果
   }
@@ -213,7 +212,11 @@ async function pubmedSearch(term, { rows = 10, from, to, sort = "relevance" } = 
     q.set("maxdate", to || String(new Date().getFullYear() + 1));
   }
   const j = await queued("pubmed", () => http("pubmed", `esearch.fcgi?${q}`));
-  return { count: Number(j.esearchresult?.count) || 0, ids: (j.esearchresult?.idlist || []).map(String) };
+  const r = j.esearchresult || {};
+  // PubMed 会改写检索式（querytranslation），找不到引号短语时直接返回空并给出警告。这两样都要带回去，
+  // 否则“0 条”分不清是真没有，还是检索式写得让它没法匹配。
+  const notes = [...Object.values(r.errorlist || {}), ...Object.values(r.warnings || {})].flat().map(String);
+  return { count: Number(r.count) || 0, ids: (r.idlist || []).map(String), translation: typeof r.querytranslation === "string" ? r.querytranslation : "", notes };
 }
 
 async function pubmedSummary(ids) {
@@ -228,8 +231,9 @@ async function pubmedByDoi(doi) {
 }
 
 async function pubmedXml(ids) {
-  const xml = await queued("pubmed", () => http("pubmed", `efetch.fcgi?db=pubmed&retmode=xml&id=${ids.join(",")}`, { raw: true }));
-  return parsePubmedXml(xml);
+  return cached("pubmed-article", ids.join(","), async () =>
+    parsePubmedXml(await queued("pubmed", () => http("pubmed", `efetch.fcgi?db=pubmed&retmode=xml&id=${ids.join(",")}`, { raw: true }))),
+  );
 }
 
 // ---------- Europe PMC ----------
@@ -237,7 +241,7 @@ async function pubmedXml(ids) {
 async function epmcSearch(query, { rows = 10, sort = "relevance", core = false } = {}) {
   const q = new URLSearchParams({ query, format: "json", resultType: core ? "core" : "lite", pageSize: String(rows) });
   if (sort === "date") q.set("sort", "P_PDATE_D desc");
-  const j = await queued("epmc", () => http("epmc", `search?${q}`));
+  const j = await queued("epmc", () => http("epmc", `search?${q}`, { timeout: 15000, retries: 1 }));
   return { count: Number(j.hitCount) || 0, records: (j.resultList?.result || []).map(parseEpmc).filter(Boolean) };
 }
 
@@ -248,7 +252,7 @@ async function epmcByDoi(doi) {
 
 // 这两个全文接口对“没有可机读全文”的文献会直接报错，多等也不会变，所以只重试一次。
 async function epmcFullText(pmcid) {
-  return queued("epmc", () => http("epmc", `${pmcid}/fullTextXML`, { raw: true, timeout: 40000, retries: 1 }));
+  return queued("epmc", () => http("epmc", `${pmcid}/fullTextXML`, { raw: true, timeout: 20000, retries: 1 }));
 }
 
 /** NCBI 的 PMC 全文。没有可取的全文时接口照样返回 200，只是返回的内容里没有 <article>。 */
@@ -259,17 +263,28 @@ async function pmcFullText(pmcid) {
   return xml;
 }
 
-/** 依次试两家开放全文来源；拿不到时报出各自的原因。NCBI 排第一：它对作者稿也常能给全文。 */
+/** 有没有正文。出版社没有开放全文时，接口照样返回带 <article> 的内容，但里面只有题录和摘要。 */
+const hasBody = (xml) => /<body>[\s\S]{200,}<\/body>|<floats-group>/.test(xml);
+
+/**
+ * 依次试两家开放全文来源；拿不到时报出各自的原因。
+ * 两家都只给摘要时，返回摘要并标上 abstractOnly，让调用方如实说明“只在摘要里找”。
+ */
 async function fullText(pmcid) {
   const reasons = [];
+  let abstractOnly = null;
   for (const [provider, fn] of [
     ["pubmed", () => pmcFullText(pmcid)],
     ["epmc", () => epmcFullText(pmcid)],
   ]) {
     const res = await softly(() => cached(`${provider}-fulltext`, pmcid, fn));
-    if (res.ok) return { xml: res.value, provider: PROVIDERS[provider].label };
-    reasons.push(`${PROVIDERS[provider].label}：${res.error}`);
+    if (res.ok) {
+      if (hasBody(res.value)) return { xml: res.value, provider: PROVIDERS[provider].label };
+      if (!abstractOnly) abstractOnly = { xml: res.value, provider: PROVIDERS[provider].label };
+      reasons.push(`${PROVIDERS[provider].label}：只开放了摘要，没有正文`);
+    } else reasons.push(`${PROVIDERS[provider].label}：${res.error}`);
   }
+  if (abstractOnly) return { ...abstractOnly, abstractOnly: true };
   fail(`取不到可机读的开放全文。${reasons.join("；")}。改用 abstract 取摘要，或打开期刊页面核对。`, 3);
 }
 
@@ -299,9 +314,9 @@ function printRecord(r, notes = []) {
   out(`  DOI    ${r.doi || "—"}　　PMID ${r.pmid || "—"}　　PMCID ${r.pmcid || "—"}`);
   out(`  题名   ${r.title || "（数据库没有返回题名）"}`);
   if (r.authors?.length) out(`  作者   ${authorsBrief(r.authors)}${r.authors.length > 3 ? `（共 ${r.authors.length} 位）` : ""}`);
-  // 有卷期页时写成“年;卷(期):页”；没有时退回出版日期
+  // 期刊论文写成“年;卷(期):页”，没有卷期时退回出版日期；图书和文档写出版方、出版地和年份
   const locator = r.volume ? `${r.year};${r.volume}${r.issue ? `(${r.issue})` : ""}${r.pages ? `:${r.pages}` : ""}` : r.date || r.year;
-  const where = [r.journal, locator].filter(Boolean).join("　");
+  const where = r.kind === "book" ? [r.publisher, r.location].filter(Boolean).join("，") + (r.year ? `　${r.year}` : "") : [r.journal, locator].filter(Boolean).join("　");
   if (where) out(`  出处   ${where}`);
   if (r.types?.length) out(`  类型   ${r.types.join("; ")}`);
   if (r.citation) out(`  原始   ${r.citation}`);
@@ -309,7 +324,7 @@ function printRecord(r, notes = []) {
   const sources = r.providers?.length ? r.providers : [r.provider];
   out(`  来源   ${sources.join("；")}${r.pmid && sources.includes("PubMed") ? "（PubMed 已收录）" : ""}`);
   if (r.url) out(`  链接   ${r.url}`);
-  for (const n of [...concernNotes(r.types, r.comments), ...notes]) out(`  注意   ${n}`);
+  for (const n of [...concernNotes(r.types, r.comments, r.corrections), ...notes]) out(`  注意   ${n}`);
 }
 
 const KIND = [
@@ -409,8 +424,17 @@ async function cmdPmid(args) {
   const bad = list.filter((s) => !/^\d{1,9}$/.test(s));
   if (bad.length) fail(`PMID 应该全是数字，收到的是：${bad.join("、")}`, 1);
   const checkedAt = today();
-  const records = await cached("pubmed-summary", list.join(","), () => pubmedSummary(list));
-  const missing = list.filter((id) => !records.some((r) => r.pmid === id));
+  let records = await cached("pubmed-summary", list.join(","), () => pubmedSummary(list));
+  let missing = list.filter((id) => !records.some((r) => r.pmid === id));
+  let note = "";
+  // 图书和文档（机构的指南多是这一类）在题录接口里取不到，改从全文接口取
+  if (missing.length) {
+    const extra = await softly(() => pubmedXml(missing));
+    if (extra.ok) {
+      records = mergeRecords([...records, ...extra.value]);
+      missing = list.filter((id) => !records.some((r) => r.pmid === id));
+    } else note = extra.error;
+  }
   if (args.json === true) {
     return out(JSON.stringify({ command: "pmid", checkedAt, records, missing }, null, 2)), missing.length && !records.length ? 3 : 0;
   }
@@ -419,16 +443,20 @@ async function cmdPmid(args) {
     printRecord(r);
     out();
   }
-  for (const id of missing) out(`PMID ${id}　　核对于 ${checkedAt}\n  没有找到。PubMed 里没有这个编号，或者编号记错了。`);
-  return missing.length && !records.length ? 3 : 0;
+  for (const id of missing) out(`PMID ${id}　　核对于 ${checkedAt}\n  没有找到。PubMed 里没有这个编号，或者编号记错了。${note ? `（另：${note}）` : ""}`);
+  return missing.length && !records.length ? (note ? 2 : 3) : 0;
 }
 
-async function cmdTitle(args) {
-  const query = String(args._[0] ?? "").replace(/\s+/g, " ").trim();
-  if (!query) fail('用法：lookup-evidence.mjs title "<题名>" [--year YYYY] [--rows 5]', 1);
-  const year = yearFlag(args.year, "--year");
-  const rows = rowsFlag(args.rows, 5, 20);
-  const checkedAt = today();
+// 题名里只要有一个词记错，精确检索就会落空。放宽检索时拿最长、最有辨识度的几个词限定在题名里找：
+// 记错的往往只是一个短词（mean 记成 average 这类），其余的长词仍然对得上。
+const STOP_WORDS = new Set("the a an of in into for and or to with on by from at as is are was were be been not using use".split(" "));
+function relaxedTerms(query) {
+  const words = query.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
+  return [...new Set(words.filter((w) => !STOP_WORDS.has(w)))].sort((a, b) => b.length - a.length).slice(0, 5);
+}
+
+/** 按题名找文献：先精确检索，没有相符的再放宽一次。返回按相似度排好的记录、各接口的报错、是否放宽过。 */
+async function resolveTitle(query, rows) {
   const tries = await Promise.all([
     softly(async () => {
       let { ids } = await pubmedSearch(`"${query}"[Title]`, { rows });
@@ -442,10 +470,50 @@ async function cmdTitle(args) {
     }),
     softly(() => crossrefSearch(query, { rows })),
   ]);
-  const records = mergeRecords(tries.filter((t) => t.ok).flatMap((t) => t.value));
-  const errors = tries.filter((t) => !t.ok).map((t) => t.error);
-  for (const r of records) r.similarity = similarity(query, r.title);
-  records.sort((a, b) => b.similarity - a.similarity || (b.year || "").localeCompare(a.year || ""));
+  let records = mergeRecords(tries.filter((t) => t.ok).flatMap((t) => t.value));
+  let errors = tries.filter((t) => !t.ok).map((t) => t.error);
+  const score = () => {
+    for (const r of records) r.similarity = similarity(query, r.title);
+    records.sort((a, b) => b.similarity - a.similarity || (b.year || "").localeCompare(a.year || ""));
+  };
+  score();
+  // 精确检索找不到相符的题名时放宽一次：多半是题名里有个词记错了，放宽后能把真正的那篇找出来。
+  let relaxed = false;
+  if (!records.some((r) => r.similarity >= 0.75)) {
+    const terms = relaxedTerms(query);
+    if (terms.length) {
+      relaxed = true;
+      const loose = await Promise.all([
+        softly(async () => {
+          const { ids } = await pubmedSearch(terms.map((t) => `${t}[Title]`).join(" AND "), { rows: 20 });
+          return pubmedSummary(ids);
+        }),
+        softly(async () => (await epmcSearch(terms.map((t) => `TITLE:${t}`).join(" AND "), { rows: 20 })).records),
+      ]);
+      records = mergeRecords([...records, ...loose.filter((t) => t.ok).flatMap((t) => t.value)]);
+      errors = [...errors, ...loose.filter((t) => !t.ok).map((t) => t.error)];
+      score();
+    }
+  }
+  // Europe PMC 和 Crossref 找到的文献，题录常常缺作者、期刊、卷期页。只要它有 PMID，就从 PubMed 补全。
+  // 用全文接口而不是题录接口：机构的指南按“图书和文档”收录，题录接口取不到。
+  const thin = records.filter((r) => r.pmid && !(r.providers || []).includes("PubMed") && (!r.journal || !r.volume));
+  if (thin.length) {
+    const fill = await softly(() => pubmedXml(thin.map((r) => r.pmid)));
+    if (fill.ok) records = mergeRecords([...records, ...fill.value]);
+    else errors.push(`PubMed 的题录没有补全（${fill.error}）`);
+    score();
+  }
+  return { records, errors, relaxed };
+}
+
+async function cmdTitle(args) {
+  const query = String(args._[0] ?? "").replace(/\s+/g, " ").trim();
+  if (!query) fail('用法：lookup-evidence.mjs title "<题名>" [--year YYYY] [--rows 5]', 1);
+  const year = yearFlag(args.year, "--year");
+  const rows = rowsFlag(args.rows, 5, 20);
+  const checkedAt = today();
+  const { records, errors, relaxed } = await resolveTitle(query, rows);
   const shown = records.slice(0, rows);
   const best = shown[0];
   const notes = [];
@@ -453,10 +521,14 @@ async function cmdTitle(args) {
     notes.push(
       errors.length
         ? "这次没能完成检索，不能据此判断这条引文不存在。"
-        : "没有找到题名相近的文献。这条引文很可能是记错或拼凑出来的：不要引用，改用 search 找一篇真实存在的文献。",
+        : "精确检索和放宽检索都没有找到题名相近的文献。这条引文很可能是记错或拼凑出来的：不要引用，改用 search 找一篇真实存在的文献。",
     );
   } else if (best.similarity < 0.75) {
-    notes.push(`没有找到相符的文献：最接近的一条相似度只有 ${best.similarity}。这条引文很可能是记错或拼凑出来的，不要引用。`);
+    notes.push(`没有找到相符的文献：放宽关键词后最接近的一条相似度只有 ${best.similarity}。这条引文很可能是记错或拼凑出来的，不要引用。`);
+  } else if (relaxed) {
+    notes.push(`按输入的题名没有检索到，放宽关键词后找到上面这条（相似度 ${best.similarity}）。逐字比对差别：多半是题名里有词记错了，引用时照抄数据库里的题名。`);
+  } else if (titleContains(best.title, query)) {
+    notes.push("数据库里的题名包含了输入的题名，后面还挂着内容（多半是副标题或协作组署名）。引用时照抄数据库里的题名，或者只写到副标题之前。");
   } else if (best.similarity < 0.98) {
     notes.push(`没有一条题名与输入完全一致。引用时以数据库里的题名为准，逐字照抄。`);
   }
@@ -496,8 +568,8 @@ async function cmdSearch(args) {
   const checkedAt = today();
   const jobs = {
     pubmed: async () => {
-      const { count, ids } = await pubmedSearch(query, { rows, from, to, sort });
-      return { count, records: await pubmedSummary(ids) };
+      const { count, ids, translation, notes } = await pubmedSearch(query, { rows, from, to, sort });
+      return { count, records: await pubmedSummary(ids), translation, notes };
     },
     epmc: async () => {
       const dates = from || to ? ` AND PUB_YEAR:[${from || "1800"} TO ${to || "3000"}]` : "";
@@ -515,8 +587,11 @@ async function cmdSearch(args) {
   const notes = [];
   if (!shown.length) notes.push(errors.length ? "这次没能完成检索。" : "没有命中。换用更短的英文关键词，或去掉年份限制再试。");
   if (errors.length) notes.push(`有接口这次不可用（${errors.join("；")}），结果可能不全。`);
+  // PubMed 对检索式的处理结果：它实际执行的是什么，以及它给的警告（引号短语找不到、字段名不认识这些）
+  const translations = hits.map((h) => h.translation).filter(Boolean);
+  for (const h of hits) for (const n of h.notes || []) notes.push(`PubMed：${n}`);
   for (const r of shown) {
-    for (const n of concernNotes(r.types, r.comments)) notes.push(`第 ${shown.indexOf(r) + 1} 条：${n}`);
+    for (const n of concernNotes(r.types, r.comments, r.corrections)) notes.push(`第 ${shown.indexOf(r) + 1} 条：${n}`);
   }
   const code = !shown.length && errors.length ? 2 : !shown.length ? 3 : 0;
   if (args.json === true) {
@@ -526,36 +601,46 @@ async function cmdSearch(args) {
     `检索「${query}」${from || to ? `　${from || "…"} 至 ${to || "…"} 年` : ""}　核对于 ${checkedAt}　命中 ${counts.length ? `共 ${counts.reduce((a, b) => a + b, 0)} 条` : "失败"}，合并后显示前 ${shown.length} 条`,
   );
   printList(shown);
+  for (const t of translations) out(`  检索式　PubMed 实际执行的是：${t}`);
   for (const n of notes) out(`  注意   ${n}`);
   if (code === 2) out(FALLBACK_HINT);
   return code;
 }
 
 async function cmdAbstract(args) {
-  const key = String(args._[0] ?? "").trim();
-  if (!key) fail("用法：lookup-evidence.mjs abstract <PMID|DOI>", 1);
+  const key = String(args._[0] ?? "").replace(/\s+/g, " ").trim();
+  if (!key) fail('用法：lookup-evidence.mjs abstract <PMID|DOI|题名>', 1);
   const checkedAt = today();
-  let records;
-  if (/^\d{1,9}$/.test(key)) {
-    records = await cached("pubmed-article", key, () => pubmedXml([key]));
-  } else {
-    const doi = normalizeDoi(key);
-    if (!/^10\.\d{4,9}\//.test(doi)) fail(`既不是 PMID（纯数字）也不是 DOI：${key}`, 1);
-    const pm = await softly(() => pubmedByDoi(doi));
-    if (pm.ok && pm.value) {
-      records = await pubmedXml([pm.value.pmid]);
-    } else {
-      const ep = await softly(() => epmcSearch(`DOI:"${doi}"`, { rows: 1, core: true }));
-      if (!ep.ok) fail(ep.error, ep.code);
-      records = ep.value.records;
+  // 三种入口（PMID、DOI、题名）先统一成 PMID 或 DOI，再按同一条路取摘要。
+  let pmid = /^\d{1,9}$/.test(key) ? key : "";
+  let doi = "";
+  if (!pmid) {
+    doi = normalizeDoi(key);
+    if (!/^10\.\d{4,9}\//.test(doi)) {
+      const { records } = await resolveTitle(key, 3);
+      const best = records[0];
+      if (!best || best.similarity < 0.75) fail("没有找到题名相符的文献，取不到摘要。先用 title 命令核对这条题名。", 3);
+      ({ pmid = "", doi = "" } = best);
     }
+  }
+  // --raw：按 PMID 取时直接打印 PubMed 返回的原始 XML，排查解析问题时用
+  if (args.raw === true) {
+    if (!pmid) fail("--raw 只支持按 PMID 取。", 1);
+    return out(await queued("pubmed", () => http("pubmed", `efetch.fcgi?db=pubmed&retmode=xml&id=${pmid}`, { raw: true }))), 0;
+  }
+  let records = pmid ? await pubmedXml([pmid]) : [];
+  if (!records.some((r) => r.abstract?.length) && doi) {
+    // PubMed 里没有或没有摘要时，试 Europe PMC
+    const ep = await softly(() => epmcSearch(`DOI:"${doi}"`, { rows: 1, core: true }));
+    if (ep.ok) records = [...records, ...ep.value.records];
+    else if (!records.length) fail(ep.error, ep.code);
   }
   const [rec] = records.filter((r) => r.abstract?.length);
   if (!rec) {
     out(`没有取到摘要（${key}）。PubMed 只在作者提供摘要时才有；没有开放摘要的文献，需要打开期刊页面核对。`);
     return 3;
   }
-  if (args.json === true) return out(JSON.stringify({ command: "abstract", checkedAt, record: rec, notes: concernNotes(rec.types, rec.comments) }, null, 2)), 0;
+  if (args.json === true) return out(JSON.stringify({ command: "abstract", checkedAt, record: rec, notes: concernNotes(rec.types, rec.comments, rec.corrections) }, null, 2)), 0;
   out(`摘要　核对于 ${checkedAt}`);
   printRecord(rec);
   out("  摘要");
@@ -587,17 +672,22 @@ async function cmdGrep(args) {
   } else if (!/^PMC\d+$/.test(pmcid)) {
     fail(`既不是 PMID（纯数字）也不是 PMCID（PMC 加数字）：${key}`, 1);
   }
-  const { xml, provider } = await fullText(pmcid);
+  const { xml, provider, abstractOnly } = await fullText(pmcid);
   const lines = xmlToText(xml);
   const head = /<article-title>([\s\S]*?)<\/article-title>/.exec(xml);
   if (!title && head) title = head[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
   const { windows, total } = grepWindows(lines, pattern, { context, max });
   if (!total) {
-    out(`${pmcid}${title ? `（${title}）` : ""} 的全文里没有命中「${pattern}」。换个写法再试：单位、缩写、全称常常和记忆里的不一样。`);
+    out(
+      `${pmcid}${title ? `（${title}）` : ""} 的${abstractOnly ? "摘要" : "全文"}里没有命中「${pattern}」。${
+        abstractOnly ? "这篇没有开放全文的正文，只在摘要里找过；要核对正文里的数值，请打开出版社的页面。" : "换个写法再试：单位、缩写、全称常常和记忆里的不一样。"
+      }`,
+    );
     return 3;
   }
-  if (args.json === true) return out(JSON.stringify({ command: "grep", checkedAt, pmcid, title, source: provider, pattern, total, windows }, null, 2)), 0;
-  out(`${pmcid}${title ? `（${title}）` : ""}　开放获取全文（${provider}）　命中 ${total} 处，显示前 ${windows.length} 处　核对于 ${checkedAt}`);
+  if (args.json === true) return out(JSON.stringify({ command: "grep", checkedAt, pmcid, title, source: provider, abstractOnly: !!abstractOnly, pattern, total, windows }, null, 2)), 0;
+  out(`${pmcid}${title ? `（${title}）` : ""}　开放获取${abstractOnly ? "的只有摘要" : `全文（${provider}）`}　命中 ${total} 处，显示前 ${windows.length} 处　核对于 ${checkedAt}`);
+  if (abstractOnly) out("注意：这篇没有开放全文的正文，下面只在摘要里找过。要核对正文里的数值，请打开出版社的页面。");
   out("只截取命中处前后各 " + context + " 个字符，〔…〕表示这句还没完。核对数值时要连同限定条件一起看（人群、单位、年份）。");
   for (const w of windows) {
     out();

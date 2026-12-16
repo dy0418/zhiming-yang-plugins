@@ -106,8 +106,9 @@ export function splitAnnotation(line) {
   return match ? { text: line.slice(0, match.index).trim(), rhyme: match[1].toLowerCase() } : { text: line, rhyme: null };
 }
 
+// 长音符号「ー」在 Unicode 里不算假名文字，要单独列出，否则「ラブレター」会少算半个单位
 const HAN = /\p{Script=Han}/u;
-const KANA = /[\p{Script=Hiragana}\p{Script=Katakana}]/u;
+const KANA = /[\p{Script=Hiragana}\p{Script=Katakana}\u30FC]/u;
 const HANGUL = /\p{Script=Hangul}/u;
 const WORD = /[A-Za-zÀ-ÖØ-öø-ÿ0-9]+(?:['\u2019-][A-Za-zÀ-ÖØ-öø-ÿ0-9]+)*/g;
 
@@ -135,12 +136,13 @@ export function plainText(text) {
  * 第一个标签之前的行记在 preamble 里。行号从 1 开始。
  */
 export function parseLyrics(text) {
+  if (typeof text !== "string") throw new CliError(`歌词应该是文本，收到的是 ${Array.isArray(text) ? "数组" : typeof text}。`);
   const sections = [];
   const preamble = [];
   const comments = [];
   const occurrences = new Map();
   let current = null;
-  String(text ?? "")
+  text
     .replace(/\r\n?/g, "\n")
     .split("\n")
     .forEach((rawLine, offset) => {
@@ -429,6 +431,17 @@ export function exportLyrics(sections, { style = "plain" } = {}) {
       .join(gap)
       .trim() + "\n"
   );
+}
+
+/** 去掉行尾的韵脚注释和 Markdown 标题行；段落标签原样保留。直接把歌词发给服务商之前用。 */
+export function stripAnnotations(text) {
+  return String(text)
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    // 空行和 Markdown 标题行都去掉；段落标签原样保留
+    .filter((line) => line !== "" && !/^#{1,6}\s+\S/.test(line))
+    .map((line) => (/^\[[^\]]*\]$/.test(line) ? line : splitAnnotation(line).text))
+    .join("\n");
 }
 
 export function formatSec(seconds) {

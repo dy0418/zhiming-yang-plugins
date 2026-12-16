@@ -3,7 +3,7 @@ import { join, resolve } from "node:path";
 
 // 只当开关用、不取值的参数。开关后面跟的内容一律当成位置参数，不能被开关“吃掉”——
 // 否则 `--json 1 2 0` 会把第一个答案当成 --json 的值，那道题就被当成没答。
-const SWITCHES = new Set(["json", "help", "no-cache", "blocks", "landscape", "no-header", "header", "md", "force"]);
+const SWITCHES = new Set(["json", "help", "no-cache", "blocks", "landscape", "no-header", "header", "md", "force", "pregnant", "list", "raw"]);
 
 /**
  * 解析命令行参数。
@@ -83,6 +83,12 @@ export function parseSex(value, label = "性别", { required = true } = {}) {
   if (!required && ["", "u", "unknown", "不详"].includes(v)) return null;
   fail(required ? `缺少 ${label}，请用 --sex m 或 --sex f（男 m，女 f）` : `无法识别的${label}「${value}」，请用 m 或 f`);
 }
+
+// ---------- 事实的核对状态 ----------
+// 脚本里每个阈值、公式和分档都带一个状态，输出时原样带出来，写进成稿时不能去掉：
+//   〔核〕 编写时（2026-12-13）用 lookup-evidence.mjs 在原始文献的摘要或全文里读到过；
+//   〔转〕 只来自通行的指南或二手来源，编写时没有读到原文，使用前要核对。
+export const TAG = { verified: "〔核〕", relayed: "〔转〕" };
 
 // ---------- 日期（都按本地时间，不经过 UTC，避免跨时区差一天） ----------
 

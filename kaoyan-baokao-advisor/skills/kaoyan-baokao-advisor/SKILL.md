@@ -23,7 +23,7 @@ description: "考研报考决策专家：为考研人做择校择专业的定位
 | 规则问答 | 「专硕能不能调学硕」「同等学力加试考什么」 | 对话里回答，带条文出处 | 查规则底座，内置表没有的联网核对 |
 | 只要一个数 | 「2026 年工学国家线多少」「085404 是什么」 | 对话里回答 | 用 `analyze.mjs line` 或 `code` |
 
-参考文件在本技能目录的 `references/` 下，用到哪份读哪份，不必一次全读：
+参考文件在本技能目录的 `references/` 下，用到哪份读哪份，不必一次全读。下文命令里的 `<本技能目录>` 指的就是本技能所在的目录：
 
 | 用到的步骤 | 读这份 |
 |---|---|
@@ -64,7 +64,7 @@ description: "考研报考决策专家：为考研人做择校择专业的定位
 
 ### 5. 测算
 
-把采集到的数据按 `references/input-spec.md` 填进报考池 `pool.json`，运行：
+把采集到的数据按 `references/input-spec.md` 填进报考池 `pool.json`（放在本次分析的报告目录里，见第 7 步），运行：
 
 ```shell
 node "<本技能目录>/scripts/analyze.mjs" assess --pool <报考池.json>
@@ -97,7 +97,7 @@ node "<本技能目录>/scripts/analyze.mjs" assess --pool <报考池.json>
 - Markdown：按产出类型选用 `references/report-templates.md` 里的模板。
 - PPT：按 `references/deck-guide.md` 把报告提炼成 deck JSON，用 `node "<本技能目录>/scripts/build-deck.mjs" <报告>.deck.json -o <报告>.pptx` 生成，再渲染检查一遍。生成器提示「文字放不下」就精简文案，不要删掉把握区间、置信度和来源。
 
-上面的命令在报告目录里运行，脚本在本技能目录的 `scripts/` 下。
+命令里的 `<本技能目录>` 是本技能所在的目录；`<报考池.json>`、`<调剂.json>`、`<报告>.deck.json>` 这些尖括号里的是要替换的文件，路径相对于工作区。两个脚本需要 Node.js 18 及以上，生成 PPT 另外需要 pptxgenjs。
 
 **对话里放什么。** 文件的链接，加上三五句结论：首选是谁、把握多少、备选和切换条件、现在做什么。不要把报告全文再贴一遍。
 

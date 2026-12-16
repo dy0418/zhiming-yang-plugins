@@ -1,0 +1,7 @@
+{
+  "_doc": "xhs-note 的版式清单，渲染器（render.py）和选题、检查脚本（plan、lint）都读这一份。cover 是封面版式，content 是内页版式，end 是结尾版式，sparse 是天生留白多的内页版式（不用「内容偏少」提醒）。",
+  "cover": ["big-title", "photo", "split", "grid", "poster", "number", "headline", "split-title", "sticky", "note", "chat"],
+  "content": ["points", "cards", "steps", "compare", "quote", "photo-text", "text", "table", "stats", "checklist", "clip", "timeline", "callout", "note", "chat"],
+  "end": ["end", "end-note"],
+  "sparse": ["quote", "photo-text", "callout", "stats", "chat", "clip", "timeline"]
+}

@@ -1,6 +1,6 @@
 # 千万日活小游戏全链路（mini-game-hit-pipeline）
 
-ZCode 插件：面向微信、抖音、支付宝三端小游戏，从立项选品、原型验证、一套代码多端开发、能力接入、提审上架、冷启动测试、规模放量到长线运营的全链路。
+Cursor 插件：面向微信、抖音、支付宝三端小游戏，从立项选品、原型验证、一套代码多端开发、能力接入、提审上架、冷启动测试、规模放量到长线运营的全链路。
 
 ## 能做什么
 
@@ -14,7 +14,7 @@ ZCode 插件：面向微信、抖音、支付宝三端小游戏，从立项选�
 
 ```text
 mini-game-hit-pipeline/
-├── .zcode-plugin/plugin.json                清单
+├── .cursor-plugin/plugin.json                清单
 ├── skills/mini-game-hit-pipeline/
 │   ├── SKILL.md                             技能说明：先判断要跑哪一段、处在哪个阶段，再按环节走
 │   ├── references/                          八个环节的手册，加周期阶段、平台事实、接口对照、合规、指标、脚本用法

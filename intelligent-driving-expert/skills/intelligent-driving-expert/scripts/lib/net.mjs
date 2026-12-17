@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "no
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const UA = "intelligent-driving-expert-plugin/0.1.0 (ZCode plugin; low-volume fact verification)";
+const UA = "intelligent-driving-expert-plugin/0.1.0 (Cursor plugin; low-volume fact verification)";
 
 export class Checker {
   constructor(name, { intervalMs = 1500, cacheTtlMs = 7 * 24 * 3600 * 1000, retries = [8000, 30000] } = {}) {

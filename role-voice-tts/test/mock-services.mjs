@@ -139,7 +139,7 @@ export async function startMockServices() {
       const keyword = url.searchParams.get("voiceName") ?? "";
       const all = [
         { voice: "tongtong", voice_name: "彤彤", voice_type: "OFFICIAL", download_url: "https://example.invalid/tongtong.mp3", create_time: "2024-03-15 14:30:52" },
-        { voice: "voice_clone_test_001", voice_name: "zcode-test", voice_type: "PRIVATE", download_url: "", create_time: "2026-12-12 10:00:00" },
+        { voice: "voice_clone_test_001", voice_name: "cloned-test", voice_type: "PRIVATE", download_url: "", create_time: "2026-12-12 10:00:00" },
       ];
       return sendJson(res, 200, { voice_list: all.filter((item) => !keyword || item.voice_name.includes(keyword) || item.voice.includes(keyword)) });
     }
@@ -184,7 +184,7 @@ export async function startMockServices() {
           { voice_id: "male-qn-qingse", voice_name: "青涩青年", description: ["一个青涩的男声"] },
           { voice_id: "female-yujie", voice_name: "御姐", description: ["成熟的女声"] },
         ],
-        voice_cloning: [{ voice_id: parsed.voice_type === "all" ? "ZCode-voice-abc" : "", description: [], created_time: "2026-12-12" }],
+        voice_cloning: [{ voice_id: parsed.voice_type === "all" ? "tts-voice-abc" : "", description: [], created_time: "2026-12-12" }],
         voice_generation: [],
         ...OK,
       });

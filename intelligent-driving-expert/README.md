@@ -1,12 +1,12 @@
 # intelligent-driving-expert 智驾全链路技术专家
 
-ZCode 插件：面向智能驾驶领域的全链路、全流程、全产品技术专家。覆盖乘用车 L2/L2+/L3、Robotaxi、自动驾驶卡车、无人配送等场景的从需求定义到商业化十二个环节，内置已核验的国家标准/部委政策/地方条例事实库，并可对全国标准信息公共服务平台、中国政府网、国家法律法规数据库做在线复核。
+Cursor 插件：面向智能驾驶领域的全链路、全流程、全产品技术专家。覆盖乘用车 L2/L2+/L3、Robotaxi、自动驾驶卡车、无人配送等场景的从需求定义到商业化十二个环节，内置已核验的国家标准/部委政策/地方条例事实库，并可对全国标准信息公共服务平台、中国政府网、国家法律法规数据库做在线复核。
 
 ## 结构
 
 ```text
 intelligent-driving-expert/
-├── .zcode-plugin/plugin.json
+├── .cursor-plugin/plugin.json
 ├── skills/intelligent-driving-expert/
 │   ├── SKILL.md                    技能入口（十二环节 + 五条规矩）
 │   ├── references/                 16 份手册（导览×2、环节手册×11、产品矩阵、标准事实库、脚本指南、模板）

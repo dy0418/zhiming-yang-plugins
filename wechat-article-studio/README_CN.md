@@ -19,7 +19,7 @@
 ## 目录
 
 ```text
-.zcode-plugin/plugin.json
+.cursor-plugin/plugin.json
 skills/wechat-article-studio/
   SKILL.md                 流程编排
   references/              01-research 到 07-publish，以及 cli

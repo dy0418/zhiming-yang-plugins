@@ -3,7 +3,7 @@
 """xhs-note 渲染器：把 deck.json 渲染成 1242×1660 的小红书图文 PNG，并给出检测报告。
 
 用法：
-  zcode-python render.py <deck.json> [--out 输出目录] [--scale 1|2] [--only 1,3,5]
+  python3 render.py <deck.json> [--out 输出目录] [--scale 1|2] [--only 1,3,5]
                         [--browser 浏览器路径] [--keep-build]
 
 只依赖 Python 3.8+ 标准库，外加本机任一 Chromium 内核浏览器（Chrome / Edge / Chromium）。
@@ -517,7 +517,7 @@ def run(args):
     lack = sorted({OPTIONAL_FONT_FAMILIES[f] for f in used_fams if f in OPTIONAL_FONT_FAMILIES and OPTIONAL_FONT_FAMILIES[f] in missing_fonts})
     if lack:
         suggestions.append("这套笔记用到了手写体或展示体，但本机没装可选字体（缺：%s），现在显示的是系统回退字体。"
-                           "运行 zcode-python scripts/fonts.py install 装上后重新渲染，手写感才出得来" % "、".join(lack))
+                           "运行 python3 scripts/fonts.py install 装上后重新渲染，手写感才出得来" % "、".join(lack))
     report = {
         "ok": not failed, "clean": not failed and not warnings and not suggestions,
         "deck": str(deck_path), "out": str(out_dir), "images": str(images_dir), "browser": str(browser),

@@ -1,6 +1,6 @@
 # 高考志愿填报专家（gaokao-volunteer-advisor）
 
-ZCode 插件：为考生和家庭做高考志愿填报的定位、选校选专业、排表与决策，并落成可以照着填的志愿表、讲清依据的方案报告和给家庭会议用的演示文稿。
+Cursor 插件：为考生和家庭做高考志愿填报的定位、选校选专业、排表与决策，并落成可以照着填的志愿表、讲清依据的方案报告和给家庭会议用的演示文稿。
 
 ## 能做什么
 
@@ -25,7 +25,7 @@ ZCode 插件：为考生和家庭做高考志愿填报的定位、选校选专�
 
 ```text
 gaokao-volunteer-advisor/
-├── .zcode-plugin/plugin.json
+├── .cursor-plugin/plugin.json
 ├── package.json
 ├── README.md
 ├── test/

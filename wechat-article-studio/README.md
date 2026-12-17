@@ -19,7 +19,7 @@ The plugin is one skill, `wechat-article-studio`, backed by zero-dependency Node
 ## Layout
 
 ```text
-.zcode-plugin/plugin.json
+.cursor-plugin/plugin.json
 skills/wechat-article-studio/
   SKILL.md                 orchestration
   references/              01-research … 07-publish, cli

@@ -29,7 +29,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
 
-const UA = "hok-expert-plugin/0.1.0 (ZCode plugin; low-volume official data lookup)";
+const UA = "hok-expert-plugin/0.1.0 (Cursor plugin; low-volume official data lookup)";
 const CACHE_DIR = join(tmpdir(), "hok-expert-cache");
 const CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const MIN_INTERVAL_MS = Math.max(300, Number(process.env.HOK_DATA_MIN_INTERVAL_MS) || 0);

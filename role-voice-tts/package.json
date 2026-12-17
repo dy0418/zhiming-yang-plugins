@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Character voice TTS MCP server for ZCode: voice cloning, character voice library, multi-provider speech synthesis.",
+  "description": "Character voice TTS MCP server for Cursor: voice cloning, character voice library, multi-provider speech synthesis.",
   "engines": {
     "node": ">=20"
   },

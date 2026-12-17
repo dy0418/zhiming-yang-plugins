@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const SCRIPTS = fileURLToPath(new URL("../skills/xhs-note/scripts/", import.meta.url));
-const PY = process.env.XHS_PYTHON || "zcode-python";
+const PY = process.env.XHS_PYTHON || "python3";
 const SKIP = process.env.XHS_RENDER_SMOKE ? false : "设了 XHS_RENDER_SMOKE=1 才跑（要启动浏览器）";
 const temps = [];
 after(() => { for (const t of temps) rmSync(t, { recursive: true, force: true, maxRetries: 5 }); });

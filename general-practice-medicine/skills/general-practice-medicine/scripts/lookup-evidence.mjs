@@ -41,7 +41,7 @@ import {
   xmlToText,
 } from "./lib/evidence-core.mjs";
 
-const UA = "general-practice-medicine-plugin/0.1.0 (ZCode plugin; low-volume citation check)";
+const UA = "general-practice-medicine-plugin/0.1.0 (Cursor plugin; low-volume citation check)";
 const CACHE_DIR = join(tmpdir(), "general-practice-medicine-cache");
 const CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const RETRY_WAITS_MS = [3000, 8000, 20000];

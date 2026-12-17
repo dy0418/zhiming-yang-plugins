@@ -1,6 +1,6 @@
 # 全域旅游规划专家（travel-planning-expert）
 
-ZCode 插件：以十二年文旅主编的判断力做行程设计，按预算与同行人推演并落位行程，兼讲人文地貌与美食风土。
+Cursor 插件：以十二年文旅主编的判断力做行程设计，按预算与同行人推演并落位行程，兼讲人文地貌与美食风土。
 
 ## 能做什么
 
@@ -31,7 +31,7 @@ ZCode 插件：以十二年文旅主编的判断力做行程设计，按预算�
 
 ```text
 travel-planning-expert/
-├── .zcode-plugin/plugin.json
+├── .cursor-plugin/plugin.json
 ├── README.md
 ├── test/smoke.mjs                     冒烟测试（19 项）
 └── skills/travel-planning-expert/
@@ -75,7 +75,7 @@ travel-planning-expert/
 
 ## 数据与安全说明
 
-- **网络访问**：三个脚本完全离线。票价、预约、班次、签证的核验由 ZCode 的内置联网工具完成，检索词里只放地名和景点名，不放出行人的个人信息。
+- **网络访问**：三个脚本完全离线。票价、预约、班次、签证的核验由 Cursor 的内置联网工具完成，检索词里只放地名和景点名，不放出行人的个人信息。
 - **依赖**：`budget-calc.mjs` 和 `schedule-check.mjs` 只需要 Node.js 18 及以上，没有第三方包。`build-trip-deck.mjs` 另需 pptxgenjs（`npm install -g pptxgenjs`），装不上时只交付 Markdown 行程单。
 - **执行的命令**：通过 Node.js 运行上面三个脚本。没有钩子，没有 MCP 服务，没有后台进程。
 - **写入的文件**：工作区 `travel-plans/` 下的行程单、PPT、落位数据和 deck JSON。脚本不在别处写文件；冒烟测试的输出写到系统临时目录。

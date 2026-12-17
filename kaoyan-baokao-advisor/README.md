@@ -1,6 +1,6 @@
 # 考研报考决策专家（kaoyan-baokao-advisor）
 
-ZCode 插件：在「先报后考、只有一个志愿」的规则下，帮考研人把报哪个学校、哪个专业想清楚，并把分析落成能拿去商量、留档的文件。
+Cursor 插件：在「先报后考、只有一个志愿」的规则下，帮考研人把报哪个学校、哪个专业想清楚，并把分析落成能拿去商量、留档的文件。
 
 ## 能做什么
 
@@ -24,7 +24,7 @@ ZCode 插件：在「先报后考、只有一个志愿」的规则下，帮考�
 
 ```text
 kaoyan-baokao-advisor/
-├── .zcode-plugin/plugin.json
+├── .cursor-plugin/plugin.json
 ├── package.json
 ├── README.md
 ├── test/                          自测

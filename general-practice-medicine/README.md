@@ -1,6 +1,6 @@
 # 全科医学知识专家助手（general-practice-medicine）
 
-ZCode 插件：解答健康和医学知识方面的问题，每次先排查危险信号，给出分层的就医建议，把该落成文件的产物落成 Markdown 和 Word。
+Cursor 插件：解答健康和医学知识方面的问题，每次先排查危险信号，给出分层的就医建议，把该落成文件的产物落成 Markdown 和 Word。
 
 **它是医学知识和健康指导，不是诊断，也不是处方。**
 
@@ -31,7 +31,7 @@ ZCode 插件：解答健康和医学知识方面的问题，每次先排查危�
 
 ```text
 general-practice-medicine/
-├── .zcode-plugin/plugin.json
+├── .cursor-plugin/plugin.json
 ├── README.md
 ├── test/                              离线测试：node --test "test/*.test.mjs"
 └── skills/general-practice-medicine/
@@ -82,7 +82,7 @@ GP_LIVE=1 node --test "test/live.test.mjs"       # 联网测试，检查引文�
 
 ## 数据与安全说明
 
-- **网络访问**：只有 `lookup-evidence.mjs` 联网，访问 PubMed（美国国家医学图书馆）、Europe PMC（欧洲分子生物学实验室）和 Crossref 的公开接口。发送的内容只有文献的 DOI、PMID、题名和检索词，不发送任何病情或个人信息。三个计算和成稿脚本完全离线。联网检索由 ZCode 的内置工具完成，技能里规定检索词不放姓名、证件号、病历号。
+- **网络访问**：只有 `lookup-evidence.mjs` 联网，访问 PubMed（美国国家医学图书馆）、Europe PMC（欧洲分子生物学实验室）和 Crossref 的公开接口。发送的内容只有文献的 DOI、PMID、题名和检索词，不发送任何病情或个人信息。三个计算和成稿脚本完全离线。联网检索由 Cursor 的内置工具完成，技能里规定检索词不放姓名、证件号、病历号。
 - **访问频率**：PubMed 0.4 秒、Europe PMC 1 秒、Crossref 1.5 秒一次；遇到限流只会等待后重试，不做任何绕过。
 - **依赖**：只需要 Node.js 18 及以上，没有第三方包。
 - **执行的命令**：通过 Node.js 运行上面四个脚本。没有钩子，没有 MCP 服务，没有后台进程。

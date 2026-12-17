@@ -1,6 +1,6 @@
 # 舆情分析专家（public-opinion-analyst）
 
-ZCode 插件：把网上零散、真假混杂的讨论，整理成决策者能快速看懂的舆情判断，并落成可以拿去汇报的文件。
+Cursor 插件：把网上零散、真假混杂的讨论，整理成决策者能快速看懂的舆情判断，并落成可以拿去汇报的文件。
 
 ## 能做什么
 
@@ -23,7 +23,7 @@ ZCode 插件：把网上零散、真假混杂的讨论，整理成决策者能�
 
 ```text
 public-opinion-analyst/
-├── .zcode-plugin/plugin.json
+├── .cursor-plugin/plugin.json
 ├── README.md
 └── skills/public-opinion-analyst/
     ├── SKILL.md                    工作流程与诚实规则

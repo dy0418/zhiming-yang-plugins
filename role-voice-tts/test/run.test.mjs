@@ -260,7 +260,7 @@ test("clone_voice（MiniMax）：上传 → 复刻 → 登记", async () => {
     authorized: true,
   });
   const text = textOf(response);
-  assert.match(text, /已克隆并登记角色「孙悟空」：MiniMax 语音，音色 ID ZCode-voice-[0-9a-f]{8}。/);
+  assert.match(text, /已克隆并登记角色「孙悟空」：MiniMax 语音，音色 ID tts-voice-[0-9a-f]{8}。/);
   assert.match(text, /建议用 generate_speech 生成一句台词让用户试听/);
   assert.equal(response.structuredContent.preview_path, null);
   assert.equal(response.structuredContent.voice.description, "中年男性，嗓音高亢 <这里是换行注入>", "外部文本里的换行要被折叠");
@@ -277,7 +277,7 @@ test("clone_voice（MiniMax）：上传 → 复刻 → 登记", async () => {
   const clone = lastCall("POST /v1/voice_clone");
   assert.deepEqual(Object.keys(clone.body).sort(), ["file_id", "voice_id"]);
   assert.equal(clone.body.file_id, 3001, "file_id 按接口要求发数字");
-  assert.match(clone.body.voice_id, /^ZCode-voice-[0-9a-f]{8}$/);
+  assert.match(clone.body.voice_id, /^tts-voice-[0-9a-f]{8}$/);
   assert.ok(clone.body.voice_id.length >= 8 && clone.body.voice_id.length <= 256);
 
   const [saved] = await registryVoices();
@@ -326,7 +326,7 @@ test("generate_speech（MiniMax）：按角色名解析，参数原样送达，�
   assert.ok(bytes.equals(mp3Bytes({ seconds: 3 })), "hex 解码后和假服务商给的字节一致");
   assert.match(
     textOf(response),
-    /^已生成并保存：.*\n角色：孙悟空（MiniMax 语音，音色 ID ZCode-voice-[0-9a-f]{8}）；mp3，约 3\.0 秒，计费 26 字符$/,
+    /^已生成并保存：.*\n角色：孙悟空（MiniMax 语音，音色 ID tts-voice-[0-9a-f]{8}）；mp3，约 3\.0 秒，计费 26 字符$/,
   );
 });
 
@@ -403,7 +403,7 @@ test("clone_voice（智谱）：短参考音频给出提醒，试听音频落盘
   assert.equal(clone.body.file_id, "file_src_001");
   assert.equal(clone.body.input, "大家好，欢迎收听。");
   assert.equal(clone.body.text, "这是一段参考音频的文稿。");
-  assert.match(clone.body.voice_name, /^zcode-voice-[a-z0-9]+$/, "中文名转成 ASCII 后缀，保证账号内唯一");
+  assert.match(clone.body.voice_name, /^tts-voice-[a-z0-9]+$/, "中文名转成 ASCII 后缀，保证账号内唯一");
   assert.ok(clone.body.request_id.length >= 6 && clone.body.request_id.length <= 64);
   assert.equal(lastCall("GET /api/paas/v4/files/file_preview_001/content").auth, `Bearer ${KEYS.zhipu}`);
   assert.equal(sniffAudio(await readFile(response.structuredContent.preview_path)), "wav");
@@ -468,7 +468,7 @@ test("Fish Audio：搜公共音色库 → register_voice → generate_speech", a
   assert.deepEqual(listing.structuredContent.voices, [], "带 provider 时本地音色也只看这一家");
   assert.deepEqual(listing.structuredContent.library.map((voice) => voice.voiceId), ["8d96d5525334476aa67677fb43059dc5"]);
 
-  await fails("register_voice", { name: "猴哥", provider: "fishaudio", voice_id: "8d96d5525334476aa67677fb43059dc5" }, /音色库里已经有叫「孙悟空」的角色（minimax，音色 ID ZCode-voice-[0-9a-f]{8}）。换一个名字/);
+  await fails("register_voice", { name: "猴哥", provider: "fishaudio", voice_id: "8d96d5525334476aa67677fb43059dc5" }, /音色库里已经有叫「孙悟空」的角色（minimax，音色 ID tts-voice-[0-9a-f]{8}）。换一个名字/);
   await fails("register_voice", { name: "红孩儿", provider: "fishaudio", voice_id: "x", kind: "magic" }, /kind 只能是 clone、preset、library/);
   const registered = await ok("register_voice", {
     name: "红孩儿",
@@ -535,10 +535,10 @@ test("list_voices：汇总本地音色库与服务商音色", async () => {
   const text = textOf(response);
   assert.match(
     text,
-    /^服务商：zhipu（默认）、minimax、fishaudio\n音色库（本地登记 4 个）：\n- 孙悟空（别名：齐天大圣、猴哥）：minimax \/ clone，音色 ID ZCode-voice-[0-9a-f]{8}：中年男性，嗓音高亢 <这里是换行注入>\n- 旁白大叔：zhipu \/ clone，音色 ID voice_clone_test_001\n- 红孩儿：fishaudio \/ library，音色 ID 8d96d5525334476aa67677fb43059dc5：公共音色库里的中文男声\n- 训练中：fishaudio \/ clone，音色 ID fishmodel001\n/,
+    /^服务商：zhipu（默认）、minimax、fishaudio\n音色库（本地登记 4 个）：\n- 孙悟空（别名：齐天大圣、猴哥）：minimax \/ clone，音色 ID tts-voice-[0-9a-f]{8}：中年男性，嗓音高亢 <这里是换行注入>\n- 旁白大叔：zhipu \/ clone，音色 ID voice_clone_test_001\n- 红孩儿：fishaudio \/ library，音色 ID 8d96d5525334476aa67677fb43059dc5：公共音色库里的中文男声\n- 训练中：fishaudio \/ clone，音色 ID fishmodel001\n/,
   );
-  assert.match(text, /\n「智谱 GLM-TTS」名下音色 8 个：\n- 彤彤（tongtong）：官方音色，默认\n- 锤锤（chuichui）：官方音色\n[\s\S]*\n- zcode-test（voice_clone_test_001）：在智谱账号下已有的音色\n/);
-  assert.match(text, /\n「MiniMax 语音」名下音色 3 个：\n- 青涩青年（male-qn-qingse）：一个青涩的男声\n- 御姐（female-yujie）：成熟的女声\n- ZCode-voice-abc：当前账号复刻的音色\n/);
+  assert.match(text, /\n「智谱 GLM-TTS」名下音色 8 个：\n- 彤彤（tongtong）：官方音色，默认\n- 锤锤（chuichui）：官方音色\n[\s\S]*\n- cloned-test（voice_clone_test_001）：在智谱账号下已有的音色\n/);
+  assert.match(text, /\n「MiniMax 语音」名下音色 3 个：\n- 青涩青年（male-qn-qingse）：一个青涩的男声\n- 御姐（female-yujie）：成熟的女声\n- tts-voice-abc：当前账号复刻的音色\n/);
   assert.match(text, /\n「Fish Audio」名下音色 1 个：\n- 自己克隆的（fishmodel001）/);
   assert.equal(response.structuredContent.voices.length, 4);
   assert.equal(response.structuredContent.library.length, 8 + 3 + 1);
@@ -760,7 +760,7 @@ test("并发克隆同名角色：两次都复刻成功，登记不互相覆盖�
   assert.equal(uploads, 2);
   assert.deepEqual(outcomes.map((item) => item.registered).sort(), [false, true]);
   const unregistered = outcomes.find((item) => !item.registered);
-  assert.equal(unregistered.voice.voiceId, `ZCode-voice-${unregistered.voice.voiceId.slice(-8)}`);
+  assert.equal(unregistered.voice.voiceId, `tts-voice-${unregistered.voice.voiceId.slice(-8)}`);
   assert.ok(
     unregistered.warnings.at(-1).includes(`音色 ID 是 ${unregistered.voice.voiceId}，排除原因后用 register_voice 手动登记即可，不必重新克隆。`),
     unregistered.warnings.at(-1),

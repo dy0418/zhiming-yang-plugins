@@ -1,6 +1,6 @@
 # 中国法律全领域意见（china-legal-opinion）
 
-ZCode 插件：解答中国内地的法律问题，出具可以拿走、可以核对的书面意见。
+Cursor 插件：解答中国内地的法律问题，出具可以拿走、可以核对的书面意见。
 
 ## 能做什么
 
@@ -26,7 +26,7 @@ ZCode 插件：解答中国内地的法律问题，出具可以拿走、可以�
 
 ```text
 china-legal-opinion/
-├── .zcode-plugin/plugin.json
+├── .cursor-plugin/plugin.json
 ├── README.md
 └── skills/china-legal-opinion/
     ├── SKILL.md                    定题、找法、核验、分析、算期限、成稿、自检
@@ -58,7 +58,7 @@ china-legal-opinion/
 
 ## 数据与安全说明
 
-- **网络访问**：`lookup-law.mjs` 只访问国家法律法规数据库（flk.npc.gov.cn）的公开查询接口，发送的内容仅限法律名称、条号、关键词和日期，不发送案情或当事人信息。联网检索由 ZCode 的内置工具完成。Word 和期限计算脚本完全离线。
+- **网络访问**：`lookup-law.mjs` 只访问国家法律法规数据库（flk.npc.gov.cn）的公开查询接口，发送的内容仅限法律名称、条号、关键词和日期，不发送案情或当事人信息。联网检索由 Cursor 的内置工具完成。Word 和期限计算脚本完全离线。
 - **依赖**：只需要 Node.js 18 及以上，没有第三方包。
 - **执行的命令**：通过 Node.js 运行上面三个脚本。没有钩子，没有 MCP 服务，没有后台进程。
 - **写入的文件**：工作区 `legal-opinions/` 下的 Markdown 和 Word；本机临时目录下的法条原文缓存（三十天有效，可以随时删除）。

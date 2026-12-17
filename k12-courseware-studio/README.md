@@ -1,6 +1,6 @@
 # K12 课件工坊（k12-courseware-studio）
 
-为小学、初中、高中各学科教师做备课全链路的 ZCode 插件：从一个课题出发，对标课程标准，规划单元和课时，设计教学目标、重难点、教学环节、板书和分层作业，再据此生成一整套可以直接上课的文件。
+为小学、初中、高中各学科教师做备课全链路的 Cursor 插件：从一个课题出发，对标课程标准，规划单元和课时，设计教学目标、重难点、教学环节、板书和分层作业，再据此生成一整套可以直接上课的文件。
 
 - 课件 `.pptx`：16:9，按学段定字号，每页带讲稿，提问和例题自动排成“先出题、后揭晓”两页
 - 教案 `.docx`：课标依据、教材与学情分析、教学目标、重难点、教学过程表（标明每个环节对应课件的页码）、板书、作业、反思
@@ -66,8 +66,8 @@ node skills/k12-courseware-studio/scripts/build-courseware.mjs <课时目录> --
 - Node 18 及以上
 - 课件需要 `pptxgenjs`：`npm install -g pptxgenjs`
 - 教案、导学案、作业卷不依赖任何第三方包
-- 分式、根号这类展示公式渲染成图片，需要带 matplotlib 的 Python（ZCode 自带的 Python 就带）。没有时公式退回文字写法（`a/b`、`√x`），不影响生成
-- `--render` 需要 LibreOffice 和 pdftoppm（ZCode 自带）
+- 分式、根号这类展示公式渲染成图片，需要带 matplotlib 的 Python（本机的 Python 通常就带）。没有时公式退回文字写法（`a/b`、`√x`），不影响生成
+- `--render` 需要 LibreOffice 和 pdftoppm（本机已安装即可）
 
 ## 测试
 

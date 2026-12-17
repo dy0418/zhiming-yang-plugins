@@ -2,7 +2,7 @@
   "name": "precision-translator",
   "version": "0.1.0",
   "private": true,
-  "description": "精准翻译 ZCode 插件的开发与测试脚本",
+  "description": "精准翻译插件的开发与测试脚本",
   "scripts": {
     "test": "node --test \"test/*.test.mjs\"",
     "mutation": "node tools/mutation-check.mjs"

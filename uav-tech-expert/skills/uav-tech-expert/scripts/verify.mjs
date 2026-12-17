@@ -20,7 +20,7 @@ import { checkFlkAnchors, checkOpenstd, checkPage, checkRelease, decodeBody, doc
 const DATA = join(dirname(fileURLToPath(import.meta.url)), "..", "data");
 const SOURCES = readJson(join(DATA, "sources.json"));
 // UA 如实标明身份。注意 UA 里不能出现 verification 这个词：有的站点对含该词的请求一律拒绝。
-const UA = "Mozilla/5.0 (compatible; uav-tech-expert/0.1; +ZCode plugin source check)";
+const UA = "Mozilla/5.0 (compatible; uav-tech-expert/0.1; +Cursor plugin source check)";
 const USAGE = [
   "用法：",
   "  node verify.mjs [--only <来源 id,来源 id,…>] [--gap <请求间隔毫秒>] [--out <报告.md>] [--offline] [--root <工作区>]",

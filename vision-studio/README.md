@@ -1,6 +1,6 @@
 # 视觉识别工作台（vision-studio）
 
-ZCode 插件：在本机做目标物识别、文字识别（OCR）和人脸识别，用自己标注的数据训练自定义目标检测模型，并导出到端侧设备。全程本地运行，不需要 API Key，图片不上传。
+Cursor 插件：在本机做目标物识别、文字识别（OCR）和人脸识别，用自己标注的数据训练自定义目标检测模型，并导出到端侧设备。全程本地运行，不需要 API Key，图片不上传。
 
 ## 能做什么
 
@@ -14,7 +14,7 @@ ZCode 插件：在本机做目标物识别、文字识别（OCR）和人脸识�
 
 安装后对话里说「识别一下这张图里有什么」之类的请求即可。插件第一次运行时需要装环境（约 1 GB 依赖，装在插件自己的数据目录里，不动系统 Python），Agent 会先说明再安装。有 NVIDIA 显卡并且要训练模型时，让它用 GPU 版（约 3 GB）。
 
-需要 Python 3.11 或更新版本。没有的话插件会自动用 ZCode 自带的 Python。
+需要 Python 3.11 或更新版本。没有的话插件会自动用本机的 Python。
 
 ## 配置
 
@@ -53,7 +53,7 @@ ZCode 插件：在本机做目标物识别、文字识别（OCR）和人脸识�
 
 ```text
 vision-studio/
-├── .zcode-plugin/plugin.json     清单与配置项
+├── .cursor-plugin/plugin.json     清单与配置项
 ├── .mcp.json                     MCP 服务声明（配置经环境变量注入）
 ├── requirements.txt              运行时依赖（Python）
 ├── mcp/

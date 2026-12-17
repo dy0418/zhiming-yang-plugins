@@ -1,6 +1,6 @@
 # 具身智能全链路技术专家（embodied-ai-expert）
 
-ZCode 插件：以具身智能系统工程师的判断力，回答概念问题、做技术方案、选产品、设计评测、排查故障、算账。覆盖全链路、全流程、全产品，每个环节都落成文件。
+Cursor 插件：以具身智能系统工程师的判断力，回答概念问题、做技术方案、选产品、设计评测、排查故障、算账。覆盖全链路、全流程、全产品，每个环节都落成文件。
 
 ## 能做什么
 
@@ -40,7 +40,7 @@ embodied-ai/
 
 ```text
 embodied-ai-expert/
-├── .zcode-plugin/plugin.json
+├── .cursor-plugin/plugin.json
 ├── README.md
 ├── test/smoke.mjs                     自测，不联网
 └── skills/embodied-ai-expert/

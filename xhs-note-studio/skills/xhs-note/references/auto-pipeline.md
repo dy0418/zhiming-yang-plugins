@@ -27,10 +27,10 @@ const login = await lib.loginState(tab);           // { loggedIn, url, account }
 3. 字体。手写体和展示体要先装一次可选字体：
 
 ```bash
-zcode-python "<本技能目录>/scripts/fonts.py" list
+python3 "<本技能目录>/scripts/fonts.py" list
 ```
 
-`missing` 不为空就跑 `zcode-python "<本技能目录>/scripts/fonts.py" install`（约 50 MB，一两分钟，只做一次）。装不上也能继续：用到 `memo`、`paper`、`poster` 风格时会退到系统楷体，手写感弱一些，交付时说一句。
+`missing` 不为空就跑 `python3 "<本技能目录>/scripts/fonts.py" install`（约 50 MB，一两分钟，只做一次）。装不上也能继续：用到 `memo`、`paper`、`poster` 风格时会退到系统楷体，手写感弱一些，交付时说一句。
 
 ## 1 选题
 
@@ -95,7 +95,7 @@ node "<本技能目录>/scripts/lint.mjs" "<笔记目录>/deck.json"
 然后渲染：
 
 ```bash
-zcode-python "<本技能目录>/scripts/render.py" "<笔记目录>/deck.json"
+python3 "<本技能目录>/scripts/render.py" "<笔记目录>/deck.json"
 ```
 
 渲染后 `report.json` 的 `warnings` 清零、`suggestions` 里的「孤字行」处理掉，再逐张看图，按主文档「看图质检」的清单走，重点看：

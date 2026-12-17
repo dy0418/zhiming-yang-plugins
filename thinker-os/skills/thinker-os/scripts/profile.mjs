@@ -47,7 +47,7 @@ if (process.argv[2] && NETWORK_COMMANDS.has(process.argv[2]) && !process.env.THI
 }
 
 // UA 里如实写明来意。美国证监会的档案站要求写明联系人，需要查它时设环境变量 THINKER_OS_UA="姓名 (邮箱)"。
-const UA = process.env.THINKER_OS_UA || "thinker-os/0.1 (ZCode plugin; checks quotes against its public source)";
+const UA = process.env.THINKER_OS_UA || "thinker-os/0.1 (Cursor plugin; checks quotes against its public source)";
 const BUILTIN_DIR = fileURLToPath(new URL("../references/builtin-profiles/", import.meta.url));
 const CACHE_DIR = process.env.THINKER_OS_CACHE_DIR || join(tmpdir(), "thinker-os-cache");
 const CACHE_TTL = 30 * 86400000;

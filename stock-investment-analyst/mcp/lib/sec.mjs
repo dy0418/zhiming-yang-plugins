@@ -13,7 +13,7 @@ export function secHeaders(contact) {
   const text = String(contact ?? "").trim();
   if (!text) throw new ToolError("美股财务数据取自 SEC 的公开接口，SEC 要求请求方声明联系方式。请先在插件设置里填写「SEC 联系方式」（你的邮箱），再分析美股的基本面；美股的行情与价格历史不受影响");
   if (/www\.|:\/\//.test(text)) throw new ToolError("SEC 联系方式请填邮箱而不是网址，带网址的请求头会被 SEC 拒绝");
-  return { "User-Agent": `stock-investment-analyst (ZCode plugin; contact: ${text})`, Accept: "application/json" };
+  return { "User-Agent": `stock-investment-analyst (Cursor plugin; contact: ${text})`, Accept: "application/json" };
 }
 
 /** 代码到 CIK 的映射。代码表有将近一千 KB，按天缓存。 */

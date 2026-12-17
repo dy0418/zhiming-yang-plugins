@@ -10,7 +10,7 @@ import { createTools } from "./tools.mjs";
 export function createRuntime({ env = process.env, fetchImpl, workspace = projectDir(env) } = {}) {
   const http = createHttp(fetchImpl ? { fetchImpl } : {});
   const providers = buildProviders({ env, http });
-  // 音色库放在插件数据目录；宿主没有注入时退到工作区的 .zcode/ 下（随项目走）。
+  // 音色库放在插件数据目录；宿主没有注入时写在工作区里，随项目走。
   const dataDir =
     cleanEnv(env.ROLE_TTS_DATA_DIR) ?? cleanEnv(env.CLAUDE_PLUGIN_DATA) ?? join(workspace, ".zcode", "role-voice-tts");
   const registry = createRegistry(join(dataDir, "voices.json"));

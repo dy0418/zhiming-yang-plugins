@@ -51,23 +51,13 @@
 
 将单个插件目录（含 `.cursor-plugin/plugin.json`）复制到 `~/.cursor/plugins/local/<插件名>/`，执行 **Developer: Reload Window**，在 Customize 中查看。
 
-## 迁移说明（与 ZCode 的差异）
+## 路径与配置
 
-| 项目 | 本市场（Cursor） |
-|------|------------------|
+| 项目 | 约定 |
+|------|------|
 | MCP 插件根路径 | `${CURSOR_PLUGIN_ROOT}` |
-| 工作区目录 | `${workspaceFolder}`（原 `${CLAUDE_PROJECT_DIR}`） |
-| 插件持久化数据 | `${CURSOR_PLUGIN_ROOT}/.plugin-data`（原 `${CLAUDE_PLUGIN_DATA}`） |
-| 用户配置 | 清单中的 `variables` + `${VAR}`（原 `userConfig` / `${user_config.*}`） |
+| 工作区目录 | `${workspaceFolder}` |
+| 插件持久化数据 | `${CURSOR_PLUGIN_ROOT}/.plugin-data` |
+| 用户配置 | 清单中的 `variables` + `${VAR}` |
 
 带 MCP 的插件安装后，请在 **Plugins → Configure** 中填写密钥与通道配置（如 `industry-briefing`、`role-voice-tts`、`stock-investment-analyst` 等）。
-
-## 重新执行迁移脚本
-
-若又从 ZCode 源目录覆盖了本目录的副本，可在市场根目录执行：
-
-```bash
-node scripts/migrate-to-cursor.mjs
-```
-
-（脚本会删除根目录 `marketplace.json` 与各包下的 `.zcode-plugin/`，仅适用于**本 Cursor 市场目录**，不要对 `D:\workspace\imooc_agent\plugins` 运行。）

@@ -1,6 +1,6 @@
 # 王者荣耀全领域专家（hok-expert）
 
-ZCode 插件：把「我该怎么玩/怎么赢/怎么变强」变成可执行的判断，数值一律从官方接口现取，不凭记忆报。
+Cursor 插件：把「我该怎么玩/怎么赢/怎么变强」变成可执行的判断，数值一律从官方接口现取，不凭记忆报。
 
 ## 能做什么
 
@@ -28,7 +28,7 @@ ZCode 插件：把「我该怎么玩/怎么赢/怎么变强」变成可执行的
 
 ```text
 hok-expert/
-├── .zcode-plugin/plugin.json
+├── .cursor-plugin/plugin.json
 ├── README.md
 └── skills/hok-expert/
     ├── SKILL.md                    八条流程 + 三条铁律 + 交付规则
@@ -61,7 +61,7 @@ hok-expert/
 
 ## 数据与安全说明
 
-- **网络访问**：`hok-data.mjs` 只访问 pvp.qq.com 与 apps.game.qq.com 的官网公开数据接口，发送内容仅限英雄名、装备名、关键词与频道参数，不发送用户信息；联网检索由 ZCode 内置工具完成，检索词不含用户昵称、账号、战绩 ID。Word 生成脚本完全离线。
+- **网络访问**：`hok-data.mjs` 只访问 pvp.qq.com 与 apps.game.qq.com 的官网公开数据接口，发送内容仅限英雄名、装备名、关键词与频道参数，不发送用户信息；联网检索由 Cursor 内置工具完成，检索词不含用户昵称、账号、战绩 ID。Word 生成脚本完全离线。
 - **依赖**：只需要 Node.js 18 及以上，没有第三方包。
 - **执行的命令**：通过 Node.js 运行上面两个脚本。没有钩子，没有 MCP 服务，没有后台进程。
 - **写入的文件**：工作区 `hok-reports/` 下的 Markdown 与 Word；本机临时目录 `hok-expert-cache/` 缓存官方公开数据（七天有效，可随时删除）。

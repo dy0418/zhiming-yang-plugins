@@ -21,7 +21,7 @@ const STANDARDS = readJson(join(DATA, "standards.json"));
 const BUILT_IN_BASELINE = readJsonOr(join(DATA, "standards-known.json"), { groups: {} });
 // 请求头如实标明身份。注意 UA 里不能出现 verification 这个词：优必选官网对含该词的请求一律返回 404（2026-12-13 用对照实验确认），
 // 换成 source check 就正常。改这串字符前先确认各厂商站点仍能访问。
-const UA = "Mozilla/5.0 (compatible; embodied-ai-expert/0.1; +ZCode plugin source check)";
+const UA = "Mozilla/5.0 (compatible; embodied-ai-expert/0.1; +Cursor plugin source check)";
 const USAGE = [
   "用法：",
   "  node verify.mjs [--only <来源 id,来源 id,…>] [--gap <请求间隔毫秒>] [--out <报告.md>] [--offline] [--refresh-baseline] [--root <工作区>]",

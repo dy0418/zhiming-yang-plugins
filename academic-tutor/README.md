@@ -1,6 +1,6 @@
 # 学业辅导专家（academic-tutor）
 
-ZCode 插件：给学生和家长做学科答疑、错题归因、学习计划和升学路径参考，产物是可以拿走的文件。
+Cursor 插件：给学生和家长做学科答疑、错题归因、学习计划和升学路径参考，产物是可以拿走的文件。
 
 ## 能做什么
 
@@ -22,7 +22,7 @@ ZCode 插件：给学生和家长做学科答疑、错题归因、学习计划�
 
 ```text
 academic-tutor/
-├── .zcode-plugin/plugin.json
+├── .cursor-plugin/plugin.json
 ├── README.md
 ├── test/scripts.test.mjs            脚本的回归测试
 └── skills/academic-tutor/
@@ -59,7 +59,7 @@ academic-tutor/
 
 ## 数据与安全说明
 
-- **网络访问**：三个脚本完全离线。升学政策靠 ZCode 的内置检索工具查，检索词里不放学生的可识别信息。
+- **网络访问**：三个脚本完全离线。升学政策靠 Cursor 的内置检索工具查，检索词里不放学生的可识别信息。
 - **依赖**：只需要 Node.js 18 及以上，没有第三方包。
 - **执行的命令**：通过 Node.js 运行上面三个脚本。没有钩子，没有 MCP 服务，没有后台进程。
 - **写入的文件**：工作区 `study-tutor/` 下的 Markdown、`.ics`，以及按学生代号分目录的 `errors.json`、`scores.json`、`profile.md`。

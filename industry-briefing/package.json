@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Industry briefing MCP server for ZCode: writes nothing, pushes briefings to DingTalk, Feishu, WeCom and WeChat relays.",
+  "description": "Industry briefing MCP server for Cursor: writes nothing, pushes briefings to DingTalk, Feishu, WeCom and WeChat relays.",
   "engines": {
     "node": ">=20"
   },

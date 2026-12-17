@@ -23,7 +23,7 @@ Pictures are drawn by the `generate_image` tool of the image-generation plugin a
 ## Layout
 
 ```text
-.zcode-plugin/plugin.json
+.cursor-plugin/plugin.json
 skills/ootd-studio/
   SKILL.md                 workflow
   references/              compliance sources, appeal within the rules, shots and prompts, review checklist and appeal score, topics, copy, publishing, persona, CLI manual, verification record

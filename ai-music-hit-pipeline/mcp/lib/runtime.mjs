@@ -15,7 +15,7 @@ export function pollInterval(env) {
 export function createRuntime({ env = process.env, fetchImpl, workspace = projectDir(env) } = {}) {
   const http = createHttp(fetchImpl ? { fetchImpl } : {});
   const providers = buildProviders({ env, http });
-  // 任务登记放在插件数据目录；宿主没有注入时退到工作区的 .zcode/ 下（随项目走）。
+  // 任务登记放在插件数据目录；宿主没有注入时写在工作区里，随项目走。
   const dataDir =
     cleanEnv(env.AI_MUSIC_DATA_DIR) ?? cleanEnv(env.CLAUDE_PLUGIN_DATA) ?? join(workspace, ".zcode", "ai-music-hit-pipeline");
   const tools = createTools({ providers, workspace, dataDir, pollIntervalMs: pollInterval(env) });

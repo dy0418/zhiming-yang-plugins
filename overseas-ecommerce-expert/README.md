@@ -1,6 +1,6 @@
 # 海外电商全链路专家（overseas-ecommerce-expert）
 
-ZCode 插件：为跨境电商卖家、工厂和出海品牌做从选品到规模化的全流程顾问，把经营问题变成算得清账、落得了地的决策，并落成可以拿去决策和汇报的文件。
+Cursor 插件：为跨境电商卖家、工厂和出海品牌做从选品到规模化的全流程顾问，把经营问题变成算得清账、落得了地的决策，并落成可以拿去决策和汇报的文件。
 
 ## 能做什么
 
@@ -29,7 +29,7 @@ Excel 由四个计算脚本直接生成，只依赖 Node.js，黄色单元格是
 
 ```text
 overseas-ecommerce-expert/
-├── .zcode-plugin/plugin.json
+├── .cursor-plugin/plugin.json
 ├── README.md
 ├── test/
 │   └── smoke.mjs                    冒烟测试：语法、示例运行、XML 合法性、公式重算比对

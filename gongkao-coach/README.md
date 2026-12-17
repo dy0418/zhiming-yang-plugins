@@ -1,6 +1,6 @@
 # 公考上岸专家（gongkao-coach）
 
-ZCode 插件：把公务员考试备考的全流程接过来——行测诊断与速解、申论批改、面试模拟、备考规划、错题本，报告落成可以拿走的 Markdown 和 Word 文件。
+Cursor 插件：把公务员考试备考的全流程接过来——行测诊断与速解、申论批改、面试模拟、备考规划、错题本，报告落成可以拿走的 Markdown 和 Word 文件。
 
 ## 能做什么
 
@@ -23,7 +23,7 @@ ZCode 插件：把公务员考试备考的全流程接过来——行测诊断�
 
 ```text
 gongkao-coach/
-├── .zcode-plugin/plugin.json
+├── .cursor-plugin/plugin.json
 ├── README.md
 ├── package.json                 npm test 跑自测
 ├── test/                        自测
@@ -69,7 +69,7 @@ npm test
 
 ## 数据与安全说明
 
-- **网络访问**：脚本完全离线。联网查考试信息由 ZCode 的内置工具完成，检索词里不包含考生的个人信息。
+- **网络访问**：脚本完全离线。联网查考试信息由 Cursor 的内置工具完成，检索词里不包含考生的个人信息。
 - **依赖**：只需要 Node.js 18 及以上，没有第三方包。
 - **执行的命令**：通过 Node.js 运行上面五个脚本。没有钩子，没有 MCP 服务，没有后台进程。
 - **写入的文件**：工作区 `gongkao-study/` 下的 Markdown、Word、错题本和面试记录。

@@ -1,5 +1,5 @@
 // xhs-publish.mjs — 小红书创作服务平台的发布步骤。
-// 这些函数在 ZCode 的浏览器控制环境里运行：先按 control-browser 技能完成初始化，再用
+// 这些函数在 Cursor 的浏览器里运行：先按 control-browser 技能完成初始化，再用
 //   const lib = await import(pathToFileURL(join(技能目录, 'scripts', 'xhs-publish.mjs')).href);
 // 导入本文件。每一步成功时返回结果对象，失败时抛出带中文说明的错误；只有“没找到匹配话题”这类
 // 可以继续的情况才写进结果的 failed 里。模块被导入时不执行任何操作。

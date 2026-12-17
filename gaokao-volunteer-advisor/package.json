@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Gaokao application advisor skill for ZCode: rank conversion, admission probability and portfolio simulation, multi-criteria decision, plan sheet and report deck.",
+  "description": "Gaokao application advisor skill for Cursor: rank conversion, admission probability and portfolio simulation, multi-criteria decision, plan sheet and report deck.",
   "engines": {
     "node": ">=20"
   },

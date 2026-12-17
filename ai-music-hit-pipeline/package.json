@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "AI music hit pipeline for ZCode: lyric checks, provider prompts, song generation (Mureka, Google Lyria, ElevenLabs), clips, release kit and metrics.",
+  "description": "AI music hit pipeline for Cursor: lyric checks, provider prompts, song generation (Mureka, Google Lyria, ElevenLabs), clips, release kit and metrics.",
   "engines": {
     "node": ">=20"
   },

@@ -1,6 +1,6 @@
 # 精准翻译（precision-translator）
 
-ZCode 插件：把文档、界面文案、代码说明、字幕、网页、多语言资源文件译成另一种语言。译文读起来像目标语的母语者写的，同时代码、占位符、标签、链接一个字符都不会被改动——后者不靠自觉，靠脚本核对。
+Cursor 插件：把文档、界面文案、代码说明、字幕、网页、多语言资源文件译成另一种语言。译文读起来像目标语的母语者写的，同时代码、占位符、标签、链接一个字符都不会被改动——后者不靠自觉，靠脚本核对。
 
 ## 能做什么
 
@@ -15,7 +15,7 @@ ZCode 插件：把文档、界面文案、代码说明、字幕、网页、多�
 
 ```text
 precision-translator/
-├── .zcode-plugin/plugin.json       清单
+├── .cursor-plugin/plugin.json       清单
 ├── skills/precision-translator/
 │   ├── SKILL.md                    工作流程与规则
 │   ├── references/                 翻译方法与脚本用法（9 份）

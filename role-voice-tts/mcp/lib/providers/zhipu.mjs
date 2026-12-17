@@ -92,7 +92,7 @@ export function createZhipu({ env, http }) {
     if (typeof fileId !== "string" || !fileId) throw failure("上传参考音频", httpFailure(uploaded), CODE_TEXT);
 
     // voice_name 在账号内必须唯一：角色名的 ASCII 片段 + 时间后缀，撞不上已有的音色。
-    const voiceName = `zcode-${asciiLabel(name, 16, "voice")}-${Date.now().toString(36)}`;
+    const voiceName = `tts-${asciiLabel(name, 16, "voice")}-${Date.now().toString(36)}`;
     const body = {
       model: "glm-tts-clone",
       voice_name: voiceName,

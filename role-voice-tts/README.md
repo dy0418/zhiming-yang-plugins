@@ -1,6 +1,6 @@
 # 角色配音（role-voice-tts）
 
-ZCode 插件：用指定角色的原声把文字合成成语音。给一段参考音频就能克隆出音色并登记成角色名，之后说「用某某的声音念这段」即可。接入智谱 GLM-TTS、MiniMax 和 Fish Audio 三家服务商。
+Cursor 插件：用指定角色的原声把文字合成成语音。给一段参考音频就能克隆出音色并登记成角色名，之后说「用某某的声音念这段」即可。接入智谱 GLM-TTS、MiniMax 和 Fish Audio 三家服务商。
 
 ## 能做什么
 
@@ -40,7 +40,7 @@ ZCode 插件：用指定角色的原声把文字合成成语音。给一段参�
 
 ```text
 role-voice-tts/
-├── .zcode-plugin/plugin.json     清单与配置项
+├── .cursor-plugin/plugin.json     清单与配置项
 ├── .mcp.json                     MCP 服务声明（密钥经环境变量注入）
 ├── mcp/
 │   ├── server.mjs                stdio MCP 服务，零依赖，Node 20 及以上

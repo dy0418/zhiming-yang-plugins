@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Full-pipeline ZCode plugin for Chinese mini games on WeChat, Douyin and Alipay: staged skill, verified platform facts, a multi-platform game scaffold, pre-submission check and UA/DAU models.",
+  "description": "Full-pipeline Cursor plugin for Chinese mini games on WeChat, Douyin and Alipay: staged skill, verified platform facts, a multi-platform game scaffold, pre-submission check and UA/DAU models.",
   "engines": {
     "node": ">=20"
   },

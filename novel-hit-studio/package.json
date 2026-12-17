@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "AI web-novel hit pipeline plugin for ZCode: staged workflow with file-based state, outline and chapter health checks, story bible and update schedule.",
+  "description": "AI web-novel hit pipeline plugin for Cursor: staged workflow with file-based state, outline and chapter health checks, story bible and update schedule.",
   "engines": {
     "node": ">=18"
   },

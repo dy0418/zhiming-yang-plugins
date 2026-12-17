@@ -1,6 +1,6 @@
 # 私教与饮食专家顾问（fitness-nutrition-coach）
 
-ZCode 插件：把私教和饮食专家合成一个人来用。按目标定制训练计划和饮食计划，居家、健身房、出差三种场景都能排，每周按打卡数据复盘并调整。评估、训练计划、饮食计划、周复盘都落成可以拿走的 Markdown 和 Word 文件。
+Cursor 插件：把私教和饮食专家合成一个人来用。按目标定制训练计划和饮食计划，居家、健身房、出差三种场景都能排，每周按打卡数据复盘并调整。评估、训练计划、饮食计划、周复盘都落成可以拿走的 Markdown 和 Word 文件。
 
 ## 能做什么
 
@@ -24,7 +24,7 @@ ZCode 插件：把私教和饮食专家合成一个人来用。按目标定制�
 
 ```text
 fitness-nutrition-coach/
-├── .zcode-plugin/plugin.json
+├── .cursor-plugin/plugin.json
 ├── README.md
 ├── package.json                 npm test 跑自测
 ├── test/                        自测

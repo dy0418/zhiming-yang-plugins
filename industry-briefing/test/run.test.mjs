@@ -277,7 +277,7 @@ test("没有配置通道时：list_channels 给出指引，send_briefing 说明�
   assert.equal(mock.state.calls.length, before, "没有产生任何请求");
 });
 
-test("宿主没有替换 .mcp.json 里的模板变量时安全降级；去重记录退到工作区的 .zcode/ 下", async () => {
+test("宿主没有替换 .mcp.json 里的模板变量时安全降级；去重记录退到工作区的插件数据目录", async () => {
   const seen = [];
   const fetchImpl = async (url) => {
     seen.push(String(url));

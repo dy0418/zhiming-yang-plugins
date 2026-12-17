@@ -130,8 +130,8 @@ export function createPyEnv({ env = process.env, dataDir, pluginRoot, platform =
     const external = cleanEnv(env.VISION_PYTHON);
     if (external) list.push({ value: external, pre: [], source: "配置里指定的 Python", required: true });
     const home = env.USERPROFILE || env.HOME || homedir();
-    list.push({ value: join(home, ".zcode", "preinstalled-tools", "production", "bin", platform === "win32" ? "zcode-python.exe" : "zcode-python"), pre: [], source: "ZCode 自带的 Python" });
-    list.push({ value: "zcode-python", pre: [], source: "ZCode 自带的 Python" });
+    list.push({ value: join(home, ".zcode", "preinstalled-tools", "production", "bin", platform === "win32" ? "zcode-python.exe" : "zcode-python"), pre: [], source: "预装的 Python" });
+    list.push({ value: "zcode-python", pre: [], source: "预装的 Python" });
     const system = which("python");
     // Windows 应用商店的 python.exe 只是个占位程序，真正运行会报错或弹出商店。
     if (system && !/WindowsApps/i.test(system)) list.push({ value: system, pre: [], source: "系统里的 Python" });

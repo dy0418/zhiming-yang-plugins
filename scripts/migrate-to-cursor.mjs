@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * One-shot migration: ZCode plugin layout → Cursor plugin marketplace layout.
+ * One-shot migration from the legacy plugin layout to the Cursor plugin marketplace layout.
  * Run from marketplace root after copying from imooc_agent/plugins.
  */
 import {
@@ -150,7 +150,7 @@ const cursorMarketplace = {
   name: marketplace.name,
   owner: { name: "Jimmy", email: "dy0418@gitee.com" },
   metadata: {
-    description: marketplace.description || "zhiming.yang 的 Cursor 插件市场（由 ZCode 市场迁移）",
+    description: marketplace.description || "zhiming.yang 的 Cursor 插件市场",
     version: "1.0.0",
   },
   plugins: [],

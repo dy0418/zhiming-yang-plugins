@@ -1,6 +1,6 @@
 # Regenerates the binary fixtures in test/fixtures with Pillow (libjpeg). Run once when a
 # fixture has to change; the test suite itself never needs Pillow.
-#   zcode-python.exe test/tools/make-fixtures.py
+#   python3 test/tools/make-fixtures.py
 import json
 import os
 

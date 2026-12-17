@@ -23,7 +23,7 @@
 ## 目录
 
 ```text
-.zcode-plugin/plugin.json
+.cursor-plugin/plugin.json
 skills/ootd-studio/
   SKILL.md                 流程编排
   references/              合规依据、吸引力、镜头与提示词、目检十项与吸睛度、选题、文案、发布、人设、命令手册、验证记录

@@ -1,6 +1,6 @@
 # 全能健身教练（universal-fitness-coach）
 
-ZCode 插件：面向全人群、全领域的健身计划与跟踪。从第一次锻炼的上班族到备赛的跑者，从孕期到高龄，从减脂到马拉松，都能出一份做得到的训练计划，并跟着记录、复盘、调整。
+Cursor 插件：面向全人群、全领域的健身计划与跟踪。从第一次锻炼的上班族到备赛的跑者，从孕期到高龄，从减脂到马拉松，都能出一份做得到的训练计划，并跟着记录、复盘、调整。
 
 ## 能做什么
 
@@ -29,7 +29,7 @@ ZCode 插件：面向全人群、全领域的健身计划与跟踪。从第一�
 
 ```text
 universal-fitness-coach/
-├── .zcode-plugin/plugin.json
+├── .cursor-plugin/plugin.json
 ├── README.md
 └── skills/universal-fitness-coach/
     ├── SKILL.md                  筛查、判断产物、建档、出计划、记录、复盘、自检
@@ -55,7 +55,7 @@ universal-fitness-coach/
 
 ## 数据与安全说明
 
-- **网络访问**：脚本完全不联网。联网检索和核对由 ZCode 的内置工具完成。
+- **网络访问**：脚本完全不联网。联网检索和核对由 Cursor 的内置工具完成。
 - **依赖**：只需要 Node.js 18 及以上，没有第三方包。
 - **执行的命令**：通过 Node.js 运行 `fitness.mjs`。没有钩子，没有 MCP 服务，没有后台进程。
 - **写入的文件**：只写工作区 `fitness/` 目录下的档案数据、周报和看板。工作区按 `--root`、`CLAUDE_PROJECT_DIR`、当前目录的顺序确定。

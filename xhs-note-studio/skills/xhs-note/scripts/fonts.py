@@ -3,8 +3,8 @@
 """xhs-note 可选字体：下载、检查、生成 @font-face。
 
 用法：
-  zcode-python fonts.py list [--dir 目录]
-  zcode-python fonts.py install [--dir 目录] [--only wenkai,xiaolai,smiley]
+  python3 fonts.py list [--dir 目录]
+  python3 fonts.py install [--dir 目录] [--only wenkai,xiaolai,smiley]
 
 只依赖 Python 3.8+ 标准库。三款字体都是 SIL Open Font License 1.1，可以随作品商用：
 字体文件不放进插件，第一次用 install 下载到 工作区/xhs-notes/_fonts/（或 --dir 指定的目录）。
@@ -38,7 +38,7 @@ FONTS = [
      "min_bytes": 1_000_000, "license": "OFL-1.1", "source": "https://github.com/atelier-anchor/smiley-sans"},
 ]
 MANIFEST = "fonts.json"
-UA = "xhs-note-studio/0.3 (ZCode plugin; downloads open-licensed fonts for rendering)"
+UA = "xhs-note-studio/0.3 (Cursor plugin; downloads open-licensed fonts for rendering)"
 
 
 def default_dir():

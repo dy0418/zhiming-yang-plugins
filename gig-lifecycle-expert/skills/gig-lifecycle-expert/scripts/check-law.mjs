@@ -22,7 +22,7 @@ import { fileURLToPath } from "node:url";
 import { inflateRawSync } from "node:zlib";
 
 const BASE = "https://flk.npc.gov.cn";
-const UA = "gig-lifecycle-expert/0.1.0 (ZCode plugin; low-volume statute check)";
+const UA = "gig-lifecycle-expert/0.1.0 (Cursor plugin; low-volume statute check)";
 const CACHE_DIR = join(tmpdir(), "gig-lifecycle-cache");
 const CACHE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 // 两次请求之间的最小间隔。环境变量只能把它调得更慢，不能调得更快。

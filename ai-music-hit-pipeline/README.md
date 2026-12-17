@@ -1,6 +1,6 @@
 # AI 音乐爆款全链路（ai-music-hit-pipeline）
 
-ZCode 插件：从一个想法到一首能发的歌。立项选题、写歌词并体检、生成风格提示词、调用 Mureka、Google Lyria 3.5 或 ElevenLabs 生成歌曲、审听评分卡、短视频切片和歌词字幕、发布包、数据复盘，八个阶段每一步都落成工作区 `ai-music/<项目>/` 下的文件，可以整条链跑、只跑一段，或者断点续跑。
+Cursor 插件：从一个想法到一首能发的歌。立项选题、写歌词并体检、生成风格提示词、调用 Mureka、Google Lyria 3.5 或 ElevenLabs 生成歌曲、审听评分卡、短视频切片和歌词字幕、发布包、数据复盘，八个阶段每一步都落成工作区 `ai-music/<项目>/` 下的文件，可以整条链跑、只跑一段，或者断点续跑。
 
 ## 能做什么
 
@@ -40,7 +40,7 @@ ZCode 插件：从一个想法到一首能发的歌。立项选题、写歌词�
 
 ```text
 ai-music-hit-pipeline/
-├── .zcode-plugin/plugin.json     清单与配置项
+├── .cursor-plugin/plugin.json     清单与配置项
 ├── .mcp.json                     MCP 服务声明（密钥经环境变量注入）
 ├── mcp/
 │   ├── server.mjs                stdio MCP 服务，零依赖，Node 20 及以上

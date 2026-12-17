@@ -1,6 +1,6 @@
 # 全球育儿专家（global-parenting-expert）
 
-ZCode 插件：从备孕到子女成年，各年龄段、各领域的育儿咨询、分龄建议、系统教程和养育决策支持，依据权威指南和循证研究，落成可以拿走的文件。
+Cursor 插件：从备孕到子女成年，各年龄段、各领域的育儿咨询、分龄建议、系统教程和养育决策支持，依据权威指南和循证研究，落成可以拿走的文件。
 
 ## 能做什么
 
@@ -25,7 +25,7 @@ ZCode 插件：从备孕到子女成年，各年龄段、各领域的育儿咨�
 
 ```text
 global-parenting-expert/
-├── .zcode-plugin/plugin.json
+├── .cursor-plugin/plugin.json
 ├── README.md
 └── skills/global-parenting-expert/
     ├── SKILL.md                  分诊、问诊、评估、成稿、自检
@@ -57,7 +57,7 @@ global-parenting-expert/
 
 ## 数据与安全说明
 
-- **网络访问**：五个脚本里只有 `refresh-who-lms.mjs` 联网，且只访问世界卫生组织的官网下载公开的生长标准表。其余脚本完全离线。联网检索由 ZCode 的内置工具完成。
+- **网络访问**：五个脚本里只有 `refresh-who-lms.mjs` 联网，且只访问世界卫生组织的官网下载公开的生长标准表。其余脚本完全离线。联网检索由 Cursor 的内置工具完成。
 - **依赖**：只需要 Node.js 18 及以上，没有第三方包。
 - **执行的命令**：通过 Node.js 运行上面几个脚本。没有钩子，没有 MCP 服务，没有后台进程。
 - **写入的文件**：工作区 `parenting/` 下的 Markdown、Word 和决策矩阵的输入文件。脚本本身只往命令行指定的路径写。

@@ -225,7 +225,7 @@ for (const item of CASES) {
 const soffice = SOFFICE_CANDIDATES.find((path) => existsSync(path));
 for (const { output } of CASES) {
   check(`公式重算：${output}`, () => {
-    if (!soffice) return skip("找不到 LibreOffice（可用环境变量 ZCODE_SOFFICE 指定），跳过");
+    if (!soffice) return skip("找不到 LibreOffice，跳过");
     // LibreOffice 转换时默认沿用文件里的缓存值，直接比对等于没做；去掉缓存值，它才不得不从头计算
     // 去掉缓存值的副本和转换结果要放在不同目录，否则 LibreOffice 会试图覆盖它正在读的文件
     const original = join(WORK, output);

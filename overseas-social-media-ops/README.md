@@ -1,6 +1,6 @@
 # 海外自媒体全链路运营专家（overseas-social-media-ops）
 
-ZCode 插件：把一个想出海的账号或品牌，做成一套照着就能执行的运营方案，每个环节都落成文件。
+Cursor 插件：把一个想出海的账号或品牌，做成一套照着就能执行的运营方案，每个环节都落成文件。
 
 ## 能做什么
 
@@ -36,7 +36,7 @@ overseas-social-ops/<项目>/
 
 ```text
 overseas-social-media-ops/
-├── .zcode-plugin/plugin.json
+├── .cursor-plugin/plugin.json
 ├── README.md
 ├── test/smoke.mjs                     自测
 └── skills/overseas-social-media-ops/

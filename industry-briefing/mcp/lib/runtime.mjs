@@ -24,7 +24,7 @@ export function createRuntime({
 } = {}) {
   const http = createHttp(fetchImpl ? { fetchImpl, timeoutMs } : { timeoutMs });
   const channels = buildChannels(env);
-  // 防重复记录放在插件数据目录；宿主没有注入时退到工作区的 .zcode/ 下（随项目走）。
+  // 防重复记录放在插件数据目录；宿主没有注入时写在工作区里，随项目走。
   const dataDir =
     cleanEnv(env.BRIEF_DATA_DIR) ?? cleanEnv(env.CLAUDE_PLUGIN_DATA) ?? join(workspace, ".zcode", "industry-briefing");
   const sendlog = createSendLog(join(dataDir, "sent-log.json"));

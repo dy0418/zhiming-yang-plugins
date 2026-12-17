@@ -30,7 +30,7 @@
       "DEFAULT_CHANNELS": {
         "type": "string",
         "title": "默认推送通道",
-        "description": "说「发出去」而没指定通道时用哪几个通道，多个用竖线分隔，例如 dingtalk_group|feishu_user。通道名见 README，或让 ZCode 调用 list_channels 查看。不填时发到第一个可用的通道。"
+        "description": "说「发出去」而没指定通道时用哪几个通道，多个用竖线分隔，例如 dingtalk_group|feishu_user。通道名见 README，或让助手调用 list_channels 查看。不填时发到第一个可用的通道。"
       },
       "DINGTALK_WEBHOOK": {
         "type": "string",

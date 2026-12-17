@@ -284,7 +284,7 @@ function fromPdf(bytes, { file, pdftotext }) {
   const bin = findPdftotext(pdftotext);
   if (!bin) {
     throw new CliError(
-      "读取 PDF 需要 pdftotext（poppler）。装了 ZCode 自带工具时它通常在 ~/.zcode/preinstalled-tools 里；也可以用 --pdftotext 指定路径，或先另存为 txt 再导入。",
+      "读取 PDF 需要 pdftotext（poppler）。可以用 --pdftotext 指定路径，或先另存为 txt 再导入。",
     );
   }
   const run = spawnSync(bin, ["-enc", "UTF-8", file, "-"], { maxBuffer: 1 << 28, windowsHide: true });

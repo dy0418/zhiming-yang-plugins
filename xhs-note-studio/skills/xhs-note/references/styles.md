@@ -135,8 +135,8 @@
 | `smiley` | 得意黑 | `display` | 倾斜紧凑的标题体，大字报 | 约 2.6 MB |
 
 ```bash
-zcode-python "<本技能目录>/scripts/fonts.py" list                # 看装没装
-zcode-python "<本技能目录>/scripts/fonts.py" install             # 下载到 工作区/xhs-notes/_fonts/
+python3 "<本技能目录>/scripts/fonts.py" list                # 看装没装
+python3 "<本技能目录>/scripts/fonts.py" install             # 下载到 工作区/xhs-notes/_fonts/
 ```
 
 - 字体文件不放进插件，第一次用到时下载，约 50 MB。`--dir` 或环境变量 `XHS_NOTE_FONT_DIR` 可以换目录。

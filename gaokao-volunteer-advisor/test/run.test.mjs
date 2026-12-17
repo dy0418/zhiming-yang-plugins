@@ -576,7 +576,7 @@ function wellFormed(source, where) {
 
 /** 用独立工具再读一遍：Python 标准库逐个解析 XML 部件、校验 ZIP；装了 openpyxl 时再用它打开工作簿。 */
 function checkWithPython(file) {
-  if (!existsSync(PYTHON)) return "skipped: zcode-python not found";
+  if (!existsSync(PYTHON)) return "skipped: python not found";
   const code = [
     "import sys, zipfile, xml.etree.ElementTree as ET",
     "z = zipfile.ZipFile(sys.argv[1])",

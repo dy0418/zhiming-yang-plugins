@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Digital-human book-explainer account pipeline for ZCode: book import and breakdown, episode script, voice, host footage, subtitle and composition.",
+  "description": "Digital-human book-explainer account pipeline for Cursor: book import and breakdown, episode script, voice, host footage, subtitle and composition.",
   "engines": {
     "node": ">=20"
   },

@@ -1,6 +1,6 @@
 // 发布步骤库里纯函数的回归测试，外加一次“模块在普通 Node 里能导入”的检查。在插件目录下运行：
 //   node --test "test/*.test.mjs"
-// 真正点页面的步骤要在 ZCode 的浏览器控制环境里实测，见 references/publish.md。
+// 真正点页面的步骤要在 Cursor 的浏览器里实测，见 references/publish.md。
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";

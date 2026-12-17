@@ -1,4 +1,4 @@
-// 渲染检查：把课件或文档转成逐页图片，方便检查版式。走 LibreOffice（ZCode 自带的 zcode-soffice，或系统里的 soffice）加 pdftoppm。
+// 渲染检查：把课件或文档转成逐页图片，方便检查版式。走 LibreOffice（soffice）加 pdftoppm。
 // 找不到工具时返回原因，由调用方提示手工打开检查。
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, renameSync, rmSync } from "node:fs";
@@ -6,7 +6,7 @@ import { homedir, tmpdir } from "node:os";
 import { basename, delimiter, extname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-// 在 PATH（以及 ZCode 预装工具目录）里找一个可执行文件，返回绝对路径；找不到返回空串
+// 在 PATH（以及预装工具目录）里找一个可执行文件，返回绝对路径；找不到返回空串
 export function findTool(name) {
   const exts = process.platform === "win32" ? [".exe", ".cmd", ".bat", ""] : [""];
   const dirs = [...(process.env.PATH || "").split(delimiter), join(homedir(), ".zcode", "preinstalled-tools", "production", "bin")];
@@ -35,7 +35,7 @@ const pad2 = (n) => String(n).padStart(2, "0");
 export function render(file, { outDir, dpi = 96, timeout = 240000 } = {}) {
   const input = resolve(file);
   const tools = renderTools();
-  if (!tools.ok) return { dir: "", images: [], error: `找不到 ${tools.soffice ? "" : "LibreOffice（zcode-soffice / soffice）"}${!tools.soffice && !tools.pdftoppm ? "和" : ""}${tools.pdftoppm ? "" : "pdftoppm"}，无法自动渲染` };
+  if (!tools.ok) return { dir: "", images: [], error: `找不到 ${tools.soffice ? "" : "LibreOffice（soffice）"}${!tools.soffice && !tools.pdftoppm ? "和" : ""}${tools.pdftoppm ? "" : "pdftoppm"}，无法自动渲染` };
   if (!existsSync(input)) return { dir: "", images: [], error: `找不到文件：${input}` };
   const stem = basename(input, extname(input));
   const dir = resolve(outDir || join(input, "..", "render"));

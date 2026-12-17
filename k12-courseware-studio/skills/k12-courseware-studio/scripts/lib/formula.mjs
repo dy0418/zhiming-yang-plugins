@@ -11,7 +11,7 @@ export const BASE_PT = 100; // formula.py 的渲染字号；像素尺寸除以 D
 export const DPI = 300;
 const CJK = /[\u3400-\u9fff\uf900-\ufaff]/;
 
-// ZCode 自带的 zcode-python 优先（带 matplotlib），其次是系统里的 python3 / python
+// 优先找带 matplotlib 的 Python：环境变量、预装解释器，其次是系统里的 python3 / python
 export function findPython() {
   const exe = process.platform === "win32" ? ".exe" : "";
   const bundled = join(homedir(), ".zcode", "preinstalled-tools", "production", "bin", `zcode-python${exe}`);
@@ -41,7 +41,7 @@ export function createFormulas({ ink = "1B2430", warn = () => {} } = {}) {
       const todo = [...new Set(latexList.map((s) => String(s).trim()).filter((s) => s && !cache.has(s) && !CJK.test(s)))];
       if (!todo.length) return;
       if (!python) {
-        warn("没有找到带 matplotlib 的 Python（ZCode 自带的 Python 不可用或被关闭），展示公式改用文字近似写法");
+        warn("没有找到带 matplotlib 的 Python，展示公式改用文字近似写法");
         return;
       }
       const run = spawnSync(python, ["-I", join(here, "formula.py")], {

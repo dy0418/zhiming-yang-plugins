@@ -1,4 +1,4 @@
-// 字体工具（fonts.py）的测试。需要本机能跑 zcode-python，找不到就跳过。在插件目录下运行：
+// 字体工具（fonts.py）的测试。需要本机能跑 Python，找不到就跳过。在插件目录下运行：
 //   node --test "test/*.test.mjs"
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
@@ -9,7 +9,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const SCRIPTS = fileURLToPath(new URL("../skills/xhs-note/scripts/", import.meta.url));
-const PY = process.env.XHS_PYTHON || "zcode-python";
+const PY = process.env.XHS_PYTHON || "python3";
 const probe = spawnSync(PY, ["-c", "print(1)"], { encoding: "utf8" });
 const SKIP = probe.error ? "这台机器上找不到 " + PY + "（可以用环境变量 XHS_PYTHON 指定 Python）" : false;
 

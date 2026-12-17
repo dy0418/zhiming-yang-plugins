@@ -16,7 +16,7 @@ import { checkPage, checkRelease, decodeBody } from "./lib/verify-core.mjs";
 const DATA = join(dirname(fileURLToPath(import.meta.url)), "..", "data");
 const SOURCES = readJson(join(DATA, "sources.json"));
 // 请求头如实标明身份。改这串字符前先确认各站点仍能访问。
-const UA = "Mozilla/5.0 (compatible; agent-dev-expert/0.1; +ZCode plugin source check)";
+const UA = "Mozilla/5.0 (compatible; agent-dev-expert/0.1; +Cursor plugin source check)";
 const USAGE = [
   "用法：",
   "  node verify.mjs [--only <来源 id,来源 id,…>] [--gap <请求间隔毫秒>] [--out <报告.md>] [--offline] [--root <工作区>]",

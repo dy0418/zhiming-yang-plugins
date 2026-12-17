@@ -8,7 +8,7 @@
 - **每篇不重样**：按发布历史轮换体裁、风格、封面、内页骨架、结尾、开头写法和标题钩子，上一篇用过的这次不用。八个体裁（快讯拆解、问答体、备忘录体、便签清单、数据对比、观点体、教程体、手账体），十七套风格，封面十一种版式、内页十五种、结尾两种。
 - **像人写的**：成稿先过一道检查，给 AI 味、同质化、标题钩子、合规用词打分，不通过不渲染。规则来自九条写法（不写新闻导语、不用 emoji 当小标题、句子有长有短、该判断就判断）和一份对照真实笔记校准过的词表。
 - **自动成稿出图**：查官方原文核对事实，写成 `deck.json`，渲染成 1242×1660 的图（小红书 3:4 推荐尺寸）。手写便签、横线手账、大字报用开源的手写体和展示体。
-- **自动上传填写**：在 ZCode 内置浏览器里打开创作服务平台，按顺序传图、填标题正文、插入话题，读回核对。
+- **自动上传填写**：在 Cursor 的内置浏览器里打开创作服务平台，按顺序传图、填标题正文、插入话题，读回核对。
 - **发布**：停下来等你确认，再点发布；也可以存草稿。发布历史会记下这一篇的样子，下一篇轮换和查重都靠它。
 - **手动模式**：给主题就出图，也能按一句话描述或参考图定制风格。
 
@@ -36,11 +36,11 @@
 
 ## 环境要求
 
-- Python 3.8 或更高（ZCode 自带的 `zcode-python` 即可），渲染脚本和字体脚本只用标准库。
+- Python 3.8 或更高（本机的 `python3` 即可），渲染脚本和字体脚本只用标准库。
 - Node.js 18 或更高（选题、方案、检查、查证脚本只用内置模块）。
 - 本机装有 Chrome、Edge 或其他 Chromium 内核浏览器。渲染用无头模式，使用独立的临时配置目录。
-- 自动发布要用 ZCode 的内置浏览器，第一次需要你登录一次小红书创作服务平台。
-- 中文字体默认用系统自带的。手写体和展示体是可选的：`zcode-python skills/xhs-note/scripts/fonts.py install` 下载三款开源字体（约 50 MB）到 `xhs-notes/_fonts/`，不装也能用，手写感弱一些。
+- 自动发布要用 Cursor 的内置浏览器，第一次需要你登录一次小红书创作服务平台。
+- 中文字体默认用系统自带的。手写体和展示体是可选的：`python3 skills/xhs-note/scripts/fonts.py install` 下载三款开源字体（约 50 MB）到 `xhs-notes/_fonts/`，不装也能用，手写感弱一些。
 
 ## 联网、写文件和副作用
 
@@ -89,8 +89,8 @@ test/                   回归测试和离线样本
 脚本单独调用的方法：
 
 ```
-zcode-python skills/xhs-note/scripts/render.py <输出目录>/deck.json [--only 3,5] [--scale 2]
-zcode-python skills/xhs-note/scripts/fonts.py list
+python3 skills/xhs-note/scripts/render.py <输出目录>/deck.json [--only 3,5] [--scale 2]
+python3 skills/xhs-note/scripts/fonts.py list
 node skills/xhs-note/scripts/pipeline.mjs topics [--n 6] [--domains ai,smart-driving]
 node skills/xhs-note/scripts/pipeline.mjs plan --title "选题" --out <笔记目录>
 node skills/xhs-note/scripts/lint.mjs <笔记目录>/deck.json
@@ -106,7 +106,7 @@ node skills/xhs-note/scripts/web.mjs fetch <网址>
 node --test "test/*.test.mjs"
 ```
 
-147 个测试。选题、方案、检查、查证、发布步骤的纯逻辑全部离线，榜单解析用的是从真实响应裁出来的样本；资源对账（样式表、风格库、版式清单之间是否一致）也离线；字体工具的测试要本机能跑 `zcode-python`，找不到会跳过。渲染冒烟测试默认跳过，设 `XHS_RENDER_SMOKE=1` 才跑（要启动浏览器，把全部 28 种版式各渲染一遍，约半分钟）。
+147 个测试。选题、方案、检查、查证、发布步骤的纯逻辑全部离线，榜单解析用的是从真实响应裁出来的样本；资源对账（样式表、风格库、版式清单之间是否一致）也离线；字体工具的测试要本机能跑 `python3`，找不到会跳过。渲染冒烟测试默认跳过，设 `XHS_RENDER_SMOKE=1` 才跑（要启动浏览器，把全部 28 种版式各渲染一遍，约半分钟）。
 
 ## 说明
 

@@ -95,10 +95,10 @@ description: "小红书图文笔记：自动选题、成稿、发布。说「自
 
 ```bash
 node "<本技能目录>/scripts/lint.mjs" "<笔记目录>/deck.json"
-zcode-python "<本技能目录>/scripts/render.py" "<笔记目录>/deck.json"
+python3 "<本技能目录>/scripts/render.py" "<笔记目录>/deck.json"
 ```
 
-渲染需要本机有 Chrome 或 Edge。报「没有找到 Chromium 内核浏览器」时，把这句话转告用户，不要自己下载安装。手写体的风格（手写便签、横线手账、大字报）需要可选字体：`zcode-python "<本技能目录>/scripts/fonts.py" install`，见 `references/styles.md` 第五节。
+渲染需要本机有 Chrome 或 Edge。报「没有找到 Chromium 内核浏览器」时，把这句话转告用户，不要自己下载安装。手写体的风格（手写便签、横线手账、大字报）需要可选字体：`python3 "<本技能目录>/scripts/fonts.py" install`，见 `references/styles.md` 第五节。
 
 - 改了几页就加 `--only 3,5`，只重渲染这几页；备选封面用字母，如 `--only B`。页码与文件名开头的数字一致。
 - `--only` 之后 `report.json` 只记录重渲染的那几页。交付前不带参数再跑一遍，让报告覆盖全部页面。

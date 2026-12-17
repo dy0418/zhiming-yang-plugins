@@ -5,7 +5,7 @@
 ## 结构
 
 ```
-.zcode-plugin/plugin.json
+.cursor-plugin/plugin.json
 skills/sanbao-career-lifecycle/
   SKILL.md                     技能说明：怎么定位、核实、分析、成稿
   references/                  参考资料，用到哪份读哪份

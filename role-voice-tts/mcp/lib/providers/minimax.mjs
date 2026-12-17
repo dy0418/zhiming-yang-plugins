@@ -139,7 +139,7 @@ export function createMinimax({ env, http }) {
     }
 
     // voice_id 由调用方指定并保证唯一：字母开头，只含字母数字和 - _，8–256 位，末位不能是 - 或 _。
-    const voiceId = `ZCode-${asciiLabel(name, 20, "voice")}-${randomUUID().slice(0, 8)}`;
+    const voiceId = `tts-${asciiLabel(name, 20, "voice")}-${randomUUID().slice(0, 8)}`;
     const cloned = await http
       .json(`${origin()}/v1/voice_clone`, {
         headers: jsonHeaders(),

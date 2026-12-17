@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * novel.mjs — AI小说爆款创作流水线 状态与检查工具。
- * 零依赖，Node >= 18。相对路径按工作区根（ZCODE_PROJECT_DIR / CLAUDE_PROJECT_DIR）解析，
+ * 零依赖，Node >= 18。相对路径按工作区根目录解析，
  * 不依赖进程 cwd，避免 cd 之后写错位置。
  */
 import fs from 'node:fs';

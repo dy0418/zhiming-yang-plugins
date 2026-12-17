@@ -27,7 +27,7 @@
       "PYTHON_PATH": {
         "type": "string",
         "title": "Python 路径",
-        "description": "留空则自动查找（优先用 ZCode 自带的 Python），并给插件建一个独立环境。填一个已有环境的 python.exe 路径可以直接复用它。"
+        "description": "留空则自动查找（优先用本机的 Python），并给插件建一个独立环境。填一个已有环境的 python.exe 路径可以直接复用它。"
       },
       "MANAGE_ENV": {
         "type": "string",

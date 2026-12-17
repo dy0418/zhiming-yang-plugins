@@ -37,6 +37,70 @@ STAGES = [
     ("21-doc-consistency.md", "DOC-21"),
 ]
 
+UPSTREAM = {
+    "01-doc-standard.md": [],
+    "02-market-research.md": ["01-doc-standard.md"],
+    "03-pain-points.md": ["02-market-research.md"],
+    "04-competitor-analysis.md": ["02-market-research.md", "03-pain-points.md"],
+    "05-version-plan.md": [
+        "02-market-research.md",
+        "03-pain-points.md",
+        "04-competitor-analysis.md",
+    ],
+    "06-requirements.md": ["05-version-plan.md"],
+    "07-interaction-design.md": ["06-requirements.md"],
+    "08-visual-design.md": ["07-interaction-design.md"],
+    "09-environment-check.md": ["01-doc-standard.md"],
+    "10-architecture.md": ["06-requirements.md", "09-environment-check.md"],
+    "11-backend-outline.md": ["06-requirements.md", "10-architecture.md"],
+    "12-algorithm-design.md": ["06-requirements.md", "10-architecture.md"],
+    "13-api-design.md": [
+        "06-requirements.md",
+        "10-architecture.md",
+        "11-backend-outline.md",
+        "12-algorithm-design.md",
+    ],
+    "14-frontend-outline.md": [
+        "07-interaction-design.md",
+        "08-visual-design.md",
+        "10-architecture.md",
+        "13-api-design.md",
+    ],
+    "15-cicd.md": [
+        "09-environment-check.md",
+        "10-architecture.md",
+        "14-frontend-outline.md",
+    ],
+    "16-test-cases.md": [
+        "06-requirements.md",
+        "07-interaction-design.md",
+        "13-api-design.md",
+        "14-frontend-outline.md",
+    ],
+    "17-operations.md": [
+        "02-market-research.md",
+        "05-version-plan.md",
+        "06-requirements.md",
+    ],
+    "18-product-design-walkthrough.md": [
+        "06-requirements.md",
+        "07-interaction-design.md",
+        "08-visual-design.md",
+    ],
+    "19-delivery-check.md": [
+        "15-cicd.md",
+        "16-test-cases.md",
+        "18-product-design-walkthrough.md",
+    ],
+    "20-store-release-check.md": [
+        "01-doc-standard.md",
+        "06-requirements.md",
+        "17-operations.md",
+        "19-delivery-check.md",
+    ],
+    "21-doc-consistency.md": [name for name, _doc_id in STAGES if name != "21-doc-consistency.md"],
+}
+
 PREFIX_TYPES = {
     "TERM": {"术语"},
     "MKT": {"市场"},
@@ -62,7 +126,7 @@ PREFIX_TYPES = {
 }
 
 PRIORITIES = {"P0", "P1", "P2", "-"}
-STATUSES = {"草稿", "评审中", "已基线"}
+STATUSES = {"成品", "修订中"}
 COLUMNS = ["ID", "类型", "优先级", "平台", "上游", "状态"]
 ID_RE = re.compile(r"^[A-Z]{2,6}-[A-Za-z0-9.]+$")
 DOC_RE = re.compile(r"^DOC-(0[1-9]|1\d|2[01])$")
@@ -126,7 +190,7 @@ def check_dir(root: Path) -> list[tuple[str, str, str]]:
     readme = root / "README.md"
     readme_text = readme.read_text(encoding="utf-8") if readme.is_file() else ""
     if not readme.is_file():
-        issues.append(("阻塞", "README.md", "缺少流水线索引"))
+        issues.append(("阻塞", "README.md", "缺少文档索引"))
 
     defined: dict[str, str] = {}
     mentions: list[tuple[str, str]] = []
@@ -225,12 +289,19 @@ def check_dir(root: Path) -> list[tuple[str, str, str]]:
         if token not in defined:
             issues.append(("阻塞", filename, f"正文引用了未定义的 {token}"))
 
-    baselined = [name for name, _doc_id in STAGES if file_status.get(name) == "已基线"]
-    if baselined:
-        last = STAGES.index(next(item for item in STAGES if item[0] == baselined[-1]))
-        for name, doc_id in STAGES[: last + 1]:
-            if file_status.get(name) != "已基线":
-                issues.append(("阻塞", name, f"{doc_id} 尚未基线，但更后的阶段已经基线"))
+    doc_by_file = dict(STAGES)
+    for filename, doc_id in STAGES:
+        if file_status.get(filename) != "成品":
+            continue
+        for upstream in UPSTREAM[filename]:
+            if file_status.get(upstream) != "成品":
+                issues.append(
+                    (
+                        "阻塞",
+                        filename,
+                        f"{doc_id} 已是成品，但上游 {doc_by_file[upstream]} 还不是成品",
+                    )
+                )
 
     return issues
 
@@ -256,7 +327,7 @@ def render(root: Path, issues: list[tuple[str, str, str]]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def write_stage(path: Path, doc_id: str, body: str, rows: list[str], status: str = "草稿") -> None:
+def write_stage(path: Path, doc_id: str, body: str, rows: list[str], status: str = "成品") -> None:
     trace = [
         "## 追溯",
         "",
@@ -287,27 +358,27 @@ def self_test() -> int:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             rows = {
-                "DOC-01": ["| TERM-001 | 术语 | - | - | - | 草稿 |"],
-                "DOC-02": ["| MKT-001 | 市场 | - | all | TERM-001 | 草稿 |"],
-                "DOC-03": ["| PAIN-001 | 痛点 | P0 | all | MKT-001 | 草稿 |"],
-                "DOC-04": ["| CMP-001 | 竞品 | - | all | PAIN-001 | 草稿 |"],
-                "DOC-05": ["| VER-0.1.0 | 版本 | - | all | CMP-001 | 草稿 |"],
-                "DOC-06": ["| REQ-001 | 需求 | P0 | ios,android,ohos | VER-0.1.0,PAIN-001 | 草稿 |"],
-                "DOC-07": ["| IX-001 | 交互 | P0 | all | REQ-001 | 草稿 |"],
-                "DOC-08": ["| VIS-001 | 视觉 | - | all | IX-001 | 草稿 |"],
-                "DOC-09": ["| ENV-001 | 环境 | - | all | - | 草稿 |"],
-                "DOC-10": ["| ADR-001 | 决策 | - | all | ENV-001 | 草稿 |"],
-                "DOC-11": ["| BE-001 | 后端 | - | all | REQ-001 | 草稿 |"],
-                "DOC-12": ["| ALG-001 | 结论 | - | - | REQ-001 | 草稿 |"],
-                "DOC-13": ["| API-001 | 接口 | P0 | all | REQ-001 | 草稿 |"],
-                "DOC-14": ["| FE-001 | 前端 | P0 | all | REQ-001,API-001 | 草稿 |"],
-                "DOC-15": ["| CICD-001 | 流水线 | - | all | FE-001 | 草稿 |"],
-                "DOC-16": ["| TC-001 | 用例 | P0 | ios | REQ-001 | 草稿 |"],
-                "DOC-17": ["| OPS-001 | 运营 | - | all | REQ-001 | 草稿 |"],
-                "DOC-18": ["| WALK-001 | 走查 | - | all | IX-001 | 草稿 |"],
-                "DOC-19": ["| REL-001 | 交付 | - | all | CICD-001 | 草稿 |"],
-                "DOC-20": ["| STORE-001 | 上架 | P0 | ios | REQ-001 | 草稿 |"],
-                "DOC-21": ["| CON-001 | 问题 | - | - | DOC-06 | 草稿 |"],
+                "DOC-01": ["| TERM-001 | 术语 | - | - | - | 成品 |"],
+                "DOC-02": ["| MKT-001 | 市场 | - | all | TERM-001 | 成品 |"],
+                "DOC-03": ["| PAIN-001 | 痛点 | P0 | all | MKT-001 | 成品 |"],
+                "DOC-04": ["| CMP-001 | 竞品 | - | all | PAIN-001 | 成品 |"],
+                "DOC-05": ["| VER-0.1.0 | 版本 | - | all | CMP-001 | 成品 |"],
+                "DOC-06": ["| REQ-001 | 需求 | P0 | ios,android,ohos | VER-0.1.0,PAIN-001 | 成品 |"],
+                "DOC-07": ["| IX-001 | 交互 | P0 | all | REQ-001 | 成品 |"],
+                "DOC-08": ["| VIS-001 | 视觉 | - | all | IX-001 | 成品 |"],
+                "DOC-09": ["| ENV-001 | 环境 | - | all | - | 成品 |"],
+                "DOC-10": ["| ADR-001 | 决策 | - | all | ENV-001 | 成品 |"],
+                "DOC-11": ["| BE-001 | 后端 | - | all | REQ-001 | 成品 |"],
+                "DOC-12": ["| ALG-001 | 结论 | - | - | REQ-001 | 成品 |"],
+                "DOC-13": ["| API-001 | 接口 | P0 | all | REQ-001 | 成品 |"],
+                "DOC-14": ["| FE-001 | 前端 | P0 | all | REQ-001,API-001 | 成品 |"],
+                "DOC-15": ["| CICD-001 | 流水线 | - | all | FE-001 | 成品 |"],
+                "DOC-16": ["| TC-001 | 用例 | P0 | ios | REQ-001 | 成品 |"],
+                "DOC-17": ["| OPS-001 | 运营 | - | all | REQ-001 | 成品 |"],
+                "DOC-18": ["| WALK-001 | 走查 | - | all | IX-001 | 成品 |"],
+                "DOC-19": ["| REL-001 | 交付 | - | all | CICD-001 | 成品 |"],
+                "DOC-20": ["| STORE-001 | 上架 | P0 | ios | REQ-001 | 成品 |"],
+                "DOC-21": ["| CON-001 | 问题 | - | - | DOC-06 | 成品 |"],
             }
             names = []
             for filename, doc_id in STAGES:
@@ -326,12 +397,12 @@ def self_test() -> int:
 
     def duplicate(root: Path) -> None:
         text = (root / "07-interaction-design.md").read_text(encoding="utf-8")
-        text += "\n| REQ-001 | 需求 | P0 | all | PAIN-001 | 草稿 |\n"
+        text += "\n| REQ-001 | 需求 | P0 | all | PAIN-001 | 成品 |\n"
         (root / "07-interaction-design.md").write_text(text, encoding="utf-8")
 
     def dangling(root: Path) -> None:
         text = (root / "16-test-cases.md").read_text(encoding="utf-8")
-        text = text.replace("REQ-001 | 草稿 |", "REQ-999 | 草稿 |")
+        text = text.replace("REQ-001 | 成品 |", "REQ-999 | 成品 |")
         (root / "16-test-cases.md").write_text(text, encoding="utf-8")
 
     def missing_platform(root: Path) -> None:
@@ -339,16 +410,16 @@ def self_test() -> int:
         text = text.replace("| P0 | ios,android,ohos |", "| P0 | - |")
         (root / "06-requirements.md").write_text(text, encoding="utf-8")
 
-    def early_baseline(root: Path) -> None:
-        text = (root / "05-version-plan.md").read_text(encoding="utf-8")
-        text = text.replace("| 状态 | 草稿 |", "| 状态 | 已基线 |", 1)
-        (root / "05-version-plan.md").write_text(text, encoding="utf-8")
+    def upstream_revising(root: Path) -> None:
+        text = (root / "04-competitor-analysis.md").read_text(encoding="utf-8")
+        text = text.replace("| 状态 | 成品 |", "| 状态 | 修订中 |", 1)
+        (root / "04-competitor-analysis.md").write_text(text, encoding="utf-8")
 
     run_case("valid", noop, False)
     run_case("duplicate", duplicate, True)
     run_case("dangling", dangling, True)
     run_case("platform", missing_platform, True)
-    run_case("baseline-order", early_baseline, True)
+    run_case("upstream-not-finished", upstream_revising, True)
     if failures:
         print("\n".join(failures), file=sys.stderr)
         return 1
@@ -357,7 +428,7 @@ def self_test() -> int:
 
 
 def main(argv: list[str]) -> int:
-    parser = argparse.ArgumentParser(description="检查 Flutter 文档流水线的结构和追溯表")
+    parser = argparse.ArgumentParser(description="检查 Flutter 文档成品的结构和追溯表")
     parser.add_argument("pipeline_dir", nargs="?", help="项目中的 docs/pipeline 目录")
     parser.add_argument("--self-test", action="store_true", help="运行内置检查")
     args = parser.parse_args(argv)

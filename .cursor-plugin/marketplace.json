@@ -212,14 +212,7 @@
     {
       "name": "flutter-app-doc-pipeline",
       "source": "flutter-app-doc-pipeline",
-      "description": "Flutter 跨 iOS、Android、HarmonyOS 的 21 阶段文档作业流水线：文档规范、市场调研、痛点挖掘、竞品分析、版本规划、需求定义、交互设计、视觉设计、环境检查、架构设计、后端方案概要设计、算法设计、接口设计、前端方案概要设计、CI/CD、测试用例、运营设计、产设走查、交付检查、三端上架检查与文档一致性检查。",
-      "keywords": [
-        "flutter",
-        "documentation",
-        "pipeline",
-        "三端",
-        "harmonyos"
-      ]
+      "description": "Flutter 跨 iOS、Android、HarmonyOS 的 21 阶段文档作业流水线：文档规范、市场调研、痛点挖掘、竞品分析、版本规划、需求定义、交互设计、视觉设计、环境检查、架构设计、后端方案概要设计、算法设计、接口设计、前端方案概要设计、CI/CD、测试用例、运营设计、产设走查、交付检查、三端上架检查与文档一致性检查。"
     }
   ]
 }
